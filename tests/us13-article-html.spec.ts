@@ -3,6 +3,8 @@ import { postHref } from '../src/features/content/post-href.ts'
 
 const WITH_SOURCES_SLUG = 'publikacja-alfa'
 const WITHOUT_SOURCES_SLUG = 'publikacja-gamma'
+const ALFA_TITLE = 'Pierwsza publikacja wyjatekxspotlight8731'
+const ALFA_BODY_SNIPPET = 'Publiczny tekst pierwszej publikacji z wyjatekxspotlight8731'
 const VIEWPORTS = [
   { width: 320, height: 720 },
   { width: 390, height: 844 },
@@ -20,9 +22,9 @@ test.describe('US13 · Treść w HTML', () => {
     const response = await request.get(href)
     expect(response.status()).toBe(200)
     const html = await response.text()
-    expect(html).toContain('Pierwsza publikacja testowa')
+    expect(html).toContain(ALFA_TITLE)
     expect(html).toContain('Lead pierwszej publikacji w zestawie T05.')
-    expect(html).toContain('Publiczny tekst pierwszej publikacji')
+    expect(html).toContain(ALFA_BODY_SNIPPET)
     expect(html).toContain('Sebastian Zakrzewski')
     expect(html).toContain('Opublikowano')
     expect(html).toContain('Zaktualizowano')
@@ -33,7 +35,7 @@ test.describe('US13 · Treść w HTML', () => {
     expect(html).toContain('Źródło testowe A')
 
     await page.goto(href)
-    await expect(page.locator('h1')).toHaveText('Pierwsza publikacja testowa')
+    await expect(page.locator('h1')).toHaveText(ALFA_TITLE)
     await expect(page.getByTestId('article-reading-minutes')).toBeVisible()
     await expect(page.getByTestId('article-cover-frame')).toBeVisible()
     await expect(page.getByTestId('article-byline')).toContainText('Sebastian Zakrzewski')
@@ -44,7 +46,7 @@ test.describe('US13 · Treść w HTML', () => {
 
     const bodyParagraph = page
       .getByTestId('article-reading')
-      .locator('p', { hasText: 'Publiczny tekst pierwszej publikacji' })
+      .locator('p', { hasText: ALFA_BODY_SNIPPET })
     const marginBottom = await bodyParagraph.evaluate((node) =>
       Number.parseFloat(getComputedStyle(node).marginBottom),
     )
@@ -65,8 +67,8 @@ test.describe('US13 · Treść w HTML', () => {
     expect(box!.height).toBeGreaterThan(120)
     expect(box!.width).toBeGreaterThan(200)
 
-    await expect(page.locator('h1')).toHaveText('Pierwsza publikacja testowa')
-    await expect(page.getByText('Publiczny tekst pierwszej publikacji')).toBeVisible()
+    await expect(page.locator('h1')).toHaveText(ALFA_TITLE)
+    await expect(page.getByText(ALFA_BODY_SNIPPET)).toBeVisible()
     await expect(page.getByRole('link', { name: 'Źródło testowe B' })).toHaveAttribute(
       'href',
       'https://example.com/zrodlo-b',

@@ -21,3 +21,11 @@ export const FORMAT_LABELS: Record<PostFormat, string> = {
 export const SERIES_LABELS = {
   laboratory: 'Laboratorium',
 } as const
+
+export function categoryLabel(category: PostCategory): string {
+  return CATEGORY_LABELS[category]
+}
+
+export function formatLabel(format: PostFormat): string {
+  return FORMAT_LABELS[format]
+}
