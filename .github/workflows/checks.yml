@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       CONTENT_TODAY: '2026-12-20'
@@ -22,6 +22,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: AC28-N · wadliwe metadane MDX zatrzymują walidację
+        run: node scripts/verify-ac28-negative-mdx.mjs
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:release
+      - name: AC28-B · audyt zależności produkcyjnych
+        run: npm audit --omit=dev
