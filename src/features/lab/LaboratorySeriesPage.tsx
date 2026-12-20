@@ -1,7 +1,9 @@
+import { ArticleCard } from '@/components/ArticleCard.tsx'
+import cardStyles from '@/components/ArticleCard.module.css'
 import shellStyles from '../../app/page-shell.module.css'
 import { getLabSeriesView } from './lab-series.server.ts'
 import { LabFeaturedExperiment } from './LabFeaturedExperiment.tsx'
-import { LabMaterialCard } from './LabMaterialCard.tsx'
+import { LAB_PANORAMA_ALT, LAB_PANORAMA_SRC } from './lab-panorama.ts'
 import styles from './LaboratorySeriesPage.module.css'
 
 const INTRO =
@@ -16,6 +18,16 @@ export function LaboratorySeriesPage() {
       <p className={styles.intro} data-testid="lab-intro">
         {INTRO}
       </p>
+      <figure className={styles.panorama} data-testid="lab-panorama">
+        <img
+          className={styles.panoramaImage}
+          src={LAB_PANORAMA_SRC}
+          alt={LAB_PANORAMA_ALT}
+          width={2150}
+          height={1000}
+          decoding="async"
+        />
+      </figure>
 
       {featured ? (
         <section className={styles.section} data-testid="lab-featured-section">
@@ -41,9 +53,9 @@ export function LaboratorySeriesPage() {
               Więcej z laboratorium
             </h2>
           ) : null}
-          <div className={`z-lab ${styles.grid}`} data-count={String(more.length)}>
+          <div className={`z-lab ${cardStyles.grid}`} data-count={String(more.length)}>
             {more.map((card) => (
-              <LabMaterialCard key={card.slug} card={card} />
+              <ArticleCard key={card.slug} card={card} />
             ))}
           </div>
         </section>

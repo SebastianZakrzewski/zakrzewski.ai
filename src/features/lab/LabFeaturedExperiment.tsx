@@ -28,7 +28,7 @@ export function LabFeaturedExperiment({ experiment }: LabFeaturedExperimentProps
         <p className={styles.meta} data-testid="lab-featured-minutes">
           {experiment.minutes} min czytania
         </p>
-        <h2 className={styles.title}>{experiment.title}</h2>
+        <h3 className={styles.title}>{experiment.title}</h3>
         <p className={styles.question} data-testid="lab-featured-question">
           {experiment.question}
         </p>
