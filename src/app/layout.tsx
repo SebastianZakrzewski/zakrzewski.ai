@@ -9,11 +9,23 @@ import '@fontsource/playfair-display/latin-ext-700.css'
 import '../design/tokens.css'
 import './globals.css'
 import { SiteHeader } from '../components/SiteHeader'
+import { defaultRobots } from '../features/seo/indexing.ts'
+import { siteUrl } from '../features/seo/site-url.ts'
 import { themeBootstrapScript } from '../features/theme/theme'
 
 export const metadata: Metadata = {
-  title: 'zakrzewski.ai · Podgląd techniczny',
-  robots: { index: false, follow: false },
+  metadataBase: new URL(siteUrl()),
+  title: {
+    default: 'zakrzewski.ai',
+    template: '%s · zakrzewski.ai',
+  },
+  description: 'Zrozumieć AI. Zrozumieć przyszłość.',
+  robots: defaultRobots(),
+  alternates: {
+    types: {
+      'application/rss+xml': [{ url: '/rss.xml', title: 'RSS' }],
+    },
+  },
 }
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
