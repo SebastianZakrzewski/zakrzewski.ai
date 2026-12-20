@@ -1,0 +1,48 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--z-space-3);
+  align-items: center;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--z-control-height);
+  padding-inline: var(--z-control-padding);
+  font: var(--z-weight-bold) var(--z-control-size) / 1.2 var(--z-font-body);
+  text-decoration: none;
+  border-radius: var(--z-radius);
+}
+
+.primary {
+  background: var(--z-button);
+  color: var(--z-on-button);
+}
+
+.primary:hover {
+  background: var(--z-button-hover);
+}
+
+.primary:active {
+  background: var(--z-button-pressed);
+}
+
+.secondary {
+  color: var(--z-link);
+  border: var(--z-line-width) solid var(--z-border);
+  background: transparent;
+}
+
+.secondary:hover {
+  color: var(--z-hover);
+  border-color: var(--z-hover);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: var(--z-focus-width) solid var(--z-focus);
+  outline-offset: var(--z-focus-offset);
+}
