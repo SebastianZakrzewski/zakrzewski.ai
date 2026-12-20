@@ -1,11 +1,14 @@
 'use client'
 
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useId, useRef, useState, type RefObject } from 'react'
-import { postHref } from '../features/content/post-href.ts'
-import type { SearchIndexPayload } from '../features/content/search-index.ts'
-import { fetchSearchIndex } from '../features/search/fetch-search-index.ts'
-import { searchIndexRecords, type SearchIndexHit } from '../features/search/query-search-index.ts'
+import { postHref } from '../content/post-href.ts'
+import type { SearchIndexPayload } from '../content/search-index.ts'
+import { fetchSearchIndex } from './fetch-search-index.ts'
+import { handleSpotlightTabKey } from './spotlight-focus-trap.ts'
+import { spotlightOptionId } from './spotlight-option-id.ts'
+import { searchIndexRecords, type SearchIndexHit } from './query-search-index.ts'
 import styles from './Spotlight.module.css'
 
 const FORMAT_LABELS: Record<string, string> = {
@@ -33,8 +36,11 @@ export function Spotlight({
   catalogOrder,
   triggerRef,
 }: SpotlightProps) {
+  const router = useRouter()
   const titleId = useId()
+  const listboxId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
   const [query, setQuery] = useState('')
   const [loadState, setLoadState] = useState<LoadState>('idle')
   const [payload, setPayload] = useState<SearchIndexPayload | null>(null)
@@ -69,6 +75,22 @@ export function Spotlight({
     }
   }, [searchIndexPath])
 
+  const handleClose = useCallback(() => {
+    onClose()
+    window.scrollTo(scrollSnapshot.current.x, scrollSnapshot.current.y)
+    const trigger = triggerRef.current
+    if (trigger) {
+      queueMicrotask(() => trigger.focus())
+    }
+  }, [onClose, triggerRef])
+
+  const navigateToActiveHit = useCallback(() => {
+    const hit = hits[activeIndex]
+    if (!hit) return
+    onClose()
+    void router.push(postHref(hit.slug))
+  }, [activeIndex, hits, onClose, router])
+
   useEffect(() => {
     if (!open) {
       setLoadState('idle')
@@ -85,13 +107,39 @@ export function Spotlight({
   }, [applyQuery, loadState, open, payload, query])
 
   useEffect(() => {
+    if (!open || hits.length === 0) return
+    const hit = hits[activeIndex]
+    if (!hit) return
+    document
+      .getElementById(spotlightOptionId(listboxId, hit.slug))
+      ?.scrollIntoView({ block: 'nearest' })
+  }, [activeIndex, hits, listboxId, open])
+
+  useEffect(() => {
     if (!open) return
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        event.preventDefault()
-        onClose()
+      const dialog = dialogRef.current
+      if (!dialog) return
+
+      if (event.key === 'Tab') {
+        handleSpotlightTabKey(event, dialog)
         return
       }
+
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        handleClose()
+        return
+      }
+
+      if (event.key === 'Enter' && event.target === inputRef.current) {
+        event.preventDefault()
+        if (hits.length > 0) {
+          navigateToActiveHit()
+        }
+        return
+      }
+
       if (event.key === 'ArrowDown') {
         event.preventDefault()
         setActiveIndex((index) => Math.min(index + 1, Math.max(0, hits.length - 1)))
@@ -103,16 +151,7 @@ export function Spotlight({
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [hits.length, onClose, open])
-
-  function handleClose() {
-    onClose()
-    window.scrollTo(scrollSnapshot.current.x, scrollSnapshot.current.y)
-    const trigger = triggerRef.current
-    if (trigger) {
-      queueMicrotask(() => trigger.focus())
-    }
-  }
+  }, [handleClose, hits, hits.length, navigateToActiveHit, open])
 
   function formatLabel(key: string): string {
     return FORMAT_LABELS[key] ?? key
@@ -133,9 +172,16 @@ export function Spotlight({
             ? `${hits.length} wyników`
             : ''
 
+  const activeHit = hits[activeIndex]
+  const activeDescendantId =
+    activeHit && loadState === 'ready' && hits.length > 0
+      ? spotlightOptionId(listboxId, activeHit.slug)
+      : undefined
+
   return (
     <div className={styles.backdrop} onClick={handleClose}>
       <div
+        ref={dialogRef}
         className={styles.dialog}
         role="dialog"
         aria-modal="true"
@@ -151,16 +197,25 @@ export function Spotlight({
               className={styles.searchInput}
               type="search"
               name="spotlight-query"
+              role="combobox"
+              aria-expanded="true"
+              aria-autocomplete="list"
+              aria-controls={listboxId}
+              aria-activedescendant={activeDescendantId}
               placeholder="Szukaj w publikacjach…"
               autoComplete="off"
               spellCheck={false}
               data-testid="spotlight-input"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              aria-controls="spotlight-results"
             />
           </label>
-          <button className={styles.closeButton} type="button" onClick={handleClose}>
+          <button
+            className={styles.closeButton}
+            type="button"
+            data-testid="spotlight-close"
+            onClick={handleClose}
+          >
             Zamknij
           </button>
         </div>
@@ -192,44 +247,57 @@ export function Spotlight({
         ) : null}
 
         <ul
-          id="spotlight-results"
+          id={listboxId}
           className={styles.resultsPanel}
           data-testid="spotlight-results"
+          role="listbox"
+          aria-label="Wyniki wyszukiwania"
           aria-busy={loadState === 'loading' ? 'true' : undefined}
         >
           {showSuggestions ? (
-            <li>
+            <li role="presentation">
               <p className={styles.sectionTitle}>Proponowane lektury</p>
             </li>
           ) : null}
           {loadState === 'ready' && trimmed && hits.length === 0 ? (
-            <li>
+            <li role="presentation">
               <p>Brak wyników. Spróbuj innego hasła lub sprawdź pisownię.</p>
             </li>
           ) : null}
-          {hits.map((hit, index) => (
-            <li
-              key={hit.slug}
-              className={styles.resultRow}
-              data-slug={hit.slug}
-              data-active={index === activeIndex ? 'true' : undefined}
-            >
-              <Link className={styles.resultLink} href={postHref(hit.slug)} onClick={handleClose}>
-                {hit.cover ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img className={styles.resultThumb} src={hit.cover} alt="" />
-                ) : (
-                  <span className={styles.resultThumb} aria-hidden="true" />
-                )}
-                <span>
-                  <span>{hit.title}</span>
-                  <span className={styles.resultMeta}>
-                    {formatLabel(hit.label)} · {hit.minutes} min
+          {hits.map((hit, index) => {
+            const optionId = spotlightOptionId(listboxId, hit.slug)
+            return (
+              <li
+                key={hit.slug}
+                id={optionId}
+                role="option"
+                aria-selected={index === activeIndex}
+                className={styles.resultRow}
+                data-slug={hit.slug}
+                data-active={index === activeIndex ? 'true' : undefined}
+              >
+                <Link
+                  className={styles.resultLink}
+                  href={postHref(hit.slug)}
+                  tabIndex={-1}
+                  onClick={() => onClose()}
+                >
+                  {hit.cover ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className={styles.resultThumb} src={hit.cover} alt="" />
+                  ) : (
+                    <span className={styles.resultThumb} aria-hidden="true" />
+                  )}
+                  <span>
+                    <span>{hit.title}</span>
+                    <span className={styles.resultMeta}>
+                      {formatLabel(hit.label)} · {hit.minutes} min
+                    </span>
                   </span>
-                </span>
-              </Link>
-            </li>
-          ))}
+                </Link>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </div>
