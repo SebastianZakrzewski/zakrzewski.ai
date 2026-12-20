@@ -1,0 +1,36 @@
+export const post = {
+  status: 'published',
+  title: 'Plan eksperymentu US19',
+  lead: 'Lead planu do akceptacji US19 — bez deklarowanych wyników.',
+  author: 'sebastian-zakrzewski',
+  category: 'ai',
+  format: 'experiment',
+  series: 'laboratory',
+  publishedAt: '2026-12-20',
+  cover: { file: 'okladka.webp', alt: 'Okładka planu eksperymentu US19.' },
+  experiment: {
+    stage: 'plan',
+    question: 'Czy asystent odczyta dostępność terminu w kalendarzu testowym?',
+  },
+}
+
+## Jak to sprawdzę?
+
+US19_METODA: to samo pytanie o termin wysyłam do modelu bez narzędzi kalendarza i z fikcyjnym kalendarzem.
+
+<ExperimentPrompt>
+  US19_POLECENIE: „Czy w przyszłym tygodniu jest wolny termin na 30 minut?”.
+</ExperimentPrompt>
+
+<ExperimentTrials>
+  <ExperimentTrial variant="A">
+    US19_PROBA_A: model nie ma dostępu do kalendarza ani narzędzi zewnętrznych.
+  </ExperimentTrial>
+  <ExperimentTrial variant="B">
+    US19_PROBA_B: model może wywołać narzędzie z fikcyjnym kalendarzem testowym.
+  </ExperimentTrial>
+</ExperimentTrials>
+
+## Co uznam za sukces?
+
+US19_KRYTERIUM: w odpowiedzi pojawi się jawne wywołanie narzędzia kalendarza oraz data zgodna z fikcyjnym wpisem.

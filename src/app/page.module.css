@@ -32,6 +32,8 @@
 
 .heroPortrait {
   justify-self: center;
+  width: 100%;
+  max-width: 28rem;
 }
 
 @media (width > 760px) {

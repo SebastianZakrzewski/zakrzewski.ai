@@ -1,6 +1,8 @@
 .article {
   display: grid;
   gap: var(--z-section-gap);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .header {
@@ -32,16 +34,32 @@
   color: var(--z-text);
 }
 
+.researchQuestion {
+  margin: 0;
+  font: var(--z-weight-bold) var(--z-size-lead) / var(--z-leading-lead) var(--z-font-display);
+  color: var(--z-heading);
+}
+
+.planNote {
+  margin: 0;
+  font-size: var(--z-size-meta);
+  line-height: var(--z-leading-meta);
+  color: var(--z-muted);
+}
+
 .byline {
   display: grid;
   gap: var(--z-space-3);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .authorLink {
   display: inline-flex;
   align-items: center;
   gap: var(--z-space-3);
-  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
   text-decoration: none;
   color: inherit;
 }
@@ -51,9 +69,11 @@
   outline-offset: var(--z-focus-offset);
 }
 
-.authorPortrait {
+.authorLink .authorPortrait {
+  flex: none;
   width: 3.5rem;
   height: 3.5rem;
+  max-width: 3.5rem;
 }
 
 .authorName {
@@ -109,6 +129,8 @@
 
 .body {
   max-width: var(--z-reading-max);
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: var(--z-size-body);
   line-height: var(--z-leading-body);
   color: var(--z-text);
