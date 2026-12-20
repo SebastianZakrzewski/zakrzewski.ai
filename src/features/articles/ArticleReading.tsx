@@ -11,6 +11,8 @@ import { ArticleReadAlso } from './ArticleReadAlso.tsx'
 import { ArticleSources } from './ArticleSources.tsx'
 import { ArticleTableOfContents } from './ArticleTableOfContents.tsx'
 import { articleTopicLabel } from './article-topic-label.ts'
+import { ArticleExperimentNarrative } from './ArticleExperimentNarrative.tsx'
+import { ArticleExperimentSummary } from './ArticleExperimentSummary.tsx'
 import { createArticleMdxComponents } from './create-article-mdx-components.tsx'
 import { formatPostDate } from './format-post-date.ts'
 import styles from './article.module.css'
@@ -55,6 +57,7 @@ export function ArticleReading({
             {minutes} min czytania
           </span>
         </p>
+        {post.experiment ? <ArticleExperimentSummary experiment={post.experiment} /> : null}
         <h1 className={styles.title}>{post.title}</h1>
         <p className={styles.lead}>{post.lead}</p>
         <div className={styles.byline} data-testid="article-byline">
@@ -90,6 +93,10 @@ export function ArticleReading({
       <div className={styles.body}>
         <Content components={mdxComponents} />
       </div>
+
+      {post.experiment?.stage === 'results' ? (
+        <ArticleExperimentNarrative experiment={post.experiment} />
+      ) : null}
 
       <ArticleSources sources={post.sources} />
 

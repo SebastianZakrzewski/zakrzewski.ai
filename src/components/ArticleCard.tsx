@@ -1,5 +1,6 @@
 import { categoryLabel, formatLabel } from '@/features/content/post-labels.ts'
 import type { PostCard } from '@/features/content/to-card.ts'
+import { experimentStatusLabel } from '@/features/lab/experiment-labels.ts'
 import styles from './ArticleCard.module.css'
 
 type ArticleCardProps = {
@@ -24,7 +25,10 @@ export function ArticleCard({ card }: ArticleCardProps) {
         <span className={styles.label}>{categoryLabel(card.category)}</span>
         <h2 className={styles.title}>{card.title}</h2>
         <p className={styles.meta}>
-          {formatLabel(card.format)} · {card.minutes} min czytania
+          {card.experimentStage
+            ? experimentStatusLabel(card.experimentStage)
+            : formatLabel(card.format)}{' '}
+          · {card.minutes} min czytania
         </p>
         <p className={styles.lead}>{card.lead}</p>
       </span>

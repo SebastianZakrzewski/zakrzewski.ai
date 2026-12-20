@@ -1,15 +1,18 @@
 import { z } from 'zod'
+import { experimentSchema } from './experiment-schema.ts'
+import type { ExperimentMetadata } from './experiment-schema.ts'
 import { POST_CATEGORIES, POST_FORMATS } from './post-labels.ts'
 import type { PostCategory, PostFormat } from './post-labels.ts'
 
 export { POST_CATEGORIES, POST_FORMATS } from './post-labels.ts'
 export type { PostCategory, PostFormat } from './post-labels.ts'
+export { EXPERIMENT_STAGES } from './experiment-schema.ts'
+export type { ExperimentMetadata, ExperimentPlan, ExperimentResults } from './experiment-schema.ts'
 
 export const AUTHOR_ID = 'sebastian-zakrzewski'
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 export const POST_STATUSES = ['draft', 'published'] as const
 export const POST_SERIES = ['laboratory'] as const
-export const EXPERIMENT_STAGES = ['plan', 'results'] as const
 
 const isoDate = z.iso.date()
 const nonEmpty = z.string().trim().min(1)
@@ -27,13 +30,6 @@ const sourceSchema = z
     url: z.url().refine((value) => value.startsWith('https://') || value.startsWith('http://'), {
       message: 'adres źródła musi używać http lub https',
     }),
-  })
-  .strict()
-
-const experimentSchema = z
-  .object({
-    stage: z.enum(EXPERIMENT_STAGES),
-    question: nonEmpty,
   })
   .strict()
 
@@ -79,7 +75,7 @@ export type ValidatedPublishedPost = {
   updatedAt?: string
   cover: { file: string; alt: string }
   sources: { title: string; url: string }[]
-  experiment?: { stage: (typeof EXPERIMENT_STAGES)[number]; question: string }
+  experiment?: ExperimentMetadata
   file: string
 }
 

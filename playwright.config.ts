@@ -23,7 +23,7 @@ export default defineConfig({
   projects: [
     {
       name: 'release',
-      testIgnore: '**/us18-*.spec.ts',
+      testIgnore: ['**/us18-*.spec.ts', '**/us20-*.spec.ts'],
       use: {
         ...sharedUse,
         baseURL,
@@ -47,6 +47,15 @@ export default defineConfig({
       use: {
         ...sharedUse,
         baseURL: 'http://127.0.0.1:3201',
+      },
+    },
+    {
+      name: 'us20',
+      dependencies: ['release'],
+      testMatch: '**/us20-*.spec.ts',
+      use: {
+        ...sharedUse,
+        baseURL: 'http://127.0.0.1:3202',
       },
     },
   ],

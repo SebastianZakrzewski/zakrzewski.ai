@@ -1,0 +1,32 @@
+export const post = {
+  status: 'published',
+  title: 'Eksperyment kanałowy US20',
+  lead: 'Lead planu eksperymentu do próby T06 na tym samym slugu.',
+  author: 'sebastian-zakrzewski',
+  category: 'ai',
+  format: 'experiment',
+  series: 'laboratory',
+  tags: ['us20', 'kanalowy'],
+  publishedAt: '2026-12-10',
+  cover: { file: 'okladka.webp', alt: 'Okładka eksperymentu kanałowego US20.' },
+  experiment: {
+    stage: 'plan',
+    question: 'Czy kalendarz zmienia odpowiedź asystenta na to samo polecenie?',
+  },
+}
+
+## Jak to sprawdzę?
+
+Porównam dwie próby na fikcyjnym kalendarzu i bez dostępu do kalendarza.
+
+## Warunek A
+
+Asystent dostaje pytanie bez narzędzia kalendarza.
+
+## Warunek B
+
+Asystent dostaje to samo pytanie z dostępem do narzędzia kalendarza.
+
+## Co uznam za sukces?
+
+Asystent zapisze wywołanie narzędzia i potwierdzi zgodność z fikcyjnym terminem.

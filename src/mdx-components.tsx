@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes } from 'react'
 import type { MDXComponents } from 'mdx/types'
+import { ExperimentComparison } from '@/features/articles/ExperimentComparison.tsx'
 
 function MdxLink(props: AnchorHTMLAttributes<HTMLAnchorElement>) {
   const href = props.href ?? ''
@@ -11,5 +12,6 @@ export function useMDXComponents(components: MDXComponents = {}): MDXComponents 
   return {
     ...components,
     a: MdxLink,
+    ExperimentComparison,
   }
 }

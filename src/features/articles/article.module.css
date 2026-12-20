@@ -261,3 +261,77 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.experimentIntro {
+  display: grid;
+  gap: var(--z-space-3);
+  max-width: var(--z-reading-max);
+}
+
+.experimentStatus {
+  margin: 0;
+  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  color: var(--z-accent);
+}
+
+.experimentQuestion {
+  margin: 0;
+  font: var(--z-weight-normal) var(--z-size-lead) / var(--z-leading-lead) var(--z-font-body);
+  color: var(--z-text);
+}
+
+.experimentResultsMeta {
+  display: grid;
+  gap: var(--z-space-3);
+  margin: 0;
+  padding: var(--z-space-4);
+  border: var(--z-line-width) solid var(--z-border);
+  border-radius: var(--z-radius-sm);
+  background: var(--z-panel);
+  font-size: var(--z-size-meta);
+  line-height: var(--z-leading-meta);
+}
+
+.experimentResultsMeta dt {
+  margin: 0;
+  font-weight: var(--z-weight-bold);
+  color: var(--z-muted);
+}
+
+.experimentResultsMeta dd {
+  margin: var(--z-space-1) 0 0;
+  color: var(--z-text);
+}
+
+.experimentPromptBlock {
+  grid-column: 1 / -1;
+}
+
+.experimentNarrative {
+  max-width: var(--z-reading-max);
+  display: grid;
+  gap: var(--z-space-4);
+}
+
+.experimentNarrativeHeading {
+  margin: 0;
+  font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
+  color: var(--z-heading);
+}
+
+.experimentNarrativeGrid {
+  display: grid;
+  gap: var(--z-space-6);
+}
+
+.experimentNarrativeGrid h3 {
+  margin: 0 0 var(--z-space-2);
+  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-display);
+  color: var(--z-heading);
+}
+
+.experimentNarrativeGrid p {
+  margin: 0;
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  color: var(--z-text);
+}
