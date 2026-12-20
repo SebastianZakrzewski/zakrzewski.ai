@@ -1,0 +1,27 @@
+.intro {
+  max-width: var(--z-reading-max);
+  margin: 0 0 var(--z-space-8);
+  font-size: var(--z-size-body);
+  line-height: var(--z-leading-body);
+}
+
+.section {
+  margin-top: var(--z-space-10);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--z-space-4);
+  font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
+  color: var(--z-heading);
+}
+
+.grid {
+  display: grid;
+  gap: var(--z-card-gap);
+  grid-template-columns: repeat(var(--z-columns), minmax(0, 1fr));
+}
+
+.empty {
+  margin-top: var(--z-space-8);
+  color: var(--z-muted);
+}
