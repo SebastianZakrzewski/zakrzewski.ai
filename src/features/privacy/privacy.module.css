@@ -63,12 +63,9 @@
   gap: var(--z-space-8);
 }
 
-.section {
-  scroll-margin-top: calc(var(--z-icon-target) + var(--z-space-6));
-}
-
 .sectionHeading {
   margin: 0 0 var(--z-space-4);
+  scroll-margin-top: 15rem;
   font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
   color: var(--z-heading);
   outline: none;
@@ -88,6 +85,12 @@
 
 .sectionBody p:last-child {
   margin-bottom: 0;
+}
+
+@media (width >= 1024px) {
+  .sectionHeading {
+    scroll-margin-top: 6rem;
+  }
 }
 
 @media (width >= 760px) {

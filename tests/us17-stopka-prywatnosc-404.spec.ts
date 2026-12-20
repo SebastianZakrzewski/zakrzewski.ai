@@ -1,14 +1,27 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { DRAFT_MARKER } from '../src/features/content/synthetic-markers.ts'
 
 const DRAFT_SLUG = 'testowy-szkic'
 const DRAFT_ARTICLE_PATH = `/artykuly/${DRAFT_SLUG}`
 const desktop = { width: 1200, height: 900 }
 const phone = { width: 390, height: 820 }
+const SECTION_FOUR_ID = 'sekcja-4'
 
 function assertNoDraftLeak(text: string, context: string): void {
   expect(text.includes(DRAFT_MARKER), `${context}: marker`).toBe(false)
   expect(text.includes(DRAFT_SLUG), `${context}: slug`).toBe(false)
+}
+
+async function expectHeadingClearOfStickyHeader(page: Page, headingId: string): Promise<void> {
+  const header = page.getByRole('banner')
+  const heading = page.locator(`#${headingId}`)
+  await expect(header).toBeVisible()
+  await expect(heading).toBeVisible()
+  const headerBox = await header.boundingBox()
+  const headingBox = await heading.boundingBox()
+  expect(headerBox).not.toBeNull()
+  expect(headingBox).not.toBeNull()
+  expect(headingBox!.y).toBeGreaterThanOrEqual(headerBox!.y + headerBox!.height - 1)
 }
 
 test.describe('US17 · Stopka, prywatność i 404 (T07)', () => {
@@ -30,15 +43,20 @@ test.describe('US17 · Stopka, prywatność i 404 (T07)', () => {
       const footer = page.getByTestId('site-footer')
       await expect(footer.getByRole('link', { name: 'RSS' })).toHaveAttribute('href', '/rss.xml')
       await expect(footer.getByRole('link', { name: 'Polityka prywatności' })).toBeVisible()
+      await expect(footer.getByRole('link', { name: 'Kontakt' })).toHaveAttribute(
+        'href',
+        '/o-mnie#kontakt',
+      )
 
       await page
         .getByRole('navigation', { name: 'Spis treści polityki prywatności' })
         .getByRole('link', { name: '4. RSS i trwałe adresy' })
         .click()
-      await expect(page.locator('#sekcja-4')).toBeFocused()
+      await expect(page.locator(`#${SECTION_FOUR_ID}`)).toBeFocused()
+      await expectHeadingClearOfStickyHeader(page, SECTION_FOUR_ID)
 
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
-      await footer.getByRole('button', { name: 'Wróć na górę' }).click()
+      await footer.getByRole('link', { name: 'Wróć na górę' }).click()
       await expect(page.locator('#tresc')).toBeFocused()
       expect(await page.evaluate(() => window.scrollY)).toBeLessThan(8)
     })
@@ -76,6 +94,56 @@ test.describe('US17 · Stopka, prywatność i 404 (T07)', () => {
     })
   })
 
+  test.describe('privacy hash pod sticky header', () => {
+    test.describe('JavaScript włączony', () => {
+      test.use({ javaScriptEnabled: true })
+
+      test('desktop 1200px', async ({ page }) => {
+        await page.setViewportSize(desktop)
+        await page.goto('/polityka-prywatnosci')
+        await page
+          .getByRole('navigation', { name: 'Spis treści polityki prywatności' })
+          .getByRole('link', { name: '4. RSS i trwałe adresy' })
+          .click()
+        await expectHeadingClearOfStickyHeader(page, SECTION_FOUR_ID)
+      })
+
+      test('telefon 390px', async ({ page }) => {
+        await page.setViewportSize(phone)
+        await page.goto('/polityka-prywatnosci')
+        await page
+          .getByRole('navigation', { name: 'Spis treści polityki prywatności' })
+          .getByRole('link', { name: '4. RSS i trwałe adresy' })
+          .click()
+        await expectHeadingClearOfStickyHeader(page, SECTION_FOUR_ID)
+      })
+    })
+
+    test.describe('JavaScript wyłączony', () => {
+      test('desktop 1200px', async ({ browser }) => {
+        const context = await browser.newContext({
+          javaScriptEnabled: false,
+          viewport: desktop,
+        })
+        const page = await context.newPage()
+        await page.goto(`/polityka-prywatnosci#${SECTION_FOUR_ID}`)
+        await expectHeadingClearOfStickyHeader(page, SECTION_FOUR_ID)
+        await context.close()
+      })
+
+      test('telefon 390px', async ({ browser }) => {
+        const context = await browser.newContext({
+          javaScriptEnabled: false,
+          viewport: phone,
+        })
+        const page = await context.newPage()
+        await page.goto(`/polityka-prywatnosci#${SECTION_FOUR_ID}`)
+        await expectHeadingClearOfStickyHeader(page, SECTION_FOUR_ID)
+        await context.close()
+      })
+    })
+  })
+
   test.describe('AC17-B', () => {
     test.use({ javaScriptEnabled: true })
 
@@ -104,10 +172,16 @@ test.describe('US17 · Stopka, prywatność i 404 (T07)', () => {
       await expect(footer.getByRole('link', { name: 'Artykuły' })).toBeVisible()
       await expect(footer.getByRole('link', { name: 'RSS' })).toBeVisible()
       await expect(footer.getByRole('link', { name: 'Polityka prywatności' })).toBeVisible()
-      await expect(footer.getByRole('button', { name: 'Wróć na górę' })).toBeVisible()
+      await expect(footer.getByRole('link', { name: 'Wróć na górę' })).toBeVisible()
+
+      await page
+        .getByRole('navigation', { name: 'Spis treści polityki prywatności' })
+        .getByRole('link', { name: '1. Administrator i zakres' })
+        .click()
+      await expect(toc).not.toHaveAttribute('open', '')
     })
 
-    test('404 na telefonie pokazuje ilustrację przed akcjami', async ({ page }) => {
+    test('404 na telefonie: akcje przed ilustracją', async ({ page }) => {
       await page.setViewportSize(phone)
       const response = await page.goto('/nieznana-sciezka-us17')
       expect(response?.status()).toBe(404)
@@ -120,7 +194,7 @@ test.describe('US17 · Stopka, prywatność i 404 (T07)', () => {
       const homeBox = await home.boundingBox()
       expect(artBox).not.toBeNull()
       expect(homeBox).not.toBeNull()
-      expect(artBox!.y).toBeLessThan(homeBox!.y)
+      expect(homeBox!.y).toBeLessThan(artBox!.y)
     })
   })
 })

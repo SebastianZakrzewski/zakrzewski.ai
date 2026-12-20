@@ -114,6 +114,7 @@
   background: transparent;
   font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
   color: var(--z-link);
+  text-decoration: none;
   cursor: pointer;
   transition: color var(--z-feedback) linear;
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import { useRef } from 'react'
 import type { PrivacySection } from './privacy-sections'
 import styles from './privacy.module.css'
 
@@ -14,30 +15,33 @@ function focusSection(id: string) {
 }
 
 export function PrivacyToc({ sections }: PrivacyTocProps) {
-  const list = (
-    <ol className={styles.tocList}>
-      {sections.map((section, index) => (
-        <li key={section.id}>
-          <a
-            className={styles.tocLink}
-            href={`#${section.id}`}
-            onClick={(event) => {
-              event.preventDefault()
-              focusSection(section.id)
-            }}
-          >
-            <span className={styles.tocNumber}>{index + 1}.</span>
-            {section.title}
-          </a>
-        </li>
-      ))}
-    </ol>
-  )
+  const detailsRef = useRef<HTMLDetailsElement>(null)
 
   return (
-    <details className={styles.toc} open>
+    <details className={styles.toc} open ref={detailsRef}>
       <summary className={styles.tocSummary}>Spis treści</summary>
-      <nav aria-label="Spis treści polityki prywatności">{list}</nav>
+      <nav aria-label="Spis treści polityki prywatności">
+        <ol className={styles.tocList}>
+          {sections.map((section, index) => (
+            <li key={section.id}>
+              <a
+                className={styles.tocLink}
+                href={`#${section.id}`}
+                onClick={(event) => {
+                  event.preventDefault()
+                  focusSection(section.id)
+                  if (detailsRef.current && window.matchMedia('(max-width: 759px)').matches) {
+                    detailsRef.current.open = false
+                  }
+                }}
+              >
+                <span className={styles.tocNumber}>{index + 1}.</span>
+                {section.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
     </details>
   )
 }

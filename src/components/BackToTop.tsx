@@ -5,10 +5,11 @@ import styles from './SiteFooter.module.css'
 
 export function BackToTop() {
   return (
-    <button
-      type="button"
+    <a
+      href="#tresc"
       className={styles.backToTop}
-      onClick={() => {
+      onClick={(event) => {
+        event.preventDefault()
         const main = document.getElementById('tresc')
         window.scrollTo({ top: 0, behavior: 'auto' })
         main?.focus({ preventScroll: true })
@@ -16,6 +17,6 @@ export function BackToTop() {
     >
       <Icon name="top" size="small" />
       Wróć na górę
-    </button>
+    </a>
   )
 }

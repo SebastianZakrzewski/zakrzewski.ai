@@ -71,12 +71,6 @@
   height: auto;
 }
 
-@media (width < 760px) {
-  .art {
-    order: -1;
-  }
-}
-
 @media (width >= 760px) {
   .layout {
     grid-template-columns: minmax(0, 1fr) minmax(12rem, 18rem);
