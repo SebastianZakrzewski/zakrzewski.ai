@@ -56,31 +56,40 @@ test.describe('US16 · Biogram i kontakt', () => {
     await expect(footer.getByRole('link', { name: 'Instagram' })).toHaveCount(0)
   })
 
-  test('AC16-B: wąski ekran i /o-mnie#kontakt po odświeżeniu', async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 640 })
-    await page.goto('/o-mnie#kontakt')
-    await page.reload()
+  const contactHashViewports = [
+    { width: 320, height: 640 },
+    { width: 390, height: 844 },
+    { width: 768, height: 1024 },
+    { width: 1200, height: 900 },
+  ] as const
 
-    const heading = page.getByRole('heading', { level: 2, name: 'Kontakt' })
-    await expect(heading).toBeVisible()
-    const headerBottom = await page
-      .locator('body > header')
-      .first()
-      .evaluate((node) => {
-        const rect = node.getBoundingClientRect()
-        return rect.bottom
+  for (const viewport of contactHashViewports) {
+    test(`AC16-B: ${viewport.width}px — #kontakt po odświeżeniu bez JS`, async ({ page }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/o-mnie#kontakt')
+      await page.reload()
+
+      const heading = page.getByRole('heading', { level: 2, name: 'Kontakt' })
+      await expect(heading).toBeVisible()
+
+      const headerBottom = await page
+        .locator('body > header')
+        .first()
+        .evaluate((node) => node.getBoundingClientRect().bottom)
+      const headingTop = await heading.evaluate((node) => node.getBoundingClientRect().top)
+      expect(headingTop).toBeGreaterThanOrEqual(headerBottom)
+
+      const emailLink = page.getByTestId('about-contact-email').getByRole('link')
+      const fits = await emailLink.evaluate((node) => {
+        const el = node as HTMLElement
+        return el.scrollWidth <= el.clientWidth + 1
       })
-    const headingTop = await heading.evaluate((node) => node.getBoundingClientRect().top)
-    expect(headingTop).toBeGreaterThanOrEqual(headerBottom - 2)
+      expect(fits).toBe(true)
 
-    const emailLink = page.getByTestId('about-contact-email').getByRole('link')
-    const fits = await emailLink.evaluate((node) => {
-      const el = node as HTMLElement
-      return el.scrollWidth <= el.clientWidth + 1
+      const bodyWidth = await page.locator('body').evaluate((node) => node.scrollWidth)
+      expect(bodyWidth).toBeLessThanOrEqual(viewport.width)
     })
-    expect(fits).toBe(true)
-    await expect(page.locator('body')).toHaveJSProperty('scrollWidth', 320)
-  })
+  }
 })
 
 test.describe('US16 · portret w ciemnym motywie', () => {

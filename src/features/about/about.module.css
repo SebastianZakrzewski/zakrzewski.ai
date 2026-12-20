@@ -1,4 +1,5 @@
 .layout {
+  --z-about-contact-scroll-margin: 15rem;
   display: grid;
   gap: var(--z-section-gap);
 }
@@ -56,7 +57,7 @@
 }
 
 .section:global(#kontakt) {
-  scroll-margin-top: 10rem;
+  scroll-margin-top: var(--z-about-contact-scroll-margin);
 }
 
 .sectionTitle {
@@ -139,5 +140,11 @@
   .intro {
     grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
     gap: var(--z-space-10);
+  }
+}
+
+@media (width >= 1024px) {
+  .layout {
+    --z-about-contact-scroll-margin: 6rem;
   }
 }
