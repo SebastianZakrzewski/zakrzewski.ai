@@ -98,14 +98,18 @@ ${entries}
 function writeContentBuildModule(
   generatedDir: string,
   publicPosts: ValidatedPublishedPost[],
+  minutesBySlug: Map<string, number>,
   searchIndexPath: string,
   searchHash: string,
 ): void {
   const serializedPublic = JSON.stringify(publicPosts, null, 2)
+  const serializedMinutes = JSON.stringify(Object.fromEntries(minutesBySlug), null, 2)
   const source = `// wygenerowano przez scripts/build-content.mjs — nie edytuj ręcznie
 import type { ValidatedPublishedPost } from '../post-schema.ts'
 
 export const publicPosts = ${serializedPublic} as ValidatedPublishedPost[]
+
+export const readingMinutesBySlug = ${serializedMinutes} as Record<string, number>
 
 export const searchIndexPublicPath = '${escapeTsString(searchIndexPath)}'
 
@@ -157,7 +161,7 @@ export function buildContentArtifacts(options: BuildCatalogOptions = {}): BuildC
   writeFileSync(indexFile, `${JSON.stringify(indexPayload, null, 2)}\n`, 'utf8')
 
   writePublicMdxModule(generatedDir, publicPosts, postsDir)
-  writeContentBuildModule(generatedDir, publicPosts, indexPublicPath, hash)
+  writeContentBuildModule(generatedDir, publicPosts, minutesBySlug, indexPublicPath, hash)
 
   writeFileSync(
     join(generatedDir, 'build-fingerprint.json'),
