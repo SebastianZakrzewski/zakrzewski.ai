@@ -1,6 +1,6 @@
 import { buildContentArtifacts } from '../src/features/content/build-catalog.ts'
 
-const postsDir = process.env.CONTENT_POSTS_DIR ?? 'tests/fixtures/t05-posts'
+const postsDir = process.env.CONTENT_POSTS_DIR ?? 'content/posts'
 const today = process.env.CONTENT_TODAY
 
 try {

@@ -1,32 +1,51 @@
 import type { Metadata } from 'next'
-import {
-  listPreviewPostSlugs,
-  requirePreviewPost,
-} from '@/features/content/preview-posts.server.ts'
+import { headers } from 'next/headers'
+import { notFound, unauthorized } from 'next/navigation'
+import { checkPreviewAccess } from '@/features/content/preview-access.server.ts'
+import { requirePreviewPost } from '@/features/content/preview-posts.server.ts'
 import styles from '../../../page-shell.module.css'
 
 type PageProps = {
   params: Promise<{ slug: string }>
 }
 
-export const dynamicParams = false
-
-export function generateStaticParams(): Array<{ slug: string }> {
-  return listPreviewPostSlugs().map((slug) => ({ slug }))
-}
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const access = checkPreviewAccess(await headers())
+  if (!access.allowed) {
+    return {
+      title: 'Podgląd niedostępny · zakrzewski.ai',
+      robots: { index: false, follow: false },
+    }
+  }
   const { slug } = await params
-  const entry = requirePreviewPost(slug)
-  return {
-    title: `Podgląd: ${entry.title} · zakrzewski.ai`,
-    robots: { index: false, follow: false },
+  try {
+    const entry = requirePreviewPost(slug)
+    return {
+      title: `Podgląd: ${entry.title} · zakrzewski.ai`,
+      robots: { index: false, follow: false },
+    }
+  } catch {
+    return {
+      title: 'Podgląd niedostępny · zakrzewski.ai',
+      robots: { index: false, follow: false },
+    }
   }
 }
 
 export default async function PreviewArticlePage({ params }: PageProps) {
+  const access = checkPreviewAccess(await headers())
+  if (!access.allowed) unauthorized()
+
   const { slug } = await params
-  const entry = requirePreviewPost(slug)
+  let entry
+  try {
+    entry = requirePreviewPost(slug)
+  } catch {
+    notFound()
+  }
+
   const Content = entry.Component
   const illustration = entry.cover ? `/podglad/zasoby/${slug}/${entry.cover.file}` : undefined
   return (

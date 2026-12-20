@@ -14,8 +14,6 @@ import {
 import { readingMinutes } from './reading-time.ts'
 import { sortPublicPosts } from './sort-public-posts.ts'
 
-export const DRAFT_MARKER = 'ZNACZNIK-SZKICU-AC02-T05'
-
 export type BuildCatalogOptions = CatalogOptions & {
   generatedDir?: string
   publicAssetsDir?: string
@@ -60,6 +58,18 @@ function writePublicMdxModule(
   postsDir: string,
 ): void {
   const outFile = join(generatedDir, 'public-mdx.ts')
+  if (posts.length === 0) {
+    writeFileSync(
+      outFile,
+      `// wygenerowano przez scripts/build-content.mjs — nie edytuj ręcznie
+import type { ComponentType } from 'react'
+
+export const publicMdxBySlug: Record<string, { Component: ComponentType; post: unknown }> = {}
+`,
+      'utf8',
+    )
+    return
+  }
   const imports = posts
     .map((post, index) => {
       const mdxPath = join(postsDir, post.slug, 'index.mdx')
@@ -85,70 +95,17 @@ ${entries}
   writeFileSync(outFile, source, 'utf8')
 }
 
-function writePreviewMdxModule(
-  generatedDir: string,
-  drafts: ValidatedDraft[],
-  postsDir: string,
-): void {
-  const outFile = join(generatedDir, 'preview-mdx.ts')
-  if (drafts.length === 0) {
-    writeFileSync(
-      outFile,
-      `// wygenerowano przez scripts/build-content.mjs — nie edytuj ręcznie
-export const previewMdxBySlug = {} as const
-`,
-      'utf8',
-    )
-    return
-  }
-
-  const imports = drafts
-    .map((post, index) => {
-      const mdxPath = join(postsDir, post.slug, 'index.mdx')
-      const importPath = posixImportPath(outFile, mdxPath)
-      return `import PreviewMdx${index}, { post as previewMeta${index} } from '${escapeTsString(importPath)}'`
-    })
-    .join('\n')
-
-  const entries = drafts
-    .map(
-      (post, index) =>
-        `  '${escapeTsString(post.slug)}': { Component: PreviewMdx${index}, post: previewMeta${index} },`,
-    )
-    .join('\n')
-
-  const source = `// wygenerowano przez scripts/build-content.mjs — nie edytuj ręcznie
-${imports}
-
-export const previewMdxBySlug = {
-${entries}
-} as const
-`
-  writeFileSync(outFile, source, 'utf8')
-}
-
 function writeContentBuildModule(
   generatedDir: string,
-  postsDir: string,
   publicPosts: ValidatedPublishedPost[],
-  draftPosts: ValidatedDraft[],
   searchIndexPath: string,
   searchHash: string,
 ): void {
   const serializedPublic = JSON.stringify(publicPosts, null, 2)
-  const serializedDrafts = JSON.stringify(
-    draftPosts.map((post) => ({ slug: post.slug, title: post.title })),
-    null,
-    2,
-  )
   const source = `// wygenerowano przez scripts/build-content.mjs — nie edytuj ręcznie
-import type { ValidatedDraft, ValidatedPublishedPost } from '../post-schema.ts'
-
-export const contentPostsDir = '${escapeTsString(relative(process.cwd(), postsDir).replaceAll('\\', '/'))}'
+import type { ValidatedPublishedPost } from '../post-schema.ts'
 
 export const publicPosts = ${serializedPublic} as ValidatedPublishedPost[]
-
-export const draftPosts = ${serializedDrafts} as Pick<ValidatedDraft, 'slug' | 'title'>[]
 
 export const searchIndexPublicPath = '${escapeTsString(searchIndexPath)}'
 
@@ -164,7 +121,7 @@ function hashFile(path: string): string {
 
 export function buildContentArtifacts(options: BuildCatalogOptions = {}): BuildCatalogResult {
   const cwd = options.cwd ?? process.cwd()
-  const postsDir = resolve(cwd, options.postsDir ?? 'tests/fixtures/t05-posts')
+  const postsDir = resolve(cwd, options.postsDir ?? 'content/posts')
   const generatedDir = resolve(cwd, options.generatedDir ?? 'src/features/content/generated')
   const publicAssetsDir = resolve(cwd, options.publicAssetsDir ?? 'public/posts')
   const publicSearchDir = resolve(cwd, options.publicSearchDir ?? 'public/search')
@@ -200,15 +157,13 @@ export function buildContentArtifacts(options: BuildCatalogOptions = {}): BuildC
   writeFileSync(indexFile, `${JSON.stringify(indexPayload, null, 2)}\n`, 'utf8')
 
   writePublicMdxModule(generatedDir, publicPosts, postsDir)
-  writePreviewMdxModule(generatedDir, draftPosts, postsDir)
-  writeContentBuildModule(generatedDir, postsDir, publicPosts, draftPosts, indexPublicPath, hash)
+  writeContentBuildModule(generatedDir, publicPosts, indexPublicPath, hash)
 
   writeFileSync(
     join(generatedDir, 'build-fingerprint.json'),
     `${JSON.stringify(
       {
         publicSlugs: publicPosts.map((post) => post.slug),
-        draftSlugs: draftPosts.map((post) => post.slug),
         assetHashes: Object.fromEntries(
           publicPosts.map((post) => [
             post.slug,

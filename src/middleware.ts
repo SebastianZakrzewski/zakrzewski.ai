@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { checkPreviewAccess } from './features/content/preview-access.ts'
+import { checkPreviewAccess } from './features/content/preview-access-edge.ts'
 
 export function middleware(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl

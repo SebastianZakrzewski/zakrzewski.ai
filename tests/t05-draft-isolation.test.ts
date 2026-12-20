@@ -11,10 +11,10 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
-  DRAFT_MARKER,
   buildContentArtifacts,
   listGeneratedPublicAssetFiles,
 } from '../src/features/content/build-catalog.ts'
+import { DRAFT_MARKER } from '../src/features/content/synthetic-markers.ts'
 
 const TODAY = '2026-12-20'
 const FIXTURES = join(process.cwd(), 'tests/fixtures/t05-posts')
