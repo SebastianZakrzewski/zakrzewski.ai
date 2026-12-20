@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation'
 import type { ComponentType } from 'react'
-import { publicPosts } from './generated/content-build.ts'
+import { publicPosts, readingMinutesBySlug } from './generated/content-build.ts'
 import { publicMdxBySlug } from './generated/public-mdx.ts'
+import { toCard, type PostCard } from './to-card.ts'
 
 export type PublicPostEntry = {
   slug: string
@@ -11,6 +12,14 @@ export type PublicPostEntry = {
 
 export function listPublicPostSlugs(): string[] {
   return publicPosts.map((post) => post.slug)
+}
+
+export function publicReadingMinutes(slug: string): number {
+  return readingMinutesBySlug[slug] ?? 1
+}
+
+export function listPublicPostCards(): PostCard[] {
+  return publicPosts.map((post) => toCard(post, publicReadingMinutes(post.slug)))
 }
 
 export function getPublicPost(slug: string): PublicPostEntry | undefined {
