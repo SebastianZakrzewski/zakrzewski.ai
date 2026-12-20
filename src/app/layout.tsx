@@ -10,6 +10,8 @@ import '../design/tokens.css'
 import './globals.css'
 import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
+import { TelemetryProvider } from '../features/telemetry/TelemetryProvider.tsx'
+import { readReleaseId } from '../features/telemetry/release-id.ts'
 import { defaultRobots } from '../features/seo/indexing.ts'
 import { siteUrl } from '../features/seo/site-url.ts'
 import { themeBootstrapScript } from '../features/theme/theme'
@@ -32,6 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pl" suppressHydrationWarning>
       <head>
+        <meta name="zakrz-release-id" content={readReleaseId()} />
         <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
       </head>
       <body>
@@ -40,9 +43,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             __html: "document.documentElement.classList.add('js')",
           }}
         />
-        <SiteHeader />
-        {children}
-        <SiteFooter />
+        <TelemetryProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </TelemetryProvider>
       </body>
     </html>
   )

@@ -58,7 +58,7 @@ export function ArticleReading({
         <h1 className={styles.title}>{post.title}</h1>
         <p className={styles.lead}>{post.lead}</p>
         <div className={styles.byline} data-testid="article-byline">
-          <Link className={styles.authorLink} href="/o-mnie">
+          <Link className={styles.authorLink} href="/o-mnie" data-telemetry-author="from-article">
             <AuthorPortrait testId="article-author-portrait" className={styles.authorPortrait} />
             <span className={styles.authorName}>{AUTHOR_NAME}</span>
           </Link>
@@ -93,7 +93,7 @@ export function ArticleReading({
 
       <ArticleSources sources={post.sources} />
 
-      <ArticleReadAlso cards={readAlso} />
+      <ArticleReadAlso sourceSlug={slug} cards={readAlso} />
     </article>
   )
 }

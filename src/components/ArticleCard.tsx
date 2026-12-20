@@ -4,9 +4,10 @@ import styles from './ArticleCard.module.css'
 
 type ArticleCardProps = {
   card: PostCard
+  readAlsoSourceSlug?: string
 }
 
-export function ArticleCard({ card }: ArticleCardProps) {
+export function ArticleCard({ card, readAlsoSourceSlug }: ArticleCardProps) {
   return (
     <a
       className={styles.card}
@@ -15,6 +16,12 @@ export function ArticleCard({ card }: ArticleCardProps) {
       data-slug={card.slug}
       data-href={card.href}
       data-minutes={String(card.minutes)}
+      {...(readAlsoSourceSlug
+        ? {
+            'data-telemetry-read-also-source': readAlsoSourceSlug,
+            'data-telemetry-read-also-target': card.slug,
+          }
+        : {})}
     >
       <span className={styles.media} data-testid="article-card-cover">
         {/* Dekoracyjna okładka w linku — puste alt, żeby nie powielać nazwy dostępnej. */}

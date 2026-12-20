@@ -10,6 +10,9 @@ import { handleSpotlightTabKey } from './spotlight-focus-trap.ts'
 import { shouldApplySpotlightIndexResponse, spotlightIndexPhase } from './spotlight-index-phase.ts'
 import { spotlightOptionId } from './spotlight-option-id.ts'
 import { spotlightStatusText } from './spotlight-status-text.ts'
+import { readReleaseIdFromDocument } from '../telemetry/read-release-id-client.ts'
+import { trackTelemetryEvent } from '../telemetry/send-beacon.ts'
+import { telemetryBaseContext } from '../telemetry/TelemetryRoot.tsx'
 import { searchIndexRecords, type SearchIndexHit } from './query-search-index.ts'
 import styles from './Spotlight.module.css'
 
@@ -53,6 +56,17 @@ export function Spotlight({
   const [activeIndex, setActiveIndex] = useState(0)
   const scrollSnapshot = useRef({ x: 0, y: 0 })
   const loadRequestId = useRef(0)
+  const pendingNoHitsReport = useRef(false)
+
+  const emitSearchOutcome = useCallback((outcome: 'select' | 'no_hits', hitCount: number) => {
+    const pathname = typeof window !== 'undefined' ? window.location.pathname : '/'
+    const releaseId = readReleaseIdFromDocument()
+    trackTelemetryEvent('search_outcome', {
+      ...telemetryBaseContext(pathname, releaseId),
+      outcome,
+      hitCount,
+    })
+  }, [])
 
   const phase = spotlightIndexPhase({
     open,
@@ -111,6 +125,10 @@ export function Spotlight({
   }, [searchIndexPath])
 
   const handleClose = useCallback(() => {
+    if (pendingNoHitsReport.current) {
+      pendingNoHitsReport.current = false
+      emitSearchOutcome('no_hits', 0)
+    }
     loadRequestId.current += 1
     onClose()
     window.scrollTo(scrollSnapshot.current.x, scrollSnapshot.current.y)
@@ -118,7 +136,7 @@ export function Spotlight({
     if (trigger) {
       queueMicrotask(() => trigger.focus())
     }
-  }, [onClose, triggerRef])
+  }, [emitSearchOutcome, onClose, triggerRef])
 
   const clearQuery = useCallback(() => {
     setQuery('')
@@ -136,9 +154,11 @@ export function Spotlight({
   const navigateToActiveHit = useCallback(() => {
     const hit = hits[activeIndex]
     if (!hit) return
+    pendingNoHitsReport.current = false
+    emitSearchOutcome('select', hits.length)
     onClose()
     void router.push(postHref(hit.slug))
-  }, [activeIndex, hits, onClose, router])
+  }, [activeIndex, emitSearchOutcome, hits, onClose, router])
 
   openRef.current = open
   queryRef.current = query
@@ -157,6 +177,11 @@ export function Spotlight({
     if (!open || phase !== 'ready' || !payload) return
     applyQuery(payload, query)
   }, [applyQuery, open, payload, phase, query])
+
+  useEffect(() => {
+    const trimmed = query.trim()
+    pendingNoHitsReport.current = phase === 'ready' && trimmed.length > 0 && hits.length === 0
+  }, [hits.length, phase, query])
 
   useEffect(() => {
     setActiveIndex((index) => {
@@ -379,7 +404,11 @@ export function Spotlight({
                     className={styles.resultLink}
                     href={postHref(hit.slug)}
                     tabIndex={-1}
-                    onClick={() => onClose()}
+                    onClick={() => {
+                      pendingNoHitsReport.current = false
+                      emitSearchOutcome('select', hits.length)
+                      onClose()
+                    }}
                   >
                     {hit.cover ? (
                       // eslint-disable-next-line @next/next/no-img-element

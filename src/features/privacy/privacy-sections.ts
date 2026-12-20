@@ -40,11 +40,21 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     id: 'sekcja-5',
     title: 'Wyszukiwarka lokalna',
     paragraphs: [
-      'Wyszukiwarka Spotlight pobiera do przeglądarki indeks opublikowanych materiałów i przeszukuje go lokalnie. Treść wpisywanej frazy nie jest wysyłana do zewnętrznej analityki w wersji MVP.',
+      'Wyszukiwarka Spotlight pobiera do przeglądarki indeks opublikowanych materiałów i przeszukuje go lokalnie. Treść wpisywanej frazy ani pojedyncze naciśnięcia klawiszy nie są zapisywane w pomiarach ani logach serwisu.',
+      'Wysłane jest wyłącznie zbiorcze zdarzenie search_outcome z informacją, czy wybrano wynik lub czy nie było trafień, bez treści zapytania.',
     ],
   },
   {
     id: 'sekcja-6',
+    title: 'Pomiary bez plików cookie',
+    paragraphs: [
+      'Serwis korzysta z pierwszoplanowego beacona (POST /api/telemetry) zapisującego zdarzenia w formie zbiorczej, bez plików cookie i bez identyfikatorów pozwalających śledzić osobę. Schemat pól jest zgodny z podejściem privacy-first (kompatybilnym z Vercel Web Analytics / Plausible).',
+      'Rejestrowane nazwy zdarzeń to m.in.: view_post (odsłona artykułu z rekomendacjami „Czytaj także”), related_open (co najwyżej jedno potwierdzone przejście do innego wpisu z rekomendacji na odsłonę), author_open, contact_click (zamiar kontaktu e-mail — bez potwierdzenia wysłania wiadomości), search_outcome oraz web_vital (LCP, CLS, INP po interakcji) z typem strony i klasą urządzenia (mobile lub desktop).',
+      'Zdarzenia nie zawierają pełnych adresów URL z parametrami zapytania, surowych fraz wyszukiwania, treści wiadomości ani danych pozwalających bezpośrednio zidentyfikować czytelnika. Zbiorcze dane telemetryczne są przechowywane po stronie hostingu przez 12 miesięcy, po czym są usuwane lub dalej agregowane.',
+    ],
+  },
+  {
+    id: 'sekcja-7',
     title: 'Prawa i kontakt',
     paragraphs: [
       'Masz prawo poprosić o informację o przetwarzaniu danych, sprostowanie, usunięcie lub ograniczenie przetwarzania, jeśli dotyczy to przetwarzania Twoich danych osobowych. Możesz złożyć sprzeciw wobec przetwarzania oraz skorzystać ze skargi do Prezesa UODO.',
