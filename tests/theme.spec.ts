@@ -3,6 +3,8 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test'
 test.use({ javaScriptEnabled: true })
 
 const viewport = { width: 1200, height: 900 }
+const portraitViewportWidths = [320, 390, 768, 1200, 1440] as const
+const SCREENSHOT_INSET = 2
 
 type PortraitMetrics = {
   src: string
@@ -16,12 +18,6 @@ type PortraitMetrics = {
   y: number
 }
 
-type PixelPayload = {
-  width: number
-  height: number
-  data: number[]
-}
-
 type DecorationAudit =
   | {
       ok: true
@@ -30,6 +26,15 @@ type DecorationAudit =
       ok: false
       problems: string[]
     }
+
+type PngCompareResult =
+  | {
+      ok: false
+      reason: 'size-mismatch'
+      light: { w: number; h: number }
+      dark: { w: number; h: number }
+    }
+  | { ok: true; diffPixels: number; innerW: number; innerH: number }
 
 async function scrollDeep(page: Page) {
   await page.waitForSelector('main')
@@ -74,6 +79,10 @@ async function readPortraitMetrics(page: Page, testId: string): Promise<Portrait
   })
 }
 
+function expectSquarePortrait(metrics: PortraitMetrics) {
+  expect(Math.abs(metrics.width - metrics.height)).toBeLessThanOrEqual(2)
+}
+
 async function auditPortraitAncestors(page: Page, testId: string): Promise<DecorationAudit> {
   return page.getByTestId(testId).evaluate((img) => {
     const problems: string[] = []
@@ -109,63 +118,85 @@ async function auditPortraitAncestors(page: Page, testId: string): Promise<Decor
   })
 }
 
-async function readPortraitPixels(page: Page, testId: string, inset = 1): Promise<PixelPayload> {
-  return page.getByTestId(testId).evaluate(async (node, insetPx) => {
-    const img = node as HTMLImageElement
-    if (!img.complete) await img.decode()
-    const rect = img.getBoundingClientRect()
-    const dw = Math.floor(rect.width)
-    const dh = Math.floor(rect.height)
-    const sw = Math.max(1, dw - insetPx * 2)
-    const sh = Math.max(1, dh - insetPx * 2)
-    const canvas = document.createElement('canvas')
-    canvas.width = sw
-    canvas.height = sh
-    const ctx = canvas.getContext('2d')
-    if (!ctx) throw new Error('Brak kontekstu canvas')
-    ctx.drawImage(img, insetPx, insetPx, sw, sh, 0, 0, sw, sh)
-    const { data } = ctx.getImageData(0, 0, sw, sh)
-    return { width: sw, height: sh, data: [...data] }
-  }, inset)
-}
-
-function expectPixelsEqual(a: PixelPayload, b: PixelPayload) {
-  expect(a.width).toBe(b.width)
-  expect(a.height).toBe(b.height)
-  expect(a.data.length).toBe(b.data.length)
-  let diffPixels = 0
-  for (let i = 0; i < a.data.length; i += 4) {
-    if (
-      a.data[i] !== b.data[i] ||
-      a.data[i + 1] !== b.data[i + 1] ||
-      a.data[i + 2] !== b.data[i + 2]
-    ) {
-      diffPixels += 1
-    }
-  }
-  expect(diffPixels).toBe(0)
-}
-
-async function attachPortraitScreenshot(
-  page: Page,
-  testId: string,
-  testInfo: TestInfo,
-  label: string,
-) {
+async function capturePortraitScreenshot(page: Page, testId: string): Promise<Buffer> {
   const portrait = page.getByTestId(testId)
-  const box = await portrait.boundingBox()
-  expect(box).not.toBeNull()
-  const inset = 1
-  const shot = await page.screenshot({
-    clip: {
-      x: box!.x + inset,
-      y: box!.y + inset,
-      width: Math.max(1, box!.width - inset * 2),
-      height: Math.max(1, box!.height - inset * 2),
+  await expect(portrait).toBeVisible()
+  return portrait.screenshot()
+}
+
+async function compareRenderedPortraitPngs(page: Page, light: Buffer, dark: Buffer) {
+  const result: PngCompareResult = await page.evaluate(
+    async ({ lightB64, darkB64, insetPx }) => {
+      function loadPng(dataUrl: string): Promise<ImageData> {
+        return new Promise((resolve, reject) => {
+          const image = new Image()
+          image.onload = () => {
+            const canvas = document.createElement('canvas')
+            canvas.width = image.naturalWidth
+            canvas.height = image.naturalHeight
+            const ctx = canvas.getContext('2d')
+            if (!ctx) {
+              reject(new Error('Brak kontekstu canvas'))
+              return
+            }
+            ctx.drawImage(image, 0, 0)
+            resolve(ctx.getImageData(0, 0, canvas.width, canvas.height))
+          }
+          image.onerror = () => reject(new Error('Nie udało się wczytać PNG'))
+          image.src = dataUrl
+        })
+      }
+
+      const [lightData, darkData] = await Promise.all([
+        loadPng(`data:image/png;base64,${lightB64}`),
+        loadPng(`data:image/png;base64,${darkB64}`),
+      ])
+
+      if (lightData.width !== darkData.width || lightData.height !== darkData.height) {
+        return {
+          ok: false as const,
+          reason: 'size-mismatch' as const,
+          light: { w: lightData.width, h: lightData.height },
+          dark: { w: darkData.width, h: darkData.height },
+        }
+      }
+
+      const w = lightData.width
+      const h = lightData.height
+      const innerW = Math.max(1, w - insetPx * 2)
+      const innerH = Math.max(1, h - insetPx * 2)
+      let diffPixels = 0
+      for (let row = insetPx; row < insetPx + innerH; row += 1) {
+        for (let col = insetPx; col < insetPx + innerW; col += 1) {
+          const i = (row * w + col) * 4
+          if (
+            lightData.data[i] !== darkData.data[i] ||
+            lightData.data[i + 1] !== darkData.data[i + 1] ||
+            lightData.data[i + 2] !== darkData.data[i + 2] ||
+            lightData.data[i + 3] !== darkData.data[i + 3]
+          ) {
+            diffPixels += 1
+          }
+        }
+      }
+
+      return { ok: true as const, diffPixels, innerW, innerH }
     },
-  })
-  await testInfo.attach(label, { body: shot, contentType: 'image/png' })
-  return shot
+    {
+      lightB64: light.toString('base64'),
+      darkB64: dark.toString('base64'),
+      insetPx: SCREENSHOT_INSET,
+    },
+  )
+
+  expect(result.ok).toBe(true)
+  if (result.ok) {
+    expect(result.diffPixels).toBe(0)
+  }
+}
+
+async function attachPortraitBuffer(testInfo: TestInfo, label: string, body: Buffer) {
+  await testInfo.attach(label, { body, contentType: 'image/png' })
 }
 
 async function readTheme(page: Page) {
@@ -184,6 +215,21 @@ async function toggleToDark(page: Page) {
 }
 
 test.describe('US06 motyw i typografia', () => {
+  test('portrety hero i biogramu mają kadr ~1:1 na szerokościach granicznych', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('zakrzewski-theme', 'light')
+    })
+
+    for (const width of portraitViewportWidths) {
+      await page.setViewportSize({ width, height: 900 })
+      for (const path of ['/', '/o-mnie'] as const) {
+        const testId = path === '/' ? 'hero-portrait' : 'about-portrait'
+        await page.goto(path)
+        expectSquarePortrait(await readPortraitMetrics(page, testId))
+      }
+    }
+  })
+
   test('AC06-P zapamiętuje ciemny motyw i stosuje tokeny oraz fonty', async ({ page }) => {
     await page.setViewportSize(viewport)
     await page.addInitScript(() => {
@@ -252,6 +298,7 @@ test.describe('US06 motyw i typografia', () => {
       .evaluate((node) => (node as HTMLButtonElement).click())
     expect(page.url()).toBe(articleUrl)
     expect(Math.abs((await page.evaluate(() => window.scrollY)) - articleScroll)).toBeLessThan(4)
+    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark')
   })
 
   test('AC06-B portrety na starcie i w biogramie pozostają identyczne po przełączeniu motywu', async ({
@@ -268,6 +315,7 @@ test.describe('US06 motyw i typografia', () => {
     ]) {
       await page.goto(path)
       const lightMetrics = await readPortraitMetrics(page, testId)
+      expectSquarePortrait(lightMetrics)
       expect(lightMetrics.filter).toBe('none')
       expect(lightMetrics.opacity).toBe('1')
       expect(lightMetrics.mixBlendMode).toBe('normal')
@@ -277,8 +325,8 @@ test.describe('US06 motyw i typografia', () => {
       const lightAudit = await auditPortraitAncestors(page, testId)
       expect(lightAudit).toEqual({ ok: true })
 
-      const lightPixels = await readPortraitPixels(page, testId)
-      await attachPortraitScreenshot(page, testId, testInfo, `${label}-light.png`)
+      const lightShot = await capturePortraitScreenshot(page, testId)
+      await attachPortraitBuffer(testInfo, `${label}-light.png`, lightShot)
 
       await toggleToDark(page)
 
@@ -288,9 +336,9 @@ test.describe('US06 motyw i typografia', () => {
       const darkAudit = await auditPortraitAncestors(page, testId)
       expect(darkAudit).toEqual({ ok: true })
 
-      const darkPixels = await readPortraitPixels(page, testId)
-      expectPixelsEqual(lightPixels, darkPixels)
-      await attachPortraitScreenshot(page, testId, testInfo, `${label}-dark.png`)
+      const darkShot = await capturePortraitScreenshot(page, testId)
+      await compareRenderedPortraitPngs(page, lightShot, darkShot)
+      await attachPortraitBuffer(testInfo, `${label}-dark.png`, darkShot)
 
       await page.getByRole('button', { name: 'Włącz tryb jasny' }).evaluate((node) => {
         ;(node as HTMLButtonElement).click()
