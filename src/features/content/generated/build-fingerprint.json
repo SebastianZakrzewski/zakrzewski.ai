@@ -1,9 +1,5 @@
 {
-  "publicSlugs": [
-    "plan-eksperymentu-us19"
-  ],
-  "assetHashes": {
-    "plan-eksperymentu-us19": "fcc76637ab99"
-  },
-  "searchIndexHash": "f879f6730054"
+  "publicSlugs": [],
+  "assetHashes": {},
+  "searchIndexHash": "5072e8bcd131"
 }

@@ -1,6 +1,6 @@
 .portrait {
   display: block;
-  width: auto;
+  width: 100%;
   height: auto;
   max-width: 28rem;
   aspect-ratio: 1 / 1;

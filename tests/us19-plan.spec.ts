@@ -150,7 +150,8 @@ test.describe('US19 · Plan badania', () => {
         'kalendarzu testowym',
       )
 
-      await page.goto(`${origin}${articleHref}`)
+      await featuredLink.click()
+      await expect(page).toHaveURL(`${origin}${articleHref}`)
       await expect(page.getByTestId('article-experiment-status')).toHaveText('Plan eksperymentu')
       await expect(page.getByTestId('article-research-question')).toContainText(
         'kalendarzu testowym',
