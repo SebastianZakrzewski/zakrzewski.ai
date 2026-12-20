@@ -10,6 +10,7 @@ import {
 } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
+import { createServer } from 'node:net'
 import { execSync, spawn, type ChildProcess } from 'node:child_process'
 import { expect, test } from '@playwright/test'
 
@@ -21,7 +22,28 @@ const COVER = join(ROOT, 'tests/fixtures/t05-posts/publikacja-alfa/okladka.webp'
 const TODAY = '2026-12-20'
 const PREVIEW_TOKEN = process.env.PREVIEW_ACCESS_TOKEN ?? 'playwright-preview-token'
 
-const ISOLATED_BASE_PORT = 3310
+function getFreePort(): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const server = createServer()
+    server.once('error', reject)
+    server.listen(0, '127.0.0.1', () => {
+      const address = server.address()
+      const port = typeof address === 'object' && address ? address.port : 0
+      server.close(() => resolve(port))
+    })
+  })
+}
+
+function isolatedProcessEnv(port: number): NodeJS.ProcessEnv {
+  const env = { ...process.env }
+  delete env.APP_ENV
+  delete env.VERCEL_ENV
+  return {
+    ...env,
+    SITE_URL: `http://127.0.0.1:${port}`,
+    PREVIEW_ACCESS_TOKEN: PREVIEW_TOKEN,
+  }
+}
 
 function writePosts(postsDir: string, count: number): string[] {
   mkdirSync(postsDir, { recursive: true })
@@ -76,26 +98,39 @@ function cloneWorkspace(): string {
   return work
 }
 
-function buildWorkspace(work: string, postsDir: string): void {
+function buildWorkspace(work: string, postsDir: string, port: number): void {
   const env = {
-    ...process.env,
+    ...isolatedProcessEnv(port),
     CONTENT_POSTS_DIR: postsDir,
     CONTENT_TODAY: TODAY,
-    PREVIEW_ACCESS_TOKEN: PREVIEW_TOKEN,
-    SITE_URL: 'http://127.0.0.1:3199',
   }
   execSync('node scripts/build-content.mjs', { cwd: work, env, stdio: 'inherit' })
   execSync('npx next build --webpack', { cwd: work, env, stdio: 'inherit' })
 }
 
+async function releasePort(port: number): Promise<void> {
+  try {
+    execSync(`fuser -k ${port}/tcp`, { stdio: 'ignore' })
+  } catch {
+    // port wolny lub brak fuser
+  }
+  try {
+    const pids = execSync(`lsof -ti :${port} -sTCP:LISTEN`, { encoding: 'utf8' }).trim()
+    if (pids) {
+      for (const pid of pids.split('\n')) {
+        if (pid) process.kill(Number(pid), 'SIGTERM')
+      }
+    }
+  } catch {
+    // port wolny
+  }
+  await new Promise((resolve) => setTimeout(resolve, 400))
+}
+
 function startServer(work: string, port: number): ChildProcess {
   return spawn('npx', ['next', 'start', '--hostname', '127.0.0.1', `--port`, String(port)], {
     cwd: work,
-    env: {
-      ...process.env,
-      SITE_URL: `http://127.0.0.1:${port}`,
-      PREVIEW_ACCESS_TOKEN: PREVIEW_TOKEN,
-    },
+    env: isolatedProcessEnv(port),
     stdio: 'pipe',
   })
 }
@@ -106,12 +141,22 @@ function publicSlugCountInBuild(work: string): number {
   return [...publicSection.matchAll(/"slug":/g)].length
 }
 
-async function waitForServer(port: number): Promise<void> {
+async function waitForServer(port: number, child: ChildProcess): Promise<void> {
   const deadline = Date.now() + 120_000
   while (Date.now() < deadline) {
+    if (child.exitCode !== null) {
+      throw new Error(
+        `Proces next start zakończył się (kod ${child.exitCode}). Port ${port} jest prawdopodobnie zajęty.`,
+      )
+    }
     try {
       const response = await fetch(`http://127.0.0.1:${port}/artykuly`)
-      if (response.ok) return
+      if (!response.ok) continue
+      const html = await response.text()
+      const chunkPath = html.match(/src="(\/_next\/static\/chunks\/webpack-[^"]+)"/)?.[1]
+      if (!chunkPath) continue
+      const chunk = await fetch(`http://127.0.0.1:${port}${chunkPath}`)
+      if (chunk.status === 200) return
     } catch {
       // retry
     }
@@ -120,7 +165,11 @@ async function waitForServer(port: number): Promise<void> {
   throw new Error(`Serwer na porcie ${port} nie wystartował na czas.`)
 }
 
-async function stopServerAndRemoveWork(child: ChildProcess, work: string): Promise<void> {
+async function stopServerAndRemoveWork(
+  child: ChildProcess,
+  work: string,
+  port: number,
+): Promise<void> {
   if (!child.killed) {
     child.kill('SIGTERM')
     await new Promise<void>((resolve) => {
@@ -134,7 +183,7 @@ async function stopServerAndRemoveWork(child: ChildProcess, work: string): Promi
       })
     })
   }
-  await new Promise((resolve) => setTimeout(resolve, 300))
+  await releasePort(port)
   try {
     rmSync(work, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 })
   } catch {
@@ -142,30 +191,31 @@ async function stopServerAndRemoveWork(child: ChildProcess, work: string): Promi
   }
 }
 
-function prepareCatalogServer(postCount: number): {
+async function prepareCatalogServer(postCount: number): Promise<{
   baseURL: string
   slugs: string[]
   cleanup: () => Promise<void>
   port: number
-} {
-  const port = ISOLATED_BASE_PORT + postCount
+}> {
+  const port = await getFreePort()
   const work = cloneWorkspace()
   const postsDir = join(work, 'tests', 'us09-synthetic-posts')
   rmSync(postsDir, { recursive: true, force: true })
   const slugs = postCount > 0 ? writePosts(postsDir, postCount) : []
   if (postCount === 0) mkdirSync(postsDir, { recursive: true })
-  buildWorkspace(work, postsDir)
+  buildWorkspace(work, postsDir, port)
   const builtCount = publicSlugCountInBuild(work)
   if (builtCount !== postCount) {
     throw new Error(`Oczekiwano ${postCount} publikacji w buildzie, jest ${builtCount}.`)
   }
   const child = startServer(work, port)
+  await waitForServer(port, child)
   const baseURL = `http://127.0.0.1:${port}`
   return {
     baseURL,
     slugs,
     port,
-    cleanup: () => stopServerAndRemoveWork(child, work),
+    cleanup: () => stopServerAndRemoveWork(child, work, port),
   }
 }
 
@@ -189,9 +239,8 @@ test.describe('US09 · Przeglądanie archiwum', () => {
 
   test('AC09-P: 8 wpisów — wyróżnienie, sześć kart, doładowanie ósmego', async ({ page }) => {
     test.setTimeout(180_000)
-    const server = prepareCatalogServer(8)
+    const server = await prepareCatalogServer(8)
     try {
-      await waitForServer(server.port)
       await page.setViewportSize(desktop)
       await page.goto(`${server.baseURL}/artykuly`, { waitUntil: 'networkidle' })
 
@@ -218,9 +267,8 @@ test.describe('US09 · Przeglądanie archiwum', () => {
 
   test('AC09-N: brak publikacji — komunikat, bez wyróżnienia i przycisku', async ({ page }) => {
     test.setTimeout(180_000)
-    const server = prepareCatalogServer(0)
+    const server = await prepareCatalogServer(0)
     try {
-      await waitForServer(server.port)
       await page.goto(`${server.baseURL}/artykuly`, { waitUntil: 'networkidle' })
       await expect(page.getByText('Brak publikacji w bieżącym katalogu.')).toBeVisible()
       await expect(page.getByTestId('archive-featured')).toHaveCount(0)
@@ -233,9 +281,8 @@ test.describe('US09 · Przeglądanie archiwum', () => {
 
   test('AC09-B (7 wpisów): pełna lista bez przycisku na desktopie', async ({ page }) => {
     test.setTimeout(180_000)
-    const server = prepareCatalogServer(7)
+    const server = await prepareCatalogServer(7)
     try {
-      await waitForServer(server.port)
       await page.setViewportSize(desktop)
       await page.goto(`${server.baseURL}/artykuly`, { waitUntil: 'networkidle' })
       await expect(page.getByTestId('article-card')).toHaveCount(7)

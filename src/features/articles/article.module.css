@@ -118,6 +118,7 @@
   margin: var(--z-space-8) 0 var(--z-space-4);
   font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
   color: var(--z-heading);
+  scroll-margin-top: calc(var(--header-height, 84px) + 1rem);
 }
 
 .article .body p,
@@ -169,21 +170,33 @@
   max-width: var(--z-reading-max);
 }
 
-.tocToggle {
+.tocDetails {
+  border: var(--z-line-width) solid var(--z-border);
+  border-radius: var(--z-radius-sm);
+  background: var(--z-panel);
+  padding: var(--z-space-2) var(--z-space-3);
+}
+
+.tocSummary {
   display: inline-flex;
   align-items: center;
   gap: var(--z-space-2);
   min-height: 44px;
-  padding: var(--z-space-2) var(--z-space-3);
-  border: var(--z-line-width) solid var(--z-border);
-  border-radius: var(--z-radius-sm);
-  background: var(--z-panel);
   font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-display);
   color: var(--z-heading);
   cursor: pointer;
+  list-style: none;
 }
 
-.tocToggle:focus-visible {
+.tocSummary::-webkit-details-marker {
+  display: none;
+}
+
+.tocSummary::marker {
+  content: '';
+}
+
+.tocSummary:focus-visible {
   outline: var(--z-focus-width) solid var(--z-focus);
   outline-offset: var(--z-focus-offset);
 }
@@ -206,13 +219,11 @@
   min-height: 44px;
   align-items: center;
   padding: var(--z-space-2) var(--z-space-3);
-  border: 0;
   border-radius: var(--z-radius-sm);
-  background: transparent;
   text-align: left;
   font: inherit;
   color: var(--z-link);
-  cursor: pointer;
+  text-decoration: none;
 }
 
 .tocLink:hover,

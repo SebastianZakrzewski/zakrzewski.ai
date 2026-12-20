@@ -1,7 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useMemo, useState } from 'react'
 import { ArticleCard } from '@/components/ArticleCard.tsx'
 import type { PostCard } from '@/features/content/to-card.ts'
 import {
@@ -21,9 +20,6 @@ type ArchiveListingProps = {
 }
 
 export function ArchiveListing({ cards, categoryParam, formatParam }: ArchiveListingProps) {
-  const searchParams = useSearchParams()
-  const filterKey = `${searchParams.get('kategoria') ?? ''}|${searchParams.get('format') ?? ''}`
-
   const { hasActiveFilters } = useMemo(
     () => parseArchiveFilterParams(categoryParam, formatParam),
     [categoryParam, formatParam],
@@ -37,11 +33,6 @@ export function ArchiveListing({ cards, categoryParam, formatParam }: ArchiveLis
   const [visibleCount, setVisibleCount] = useState(() =>
     initialVisibleGridCount(sections.gridCards.length),
   )
-
-  useEffect(() => {
-    setVisibleCount(initialVisibleGridCount(sections.gridCards.length))
-  }, [filterKey, sections.gridCards.length])
-
   const visibleGrid = sections.gridCards.slice(0, visibleCount)
   const showMore = canShowMore(visibleCount, sections.gridCards.length)
 
