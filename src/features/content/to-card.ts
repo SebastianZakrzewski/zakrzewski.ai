@@ -14,6 +14,7 @@ export type PostCard = {
   experimentStage?: (typeof EXPERIMENT_STAGES)[number]
   coverUrl: string
   coverAlt: string
+  coverCrop?: string
 }
 
 export function toCard(post: ValidatedPublishedPost, minutes: number): PostCard {
@@ -29,5 +30,6 @@ export function toCard(post: ValidatedPublishedPost, minutes: number): PostCard 
     experimentStage: post.experiment?.stage,
     coverUrl: publicCoverUrl(post.slug, post.cover.file),
     coverAlt: post.cover.alt,
+    coverCrop: post.cover.coverCrop,
   }
 }

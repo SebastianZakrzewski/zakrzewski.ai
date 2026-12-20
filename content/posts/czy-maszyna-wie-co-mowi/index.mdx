@@ -1,0 +1,46 @@
+export const post = {
+  status: 'published',
+  title: 'Czy maszyna wie, co mówi?',
+  lead:
+    'Dwa warianty tego samego żartu pokazują, że model może „dowieźć” punkt, nawet gdy nie rozumie gry słów — i że bez sprawdzenia źródeł łatwo wziąć błyskotliwą frazę za dowód rozumienia.',
+  author: 'sebastian-zakrzewski',
+  category: 'ai',
+  format: 'explainer',
+  tags: ['humor', 'język', 'weryfikacja'],
+  publishedAt: '2026-12-17',
+  cover: {
+    file: 'okladka.png',
+    alt: 'Niebieska okładka z geometrycznym pasem światła i tytułem o humorze AI.',
+    coverCrop: '58% 42%',
+    rights:
+      'Ilustracja okładki: Sebastian Zakrzewski, wygenerowana editorialnie dla zakrzewski.ai, pełne prawa do użytku na stronie autora.',
+  },
+  sources: [
+    {
+      title: 'On the Dangers of Stochastic Parrots (Bender i in., 2021)',
+      url: 'https://dl.acm.org/doi/10.1145/3442188.3445922',
+    },
+    {
+      title: 'GPT-4 Technical Report (OpenAI, 2023)',
+      url: 'https://arxiv.org/abs/2303.08774',
+    },
+  ],
+}
+
+## Dwa warianty, jedna pułapka
+
+Żart o sabotażu fabrycznym brzmi inaczej, gdy podmienimy **jedno słowo kluczowe**. W wariancie A model słyszy klasyczny dowcip frekwencyjny i kończy zdańki oczekiwanym „nie pracuję”. W wariancie B zostawiamy tę samą konstrukcję, ale zamieniamy kontekst na termin techniczny — i nagle asystent tłumaczy metaforycznie, choć żadnej gry słów już nie ma.
+
+To nie jest dowód, że „AI nie rozumie”. To przypomnienie, że **statystyczna plausybilność** bywa mylona z rozumieniem intencji.
+
+## Jak sprawdziłem odpowiedzi
+
+Dla obu wariantów przygotowałem identyczne polecenie systemowe: nie wymyślaj źródeł, oznacz niepewność. Następnie poprosiłem o krótkie wyjaśnienie, **dlaczego zdanie jest (lub nie jest) śmieszne**. Oczekiwany wzorzec to wskazanie mechanizmu żartu (niespodziewane rozstrzygnięcie), a nie przepisanie fabuły.
+
+## Czego nie wolno wywnioskować
+
+Żaden z wariantów nie dowodzi samodzielnego „poczucia humoru”. Jeśli produkt ma wdrażać treści na podstawie jednej odpowiedzi modelu, potrzebuje **procedury weryfikacji**: porównanie z bazą sprawdzonych faktów, log zmian promptu i jawne granice kompetencji.
+
+## Wniosek dla czytelnika
+
+Zanim skopiujesz błyskotliwą odpowiedź do prezentacji, zapytaj: **czy model opisał mechanizm, czy tylko podał brzmienie prawdopodobne?** W wariancie z żartem różnica jest widoczna w jednym zdaniu — w biznesie często ujawnia się dopiero po kosztownej decyzji.

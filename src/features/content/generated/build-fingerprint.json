@@ -1,5 +1,9 @@
 {
-  "publicSlugs": [],
-  "assetHashes": {},
-  "searchIndexHash": "5072e8bcd131"
+  "publicSlugs": [
+    "jedyny-plan-eksperymentu"
+  ],
+  "assetHashes": {
+    "jedyny-plan-eksperymentu": "fcc76637ab99"
+  },
+  "searchIndexHash": "fee1e8dbc950"
 }

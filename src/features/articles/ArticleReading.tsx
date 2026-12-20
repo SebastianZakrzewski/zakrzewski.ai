@@ -83,7 +83,13 @@ export function ArticleReading({
         </div>
       </header>
 
-      <ArticleCover slug={slug} file={post.cover.file} alt={post.cover.alt} src={coverSrc} />
+      <ArticleCover
+        slug={slug}
+        file={post.cover.file}
+        alt={post.cover.alt}
+        src={coverSrc}
+        coverCrop={post.cover.coverCrop}
+      />
 
       <ArticleTableOfContents entries={toc} />
 
