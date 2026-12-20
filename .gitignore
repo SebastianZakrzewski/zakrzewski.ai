@@ -12,6 +12,10 @@ next-env.d.ts
 coverage/
 test-results/
 playwright-report/
+docs/evidence/us25-cold-loads.json
+docs/evidence/us25-scale-benchmark.json
+tests/fixtures/us25-perf-posts/*
+!tests/fixtures/us25-perf-posts/.gitkeep
 ops/us30-drill-journal.json
 .DS_Store
 *.pem

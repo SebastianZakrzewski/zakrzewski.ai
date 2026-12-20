@@ -1,0 +1,102 @@
+{
+  "calibratedAt": "2026-12-20T05:31:17.669Z",
+  "coldSummary": [
+    {
+      "profile": "mobile",
+      "route": "/",
+      "medianLcpMs": 140,
+      "medianCls": 0,
+      "medianTransferKiB": 297.8427734375
+    },
+    {
+      "profile": "mobile",
+      "route": "/artykuly",
+      "medianLcpMs": 124,
+      "medianCls": 0,
+      "medianTransferKiB": 295.693359375
+    },
+    {
+      "profile": "mobile",
+      "route": "/artykuly/publikacja-alfa",
+      "medianLcpMs": 132,
+      "medianCls": 0,
+      "medianTransferKiB": 297.9638671875
+    },
+    {
+      "profile": "mobile",
+      "route": "/laboratorium",
+      "medianLcpMs": 124,
+      "medianCls": 0,
+      "medianTransferKiB": 265.8212890625
+    },
+    {
+      "profile": "desktop",
+      "route": "/",
+      "medianLcpMs": 56,
+      "medianCls": 0,
+      "medianTransferKiB": 303.6591796875
+    },
+    {
+      "profile": "desktop",
+      "route": "/artykuly",
+      "medianLcpMs": 68,
+      "medianCls": 0,
+      "medianTransferKiB": 307.4931640625
+    },
+    {
+      "profile": "desktop",
+      "route": "/artykuly/publikacja-alfa",
+      "medianLcpMs": 56,
+      "medianCls": 0,
+      "medianTransferKiB": 305.28515625
+    },
+    {
+      "profile": "desktop",
+      "route": "/laboratorium",
+      "medianLcpMs": 56,
+      "medianCls": 0,
+      "medianTransferKiB": 303.611328125
+    }
+  ],
+  "scaleRows": [
+    {
+      "publicPostCount": 3,
+      "uniquePublicSlugs": 3,
+      "indexSlugCount": 3,
+      "sitemapArticleSlugCount": 3,
+      "slugsConsistent": true,
+      "sampleHref": "/artykuly/publikacja-gamma",
+      "contentBuildMs": 32,
+      "searchIndexSizeKiB": 1.19,
+      "searchQueryLatencyMs": 0.581,
+      "searchHitCount": 2,
+      "searchIndexHash": "70b90b861808"
+    },
+    {
+      "publicPostCount": 50,
+      "uniquePublicSlugs": 50,
+      "indexSlugCount": 50,
+      "sitemapArticleSlugCount": 50,
+      "slugsConsistent": true,
+      "sampleHref": "/artykuly/skala-0028",
+      "contentBuildMs": 108,
+      "searchIndexSizeKiB": 34.03,
+      "searchQueryLatencyMs": 0.179,
+      "searchHitCount": 50,
+      "searchIndexHash": "da464464b9f1"
+    },
+    {
+      "publicPostCount": 500,
+      "uniquePublicSlugs": 500,
+      "indexSlugCount": 500,
+      "sitemapArticleSlugCount": 500,
+      "slugsConsistent": true,
+      "sampleHref": "/artykuly/skala-0028",
+      "contentBuildMs": 550,
+      "searchIndexSizeKiB": 342.71,
+      "searchQueryLatencyMs": 1.418,
+      "searchHitCount": 500,
+      "searchIndexHash": "13263fafe918"
+    }
+  ]
+}
