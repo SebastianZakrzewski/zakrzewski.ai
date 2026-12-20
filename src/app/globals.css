@@ -1,3 +1,7 @@
+:root {
+  --header-height: 84px;
+}
+
 body {
   margin: 0;
   background: var(--z-page);
