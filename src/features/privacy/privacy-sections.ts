@@ -47,7 +47,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     id: 'sekcja-6',
     title: 'Prawa i kontakt',
     paragraphs: [
-      'Masz prawo poprosić o informację o przetwarzaniu danych, sprostowanie, usunięcie lub ograniczenie przetwarzania, jeśli dotyczy Cię danych osobowych. Możesz złożyć sprzeciw wobec przetwarzania oraz skorzystać ze skargi do Prezesa UODO.',
+      'Masz prawo poprosić o informację o przetwarzaniu danych, sprostowanie, usunięcie lub ograniczenie przetwarzania, jeśli dotyczy przetwarzania Twoich danych osobowych. Możesz złożyć sprzeciw wobec przetwarzania oraz skorzystać ze skargi do Prezesa UODO.',
       'W sprawach prywatności skontaktuj się z autorem przez sekcję kontaktową na stronie /o-mnie#kontakt po jej udostępnieniu.',
     ],
   },

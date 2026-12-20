@@ -181,6 +181,16 @@ test.describe('US17 · Stopka, prywatność i 404 (T07)', () => {
       await expect(toc).not.toHaveAttribute('open', '')
     })
 
+    test('footer Kontakt na telefonie: #kontakt pod sticky header', async ({ page }) => {
+      await page.setViewportSize(phone)
+      await page.goto('/')
+      const footer = page.getByTestId('site-footer')
+      await footer.scrollIntoViewIfNeeded()
+      await footer.getByRole('link', { name: 'Kontakt' }).click()
+      await expect(page).toHaveURL(/\/o-mnie#kontakt$/)
+      await expectHeadingClearOfStickyHeader(page, 'kontakt')
+    })
+
     test('404 na telefonie: akcje przed ilustracją', async ({ page }) => {
       await page.setViewportSize(phone)
       const response = await page.goto('/nieznana-sciezka-us17')

@@ -39,7 +39,7 @@ export default function AboutPage() {
       <h1>O mnie</h1>
       <p>Biogram pojawi się w kolejnych historiach.</p>
       <AuthorPortrait testId="about-portrait" className={styles.portrait} />
-      <h2 id="kontakt" tabIndex={-1}>
+      <h2 id="kontakt" tabIndex={-1} className={styles.contactHeading}>
         Kontakt
       </h2>
       <p>Szczegóły kontaktu pojawią się wraz z pełnym biogramem.</p>
