@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
 const ROOT = process.cwd()
@@ -12,6 +12,7 @@ function rel(path) {
 }
 
 function walk(dir, files = []) {
+  if (!existsSync(dir)) return files
   for (const name of readdirSync(dir)) {
     if (name === 'node_modules' || name === '.next' || name === '.git') continue
     const path = join(dir, name)
@@ -76,6 +77,10 @@ function checkHardcodedSecrets() {
     },
   ]
   const scanRoots = ['src', 'scripts', 'tests', 'public'].map((d) => join(ROOT, d))
+  for (const extra of process.env.CHECK_SECURITY_EXTRA_SCAN_DIRS?.split(':').filter(Boolean) ??
+    []) {
+    scanRoots.push(extra)
+  }
   for (const root of scanRoots) {
     for (const file of walk(root)) {
       if (file.endsWith('.webp') || file.endsWith('.png') || file.endsWith('.jpg')) continue

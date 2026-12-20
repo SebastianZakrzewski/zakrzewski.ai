@@ -2,8 +2,11 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { describe, expect, it } from 'vitest'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import {
   SECURITY_HEADER_NAMES,
+  buildContentSecurityPolicy,
   buildSecurityHeaders,
   deploymentKind,
   resolveDeploymentKind,
@@ -17,14 +20,22 @@ describe('US28 · Kontrola zmiany', () => {
       expect(previewHeaders[name], name).toBeTruthy()
     }
     expect(previewHeaders['Strict-Transport-Security']).toBeUndefined()
-    expect(previewHeaders['Content-Security-Policy']).toMatch(/script-src 'self'(;|$)/)
-    expect(previewHeaders['Content-Security-Policy']).not.toMatch(/script-src[^;]*unsafe-inline/)
+    expect(previewHeaders['Content-Security-Policy']).toMatch(
+      /script-src 'self' 'unsafe-inline'(;|$)/,
+    )
+    expect(previewHeaders['Content-Security-Policy']).not.toContain('unsafe-eval')
     expect(previewHeaders['Content-Security-Policy']).toContain("style-src 'self' 'unsafe-inline'")
     expect(previewHeaders['Content-Security-Policy']).toContain("frame-ancestors 'none'")
     expect(previewHeaders['X-Frame-Options']).toBe('DENY')
     expect(previewHeaders['X-Robots-Tag']).toBe('noindex, nofollow')
 
+    const productionCsp = buildContentSecurityPolicy('production')
+    expect(productionCsp).toContain('upgrade-insecure-requests')
+    expect(productionCsp).toContain("img-src 'self' data:")
+    expect(productionCsp).not.toContain('blob:')
+
     const production = securityHeadersAsRecord('production')
+    expect(production['Content-Security-Policy']).toBe(productionCsp)
     expect(production['Strict-Transport-Security']).toMatch(/max-age=\d+/)
     expect(production['X-Robots-Tag']).toBeUndefined()
     expect(deploymentKind('production')).toBe('production')
@@ -35,6 +46,24 @@ describe('US28 · Kontrola zmiany', () => {
     const nextConfig = readFileSync(join(process.cwd(), 'next.config.mjs'), 'utf8')
     expect(nextConfig).toContain('buildSecurityHeaders')
     expect(nextConfig).toContain('./scripts/security-headers.mjs')
+  })
+
+  it('AC28-B: check-security odrzuca syntetyczny wzorzec sekretu w dodatkowym katalogu', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'us28-secret-scan-'))
+    try {
+      const fakeAwsKey = ['AK', 'IA', '1234567890ABCDEF'].join('')
+      writeFileSync(join(dir, 'leak.ts'), `export const token = "${fakeAwsKey}"\n`)
+      const result = spawnSync(process.execPath, ['scripts/check-security.mjs'], {
+        cwd: process.cwd(),
+        encoding: 'utf8',
+        env: { ...process.env, CHECK_SECURITY_EXTRA_SCAN_DIRS: dir },
+      })
+      expect(result.status).toBe(1)
+      expect(result.stderr).toContain('Kontrola bezpieczeństwa: BŁĄD')
+      expect(result.stderr).toMatch(/klucz AWS|możliwy wpisany sekret/)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
   })
 
   it('AC28-B: skrypt check-security przechodzi na czystym repozytorium', () => {

@@ -1,6 +1,6 @@
 /**
  * Wspólne nagłówki HTTP dla next.config i testów US28 (N19).
- * script-src bez 'unsafe-inline' — bootstrap w /document-class.js.
+ * Inline bootstrap motywu w layout + skrypty flight Next.js (self.__next_f) wymagają 'unsafe-inline'.
  */
 
 export const SECURITY_HEADER_NAMES = [
@@ -12,18 +12,25 @@ export const SECURITY_HEADER_NAMES = [
   'X-Frame-Options',
 ]
 
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "frame-ancestors 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "object-src 'none'",
-].join('; ')
+/** @param {'production' | 'non-production'} [kind] */
+export function buildContentSecurityPolicy(kind = resolveDeploymentKind()) {
+  const parts = [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "object-src 'none'",
+  ]
+  if (kind === 'production') {
+    parts.push('upgrade-insecure-requests')
+  }
+  return parts.join('; ')
+}
 
 /** @param {'production' | 'non-production'} [kind] */
 export function deploymentKind(kind = resolveDeploymentKind()) {
@@ -41,7 +48,7 @@ export function resolveDeploymentKind() {
 export function buildSecurityHeaders(kind = resolveDeploymentKind()) {
   /** @type {{ key: string, value: string }[]} */
   const headers = [
-    { key: 'Content-Security-Policy', value: CSP },
+    { key: 'Content-Security-Policy', value: buildContentSecurityPolicy(kind) },
     { key: 'X-Content-Type-Options', value: 'nosniff' },
     { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
     {
