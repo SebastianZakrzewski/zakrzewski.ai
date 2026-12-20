@@ -22,6 +22,7 @@ export function ArchiveActiveFilters({ category, format, matchCount }: ArchiveAc
           <li className={styles.chip} data-testid="archive-filter-chip-kategoria">
             <span>{CATEGORY_LABELS[category]}</span>
             <Link
+              replace
               href={buildArchiveHref('', format)}
               className={styles.chipRemove}
               data-testid="archive-filter-remove-kategoria"
@@ -36,6 +37,7 @@ export function ArchiveActiveFilters({ category, format, matchCount }: ArchiveAc
           <li className={styles.chip} data-testid="archive-filter-chip-format">
             <span>{FORMAT_LABELS[format]}</span>
             <Link
+              replace
               href={buildArchiveHref(category, '')}
               className={styles.chipRemove}
               data-testid="archive-filter-remove-format"
@@ -56,6 +58,7 @@ export function ArchiveActiveFilters({ category, format, matchCount }: ArchiveAc
         {resultPhrase}
       </p>
       <Link
+        replace
         href={clearHref}
         className={styles.clearLink}
         data-testid="archive-clear-filters"

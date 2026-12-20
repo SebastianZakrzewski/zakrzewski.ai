@@ -126,12 +126,31 @@ function buildWorkspace(work: string, postsDir: string, port: number): void {
   execSync('npx next build --webpack', { cwd: work, env, stdio: 'inherit' })
 }
 
+function killProcessGroup(pid: number | undefined, signal: NodeJS.Signals): void {
+  if (pid === undefined) return
+  try {
+    process.kill(-pid, signal)
+  } catch (error) {
+    const code =
+      error && typeof error === 'object' && 'code' in error
+        ? (error as NodeJS.ErrnoException).code
+        : undefined
+    if (code !== 'ESRCH') throw error
+  }
+}
+
 function startServer(work: string, port: number): ChildProcess {
-  return spawn('npx', ['next', 'start', '--hostname', '127.0.0.1', `--port`, String(port)], {
-    cwd: work,
-    env: isolatedProcessEnv(port),
-    stdio: 'pipe',
-  })
+  const nextBin = join(work, 'node_modules/next/dist/bin/next')
+  return spawn(
+    process.execPath,
+    [nextBin, 'start', '--hostname', '127.0.0.1', `--port`, String(port)],
+    {
+      cwd: work,
+      env: isolatedProcessEnv(port),
+      stdio: 'pipe',
+      detached: true,
+    },
+  )
 }
 
 function publicSlugCountInBuild(work: string): number {
@@ -199,11 +218,11 @@ async function stopServerAndRemoveWork(
   work: string,
   port: number,
 ): Promise<void> {
-  if (!child.killed) {
-    child.kill('SIGTERM')
+  if (child.pid !== undefined && child.exitCode === null) {
+    killProcessGroup(child.pid, 'SIGTERM')
     await new Promise<void>((resolve) => {
       const forceKill = setTimeout(() => {
-        if (!child.killed) child.kill('SIGKILL')
+        killProcessGroup(child.pid, 'SIGKILL')
         resolve()
       }, 3000)
       child.once('exit', () => {

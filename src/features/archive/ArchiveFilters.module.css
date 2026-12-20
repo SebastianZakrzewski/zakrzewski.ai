@@ -66,8 +66,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: var(--z-touch);
-  min-height: var(--z-touch);
+  min-width: 44px;
+  min-height: 44px;
   margin: calc(var(--z-space-1) * -1);
   padding: 0 var(--z-space-2);
   font: inherit;
@@ -80,6 +80,7 @@
 }
 
 .chipRemove:hover {
+  color: var(--z-on-button);
   background: var(--z-button-hover);
 }
 

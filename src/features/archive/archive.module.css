@@ -15,10 +15,14 @@
 }
 
 .loadMore {
-  min-height: var(--z-touch);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 0 var(--z-space-4);
   font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
   color: var(--z-text);
+  text-decoration: none;
   background: var(--z-panel);
   border: var(--z-line-width) solid var(--z-border);
   border-radius: var(--z-radius);
