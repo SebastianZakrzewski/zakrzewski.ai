@@ -34,7 +34,7 @@
   justify-self: center;
 }
 
-@media (width >= 760px) {
+@media (width > 760px) {
   .hero {
     grid-template-columns: var(--z-hero-left) var(--z-hero-right);
     align-items: start;
