@@ -45,3 +45,64 @@
 .empty {
   margin-top: var(--z-space-6);
 }
+
+.statusRegion {
+  margin-top: var(--z-space-4);
+  font: var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  color: var(--z-muted);
+}
+
+.alert {
+  margin-top: var(--z-space-4);
+  padding: var(--z-space-4);
+  color: var(--z-text);
+  background: var(--z-error-bg);
+  border: var(--z-line-width) solid var(--z-error);
+  border-radius: var(--z-radius);
+}
+
+.alertActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--z-space-3);
+  margin-top: var(--z-space-3);
+}
+
+.retryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--z-space-4);
+  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  color: var(--z-text);
+  background: var(--z-panel);
+  border: var(--z-line-width) solid var(--z-border);
+  border-radius: var(--z-radius);
+  cursor: pointer;
+}
+
+.retryButton:hover {
+  background: var(--z-button-hover);
+}
+
+.retryButton:focus-visible {
+  outline: var(--z-focus-width) solid var(--z-focus);
+  outline-offset: var(--z-focus-offset);
+}
+
+.skeletonLine,
+.skeletonLineShort {
+  display: block;
+  height: 1em;
+  background: var(--z-skeleton);
+  border-radius: var(--z-radius);
+}
+
+.skeletonLine {
+  width: 90%;
+}
+
+.skeletonLineShort {
+  width: 55%;
+}
