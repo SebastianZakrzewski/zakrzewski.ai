@@ -1,0 +1,164 @@
+.article {
+  display: grid;
+  gap: var(--z-section-gap);
+}
+
+.header {
+  display: grid;
+  gap: var(--z-space-4);
+  max-width: var(--z-reading-max);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: var(--z-size-meta);
+  line-height: var(--z-leading-meta);
+  color: var(--z-muted);
+}
+
+.topic {
+  color: var(--z-accent);
+}
+
+.title {
+  margin: 0;
+  font: var(--z-weight-bold) var(--z-size-title) / var(--z-leading-title) var(--z-font-display);
+  color: var(--z-heading);
+}
+
+.lead {
+  margin: 0;
+  font: var(--z-weight-normal) var(--z-size-lead) / var(--z-leading-lead) var(--z-font-body);
+  color: var(--z-text);
+}
+
+.byline {
+  display: grid;
+  gap: var(--z-space-3);
+}
+
+.authorLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--z-space-3);
+  width: fit-content;
+  text-decoration: none;
+  color: inherit;
+}
+
+.authorLink:focus-visible {
+  outline: var(--z-focus-width) solid var(--z-focus);
+  outline-offset: var(--z-focus-offset);
+}
+
+.authorPortrait {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.authorName {
+  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-display);
+  color: var(--z-heading);
+}
+
+.authorLink:hover .authorName,
+.authorLink:focus-visible .authorName {
+  text-decoration: underline;
+}
+
+.dates {
+  display: grid;
+  gap: var(--z-space-1);
+  margin: 0;
+  font-size: var(--z-size-meta);
+  line-height: var(--z-leading-meta);
+  color: var(--z-muted);
+}
+
+.publishedAt,
+.updatedAt {
+  display: block;
+}
+
+.cover {
+  margin: 0;
+  width: 100%;
+}
+
+.coverFrame {
+  aspect-ratio: var(--z-ratio-wide);
+  width: 100%;
+  background: var(--z-panel);
+  border: var(--z-line-width) solid var(--z-border);
+}
+
+.coverImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coverCaption {
+  margin: var(--z-space-3) 0 0;
+  max-width: var(--z-reading-max);
+  font-size: var(--z-size-meta);
+  line-height: var(--z-leading-meta);
+  color: var(--z-muted);
+}
+
+.body {
+  max-width: var(--z-reading-max);
+  font-size: var(--z-size-body);
+  line-height: var(--z-leading-body);
+  color: var(--z-text);
+}
+
+.body :where(h2, h3) {
+  margin: var(--z-space-8) 0 var(--z-space-4);
+  font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
+  color: var(--z-heading);
+}
+
+.body :where(p, ul, ol) {
+  margin: 0 0 var(--z-space-4);
+}
+
+.body :where(ul, ol) {
+  padding-left: 1.25rem;
+}
+
+.body :where(a) {
+  color: var(--z-link);
+  text-underline-offset: 0.15em;
+}
+
+.body :where(blockquote) {
+  margin: var(--z-space-6) 0;
+  padding-left: var(--z-space-4);
+  border-left: 3px solid var(--z-accent);
+  font: var(--z-quote-style) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  color: var(--z-accent);
+}
+
+.sources {
+  max-width: var(--z-reading-max);
+  padding: var(--z-space-4);
+  border: var(--z-line-width) solid var(--z-border);
+  background: var(--z-panel);
+}
+
+.sourcesSummary {
+  cursor: pointer;
+  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-display);
+  color: var(--z-heading);
+}
+
+.sourcesList {
+  margin: var(--z-space-4) 0 0;
+  padding-left: 1.25rem;
+}
+
+.sourcesLink {
+  color: var(--z-link);
+}

@@ -3,22 +3,18 @@
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
+import { CATEGORY_LABELS, FORMAT_LABELS } from '@/features/content/post-labels.ts'
+import { POST_CATEGORIES, POST_FORMATS } from '@/features/content/post-schema.ts'
 import styles from './ArchiveFilters.module.css'
 
 const CATEGORY_OPTIONS = [
   { id: '', label: 'Wszystkie kategorie' },
-  { id: 'ai', label: 'AI' },
-  { id: 'technology', label: 'Technologia' },
-  { id: 'business', label: 'Biznes' },
+  ...POST_CATEGORIES.map((id) => ({ id, label: CATEGORY_LABELS[id] })),
 ] as const
 
 const FORMAT_OPTIONS = [
   { id: '', label: 'Wszystkie formaty' },
-  { id: 'explainer', label: 'Wyjaśnienie' },
-  { id: 'experiment', label: 'Eksperyment' },
-  { id: 'analysis', label: 'Analiza' },
-  { id: 'guide', label: 'Poradnik' },
-  { id: 'essay', label: 'Esej' },
+  ...POST_FORMATS.map((id) => ({ id, label: FORMAT_LABELS[id] })),
 ] as const
 
 function buildHref(category: string, format: string): string {
