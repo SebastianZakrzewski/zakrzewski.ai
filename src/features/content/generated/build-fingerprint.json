@@ -1,5 +1,13 @@
 {
-  "publicSlugs": [],
-  "assetHashes": {},
-  "searchIndexHash": "5072e8bcd131"
+  "publicSlugs": [
+    "publikacja-gamma",
+    "publikacja-beta",
+    "publikacja-alfa"
+  ],
+  "assetHashes": {
+    "publikacja-gamma": "3ae173222497",
+    "publikacja-beta": "e2c3d702a99e",
+    "publikacja-alfa": "fcc76637ab99"
+  },
+  "searchIndexHash": "70b90b861808"
 }
