@@ -1,6 +1,6 @@
 # US25 · Raport wydajności i skali
 
-Wygenerowano: 2026-12-20T05:57:02.149Z
+Wygenerowano: 2026-12-20T06:09:11.040Z
 
 ### Profil pomiarowy N09 (CPU + sieć)
 
@@ -11,47 +11,47 @@ Wygenerowano: 2026-12-20T05:57:02.149Z
 
 | Profil | Trasa | Mediana LCP (ms) | Mediana CLS | Mediana transfer (KiB) | Porównanie z bazą |
 |---|---|---:|---:|---:|---|
-| mobile | / | 276 | 0.0000 | 272.90 | ΔLCP 136 ms, ΔCLS 0, Δtransfer -24.95 KiB |
-| mobile | /artykuly | 268 | 0.0000 | 296.52 | ΔLCP 144 ms, ΔCLS 0, Δtransfer 0.83 KiB |
-| mobile | /artykuly/publikacja-alfa | 264 | 0.0000 | 274.90 | ΔLCP 132 ms, ΔCLS 0, Δtransfer -23.07 KiB |
-| mobile | /laboratorium | 256 | 0.0000 | 266.77 | ΔLCP 132 ms, ΔCLS 0, Δtransfer 0.95 KiB |
-| desktop | / | 72 | 0.0000 | 304.61 | ΔLCP 16 ms, ΔCLS 0, Δtransfer 0.95 KiB |
-| desktop | /artykuly | 72 | 0.0000 | 308.33 | ΔLCP 4 ms, ΔCLS 0, Δtransfer 0.83 KiB |
-| desktop | /artykuly/publikacja-alfa | 64 | 0.0000 | 308.12 | ΔLCP 8 ms, ΔCLS 0, Δtransfer 2.83 KiB |
-| desktop | /laboratorium | 60 | 0.0000 | 304.56 | ΔLCP 4 ms, ΔCLS 0, Δtransfer 0.95 KiB |
+| mobile | / | 268 | 0.0012 | 272.91 | ΔLCP -8 ms, ΔCLS 0.0012, Δtransfer 0.01 KiB |
+| mobile | /artykuly | 280 | 0.1242 | 296.53 | ΔLCP 12 ms, ΔCLS 0.1242, Δtransfer 0.01 KiB |
+| mobile | /artykuly/publikacja-alfa | 284 | 0.0392 | 274.91 | ΔLCP 20 ms, ΔCLS 0.0392, Δtransfer 0.01 KiB |
+| mobile | /laboratorium | 260 | 0.0167 | 266.79 | ΔLCP 4 ms, ΔCLS 0.0167, Δtransfer 0.01 KiB |
+| desktop | / | 64 | 0.0015 | 304.63 | ΔLCP -8 ms, ΔCLS 0.0015, Δtransfer 0.01 KiB |
+| desktop | /artykuly | 68 | 0.0016 | 308.33 | ΔLCP -4 ms, ΔCLS 0.0016, Δtransfer 0.01 KiB |
+| desktop | /artykuly/publikacja-alfa | 64 | 0.0015 | 308.13 | ΔLCP 0 ms, ΔCLS 0.0015, Δtransfer 0.01 KiB |
+| desktop | /laboratorium | 68 | 0.0014 | 304.58 | ΔLCP 8 ms, ΔCLS 0.0014, Δtransfer 0.01 KiB |
 
 ### Surowe próby (24 zimne wejścia)
 
 | # | Profil | Trasa | Próba | LCP (ms) | CLS | Transfer (KiB) | N10 | N11 naruszenia | Powtórka |
 |---:|---|---|---:|---:|---:|---:|:---:|---|:---:|
-| 1 | mobile | / | 1 | 284 | 0.0000 | 272.90 | OK | — | nie |
-| 2 | mobile | / | 2 | 276 | 0.0000 | 272.90 | OK | — | nie |
-| 3 | mobile | / | 3 | 248 | 0.0000 | 272.89 | OK | — | nie |
-| 4 | mobile | /artykuly | 1 | 304 | 0.0000 | 296.52 | OK | — | nie |
-| 5 | mobile | /artykuly | 2 | 260 | 0.0000 | 296.52 | OK | — | nie |
-| 6 | mobile | /artykuly | 3 | 268 | 0.0000 | 296.52 | OK | — | nie |
-| 7 | mobile | /artykuly/publikacja-alfa | 1 | 264 | 0.0000 | 274.90 | OK | — | nie |
-| 8 | mobile | /artykuly/publikacja-alfa | 2 | 264 | 0.0000 | 274.90 | OK | — | nie |
-| 9 | mobile | /artykuly/publikacja-alfa | 3 | 280 | 0.0000 | 274.90 | OK | — | nie |
-| 10 | mobile | /laboratorium | 1 | 268 | 0.0000 | 266.77 | OK | — | nie |
-| 11 | mobile | /laboratorium | 2 | 256 | 0.0000 | 266.77 | OK | — | nie |
-| 12 | mobile | /laboratorium | 3 | 252 | 0.0000 | 266.77 | OK | — | nie |
-| 13 | desktop | / | 1 | 72 | 0.0000 | 304.61 | OK | — | nie |
-| 14 | desktop | / | 2 | 92 | 0.0000 | 304.61 | OK | — | nie |
-| 15 | desktop | / | 3 | 64 | 0.0000 | 304.61 | OK | — | nie |
-| 16 | desktop | /artykuly | 1 | 76 | 0.0000 | 308.33 | OK | — | nie |
-| 17 | desktop | /artykuly | 2 | 72 | 0.0000 | 308.33 | OK | — | nie |
-| 18 | desktop | /artykuly | 3 | 64 | 0.0000 | 308.33 | OK | — | nie |
-| 19 | desktop | /artykuly/publikacja-alfa | 1 | 60 | 0.0000 | 308.12 | OK | — | nie |
-| 20 | desktop | /artykuly/publikacja-alfa | 2 | 64 | 0.0000 | 308.12 | OK | — | nie |
-| 21 | desktop | /artykuly/publikacja-alfa | 3 | 68 | 0.0000 | 308.12 | OK | — | nie |
-| 22 | desktop | /laboratorium | 1 | 60 | 0.0000 | 304.56 | OK | — | nie |
-| 23 | desktop | /laboratorium | 2 | 64 | 0.0000 | 304.57 | OK | — | nie |
-| 24 | desktop | /laboratorium | 3 | 60 | 0.0000 | 304.56 | OK | — | nie |
+| 1 | mobile | / | 1 | 288 | 0.0012 | 272.91 | OK | — | nie |
+| 2 | mobile | / | 2 | 268 | 0.0012 | 272.91 | OK | — | nie |
+| 3 | mobile | / | 3 | 268 | 0.0012 | 272.91 | OK | — | nie |
+| 4 | mobile | /artykuly | 1 | 280 | 0.1242 | 296.53 | OK | — | nie |
+| 5 | mobile | /artykuly | 2 | 308 | 0.1242 | 296.53 | OK | — | nie |
+| 6 | mobile | /artykuly | 3 | 272 | 0.1242 | 296.53 | OK | — | nie |
+| 7 | mobile | /artykuly/publikacja-alfa | 1 | 272 | 0.0392 | 300.81 | OK | — | nie |
+| 8 | mobile | /artykuly/publikacja-alfa | 2 | 284 | 0.0392 | 274.91 | OK | — | nie |
+| 9 | mobile | /artykuly/publikacja-alfa | 3 | 300 | 0.0392 | 274.91 | OK | — | nie |
+| 10 | mobile | /laboratorium | 1 | 260 | 0.0167 | 266.79 | OK | — | nie |
+| 11 | mobile | /laboratorium | 2 | 260 | 0.0167 | 266.79 | OK | — | nie |
+| 12 | mobile | /laboratorium | 3 | 256 | 0.0167 | 266.79 | OK | — | nie |
+| 13 | desktop | / | 1 | 64 | 0.0015 | 304.63 | OK | — | nie |
+| 14 | desktop | / | 2 | 64 | 0.0015 | 304.62 | OK | — | nie |
+| 15 | desktop | / | 3 | 76 | 0.0015 | 304.63 | OK | — | nie |
+| 16 | desktop | /artykuly | 1 | 68 | 0.0016 | 308.33 | OK | — | nie |
+| 17 | desktop | /artykuly | 2 | 68 | 0.0016 | 308.33 | OK | — | nie |
+| 18 | desktop | /artykuly | 3 | 72 | 0.0016 | 308.33 | OK | — | nie |
+| 19 | desktop | /artykuly/publikacja-alfa | 1 | 72 | 0.0015 | 308.13 | OK | — | nie |
+| 20 | desktop | /artykuly/publikacja-alfa | 2 | 64 | 0.0015 | 308.13 | OK | — | nie |
+| 21 | desktop | /artykuly/publikacja-alfa | 3 | 64 | 0.0015 | 308.13 | OK | — | nie |
+| 22 | desktop | /laboratorium | 1 | 64 | 0.0014 | 304.58 | OK | — | nie |
+| 23 | desktop | /laboratorium | 2 | 100 | 0.0014 | 304.58 | OK | — | nie |
+| 24 | desktop | /laboratorium | 3 | 68 | 0.0014 | 304.58 | OK | — | nie |
 
 Pełny JSON: `docs/evidence/us25-cold-loads.json`.
 
-- **Spotlight UI (katalog perf):** 101 ms od otwarcia do pierwszego widocznego wyniku (desktop, token t05).
+- **Spotlight UI (katalog perf):** 116 ms od otwarcia do pierwszego widocznego wyniku (desktop, token t05).
 
 ## AC25-N · N10 i N11
 
@@ -63,10 +63,10 @@ Pełny JSON: `docs/evidence/us25-cold-loads.json`.
 | Koszyk | Limit roboczy | mobile `/` mediana | desktop `/` mediana |
 |---|---:|---:|---:|
 | JavaScript | 200 | 144.50 | 170.40 |
-| CSS | 50 | 8.60 | 8.60 |
+| CSS | 50 | 8.61 | 8.61 |
 | Fonty | 150 | 101.66 | 101.66 |
 | Obrazy (hero/wpisy) | 250 / 450 | 1.70 | 3.16 |
-| **Suma zasobów** | — | 272.90 | 304.61 |
+| **Suma zasobów** | — | 272.91 | 304.63 |
 
 ### Kalibracja indeksu Spotlight (N11)
 
@@ -76,9 +76,9 @@ Pełny JSON: `docs/evidence/us25-cold-loads.json`.
 
 | Wpisy | Slugi zgodne (katalog = indeks = mapa XML) | Budowa katalogu (ms) | Mapa XML `/artykuly/` | Indeks (KiB) | Czas do wyników (ms) | Trafienia |
 |---:|---|---:|---:|---:|---:|---:|
-| 3 | tak (3) | 32 | 3 | 1.36 | 21.979 (fetch 21.649 + parse 0.015 + zapytanie 0.315) | 2 |
-| 50 | tak (50) | 111 | 50 | 34.03 | 7.505 (fetch 7.234 + parse 0.067 + zapytanie 0.203) | 50 |
-| 500 | tak (500) | 547 | 500 | 342.71 | 6.965 (fetch 5.084 + parse 0.421 + zapytanie 1.46) | 500 |
+| 3 | tak (3) | 33 | 3 | 1.36 | 22.317 (fetch 21.979 + parse 0.017 + zapytanie 0.322) | 2 |
+| 50 | tak (50) | 112 | 50 | 34.03 | 9.515 (fetch 9.093 + parse 0.1 + zapytanie 0.322) | 50 |
+| 500 | tak (500) | 797 | 500 | 342.71 | 7.945 (fetch 6.068 + parse 0.438 + zapytanie 1.439) | 500 |
 
 Czas do wyników: HTTP pobranie indeksu, parse JSON i `searchIndexRecords` (izolowany serwer w `benchmark-catalog-scale.mjs`).
 

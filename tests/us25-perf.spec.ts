@@ -6,7 +6,10 @@ import {
   evaluateN10BeforeSpotlight,
   isSearchIndexRequestUrl,
 } from '../src/features/perf/n10-spotlight-index.ts'
-import { collectColdLoadMetricsInPage } from '../src/features/perf/collect-web-vitals.ts'
+import {
+  collectColdLoadMetricsInPage,
+  installUs25WebVitalsObservers,
+} from '../src/features/perf/collect-web-vitals.ts'
 import {
   networkProfileForDevice,
   type Us25MeasurementProfileLog,
@@ -103,19 +106,7 @@ async function measureWithOptionalRetry(
       deviceScaleFactor: 1,
       locale: 'pl-PL',
     })
-    await context.addInitScript(() => {
-      ;(window as unknown as { __us25LcpMs?: number }).__us25LcpMs = undefined
-      new PerformanceObserver((list) => {
-        const entries = list.getEntries()
-        const last = entries[entries.length - 1] as PerformanceEntry & {
-          renderTime?: number
-          loadTime?: number
-        }
-        if (!last) return
-        ;(window as unknown as { __us25LcpMs: number }).__us25LcpMs =
-          last.renderTime ?? last.loadTime ?? last.startTime
-      }).observe({ type: 'largest-contentful-paint', buffered: true })
-    })
+    await context.addInitScript(installUs25WebVitalsObservers)
     await context.clearCookies()
     const page = await context.newPage()
     const client = await context.newCDPSession(page)

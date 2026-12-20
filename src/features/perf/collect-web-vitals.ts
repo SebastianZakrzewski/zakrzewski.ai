@@ -5,6 +5,70 @@ export type ColdLoadMetrics = {
   breakdownKiB: Record<string, number>
 }
 
+export type LayoutShiftSample = {
+  value: number
+  hadRecentInput?: boolean
+  startTime: number
+}
+
+/** Maksymalna suma w jednym oknie sesji (luka 1 s, limit 5 s) — jak CLS laboratoryjne. */
+export function computeClsSessionWindowMax(entries: readonly LayoutShiftSample[]): number {
+  const relevant = entries.filter((entry) => !entry.hadRecentInput)
+  if (relevant.length === 0) return 0
+
+  const sorted = [...relevant].sort((a, b) => a.startTime - b.startTime)
+  let maxSessionScore = 0
+  let sessionScore = 0
+  let sessionStart = sorted[0]!.startTime
+  let lastShiftTime = sorted[0]!.startTime
+
+  for (const entry of sorted) {
+    const gapMs = entry.startTime - lastShiftTime
+    const sessionAgeMs = entry.startTime - sessionStart
+    if (gapMs > 1000 || sessionAgeMs > 5000) {
+      maxSessionScore = Math.max(maxSessionScore, sessionScore)
+      sessionScore = 0
+      sessionStart = entry.startTime
+    }
+    sessionScore += entry.value
+    lastShiftTime = entry.startTime
+  }
+  return Math.max(maxSessionScore, sessionScore)
+}
+
+export function installUs25WebVitalsObservers(): void {
+  const win = window as unknown as {
+    __us25LcpMs?: number
+    __us25LayoutShifts?: LayoutShiftSample[]
+  }
+  win.__us25LayoutShifts = []
+
+  new PerformanceObserver((list) => {
+    const entries = list.getEntries()
+    const last = entries[entries.length - 1] as PerformanceEntry & {
+      renderTime?: number
+      loadTime?: number
+    }
+    if (last) {
+      win.__us25LcpMs = last.renderTime ?? last.loadTime ?? last.startTime
+    }
+  }).observe({ type: 'largest-contentful-paint', buffered: true })
+
+  new PerformanceObserver((list) => {
+    for (const entry of list.getEntries()) {
+      const shift = entry as PerformanceEntry & {
+        value: number
+        hadRecentInput?: boolean
+      }
+      win.__us25LayoutShifts!.push({
+        value: shift.value,
+        hadRecentInput: shift.hadRecentInput,
+        startTime: shift.startTime,
+      })
+    }
+  }).observe({ type: 'layout-shift', buffered: true })
+}
+
 export function collectColdLoadMetricsInPage(): ColdLoadMetrics {
   const toKiB = (bytes: number) => bytes / 1024
   const resources = performance.getEntriesByType('resource')
@@ -59,20 +123,54 @@ export function collectColdLoadMetricsInPage(): ColdLoadMetrics {
     transferBytes += nav.transferSize
     breakdown.document += toKiB(nav.transferSize)
   }
-  let lcpMs: number | null = null
-  const lcpEntries = performance.getEntriesByType('largest-contentful-paint')
-  if (lcpEntries.length > 0) {
-    const last = lcpEntries[lcpEntries.length - 1] as PerformanceEntry & {
-      renderTime?: number
-      loadTime?: number
+  const win = window as unknown as {
+    __us25LcpMs?: number
+    __us25LayoutShifts?: LayoutShiftSample[]
+  }
+  let lcpMs: number | null = win.__us25LcpMs ?? null
+  if (lcpMs === null) {
+    const lcpEntries = performance.getEntriesByType('largest-contentful-paint')
+    if (lcpEntries.length > 0) {
+      const last = lcpEntries[lcpEntries.length - 1] as PerformanceEntry & {
+        renderTime?: number
+        loadTime?: number
+      }
+      lcpMs = last.renderTime ?? last.loadTime ?? last.startTime
     }
-    lcpMs = last.renderTime ?? last.loadTime ?? last.startTime
   }
-  let cls = 0
-  for (const entry of performance.getEntriesByType('layout-shift')) {
+
+  const observedShifts = win.__us25LayoutShifts ?? []
+  const fallbackShifts = performance.getEntriesByType('layout-shift').map((entry) => {
     const shift = entry as PerformanceEntry & { value: number; hadRecentInput?: boolean }
-    if (!shift.hadRecentInput) cls += shift.value
+    return {
+      value: shift.value,
+      hadRecentInput: shift.hadRecentInput,
+      startTime: shift.startTime,
+    }
+  })
+  const layoutShifts = observedShifts.length > 0 ? observedShifts : fallbackShifts
+  const relevant = layoutShifts.filter((entry) => !entry.hadRecentInput)
+  let cls = 0
+  if (relevant.length > 0) {
+    const sorted = [...relevant].sort((a, b) => a.startTime - b.startTime)
+    let maxSessionScore = 0
+    let sessionScore = 0
+    let sessionStart = sorted[0]!.startTime
+    let lastShiftTime = sorted[0]!.startTime
+    for (const entry of sorted) {
+      const gapMs = entry.startTime - lastShiftTime
+      const sessionAgeMs = entry.startTime - sessionStart
+      if (gapMs > 1000 || sessionAgeMs > 5000) {
+        maxSessionScore = Math.max(maxSessionScore, sessionScore)
+        sessionScore = 0
+        sessionStart = entry.startTime
+      }
+      sessionScore += entry.value
+      lastShiftTime = entry.startTime
+    }
+    cls = Math.max(maxSessionScore, sessionScore)
   }
+
   return {
     lcpMs,
     cls,

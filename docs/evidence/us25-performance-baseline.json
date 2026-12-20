@@ -1,62 +1,62 @@
 {
-  "calibratedAt": "2026-12-20T05:57:02.150Z",
+  "calibratedAt": "2026-12-20T06:09:11.041Z",
   "note": "Zaktualizowano flagą --update-baseline / US25_UPDATE_BASELINE=1",
   "coldSummary": [
     {
       "profile": "mobile",
       "route": "/",
-      "medianLcpMs": 276,
-      "medianCls": 0,
-      "medianTransferKiB": 272.8955078125
+      "medianLcpMs": 268,
+      "medianCls": 0.0011770013486505073,
+      "medianTransferKiB": 272.908203125
     },
     {
       "profile": "mobile",
       "route": "/artykuly",
-      "medianLcpMs": 268,
-      "medianCls": 0,
-      "medianTransferKiB": 296.5234375
+      "medianLcpMs": 280,
+      "medianCls": 0.12415754028574603,
+      "medianTransferKiB": 296.533203125
     },
     {
       "profile": "mobile",
       "route": "/artykuly/publikacja-alfa",
-      "medianLcpMs": 264,
-      "medianCls": 0,
-      "medianTransferKiB": 274.8974609375
+      "medianLcpMs": 284,
+      "medianCls": 0.039159034140615875,
+      "medianTransferKiB": 274.9091796875
     },
     {
       "profile": "mobile",
       "route": "/laboratorium",
-      "medianLcpMs": 256,
-      "medianCls": 0,
-      "medianTransferKiB": 266.7744140625
+      "medianLcpMs": 260,
+      "medianCls": 0.016664561931196115,
+      "medianTransferKiB": 266.78515625
     },
     {
       "profile": "desktop",
       "route": "/",
-      "medianLcpMs": 72,
-      "medianCls": 0,
-      "medianTransferKiB": 304.6123046875
+      "medianLcpMs": 64,
+      "medianCls": 0.0014987559317129631,
+      "medianTransferKiB": 304.625
     },
     {
       "profile": "desktop",
       "route": "/artykuly",
-      "medianLcpMs": 72,
-      "medianCls": 0,
-      "medianTransferKiB": 308.3251953125
+      "medianLcpMs": 68,
+      "medianCls": 0.0015613853925540125,
+      "medianTransferKiB": 308.3349609375
     },
     {
       "profile": "desktop",
       "route": "/artykuly/publikacja-alfa",
       "medianLcpMs": 64,
-      "medianCls": 0,
-      "medianTransferKiB": 308.1201171875
+      "medianCls": 0.0014979875819830248,
+      "medianTransferKiB": 308.1328125
     },
     {
       "profile": "desktop",
       "route": "/laboratorium",
-      "medianLcpMs": 60,
-      "medianCls": 0,
-      "medianTransferKiB": 304.564453125
+      "medianLcpMs": 68,
+      "medianCls": 0.0013861973138503088,
+      "medianTransferKiB": 304.5791015625
     }
   ],
   "scaleRows": [
@@ -67,12 +67,12 @@
       "sitemapArticleSlugCount": 3,
       "slugsConsistent": true,
       "sampleHref": "/artykuly/publikacja-gamma",
-      "contentBuildMs": 32,
+      "contentBuildMs": 33,
       "searchIndexSizeKiB": 1.36,
-      "spotlightFetchMs": 21.649,
-      "spotlightParseMs": 0.015,
-      "spotlightQueryToHitsMs": 0.315,
-      "spotlightTimeToResultsMs": 21.979,
+      "spotlightFetchMs": 21.979,
+      "spotlightParseMs": 0.017,
+      "spotlightQueryToHitsMs": 0.322,
+      "spotlightTimeToResultsMs": 22.317,
       "searchHitCount": 2,
       "searchIndexHash": "1cd790659551",
       "searchIndexPublicPath": "/search/index.1cd790659551.json"
@@ -84,12 +84,12 @@
       "sitemapArticleSlugCount": 50,
       "slugsConsistent": true,
       "sampleHref": "/artykuly/skala-0028",
-      "contentBuildMs": 111,
+      "contentBuildMs": 112,
       "searchIndexSizeKiB": 34.03,
-      "spotlightFetchMs": 7.234,
-      "spotlightParseMs": 0.067,
-      "spotlightQueryToHitsMs": 0.203,
-      "spotlightTimeToResultsMs": 7.505,
+      "spotlightFetchMs": 9.093,
+      "spotlightParseMs": 0.1,
+      "spotlightQueryToHitsMs": 0.322,
+      "spotlightTimeToResultsMs": 9.515,
       "searchHitCount": 50,
       "searchIndexHash": "da464464b9f1",
       "searchIndexPublicPath": "/search/index.da464464b9f1.json"
@@ -101,12 +101,12 @@
       "sitemapArticleSlugCount": 500,
       "slugsConsistent": true,
       "sampleHref": "/artykuly/skala-0028",
-      "contentBuildMs": 547,
+      "contentBuildMs": 797,
       "searchIndexSizeKiB": 342.71,
-      "spotlightFetchMs": 5.084,
-      "spotlightParseMs": 0.421,
-      "spotlightQueryToHitsMs": 1.46,
-      "spotlightTimeToResultsMs": 6.965,
+      "spotlightFetchMs": 6.068,
+      "spotlightParseMs": 0.438,
+      "spotlightQueryToHitsMs": 1.439,
+      "spotlightTimeToResultsMs": 7.945,
       "searchHitCount": 500,
       "searchIndexHash": "13263fafe918",
       "searchIndexPublicPath": "/search/index.13263fafe918.json"
