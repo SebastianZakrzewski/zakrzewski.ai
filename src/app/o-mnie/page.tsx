@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { AboutSections } from '@/features/about/AboutSections.tsx'
-import { SiteFooter } from '@/features/about/SiteFooter.tsx'
 import { authorProfile } from '@/features/about/author-profile.ts'
 import { AUTHOR_DISPLAY_NAME } from '@/features/seo/author.ts'
 import { defaultRobots } from '@/features/seo/indexing.ts'
@@ -35,12 +34,9 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <>
-      <main id="tresc" tabIndex={-1} className={styles.page}>
-        <JsonLd data={profilePageJsonLd()} />
-        <AboutSections />
-      </main>
-      <SiteFooter />
-    </>
+    <main id="tresc" tabIndex={-1} className={styles.page}>
+      <JsonLd data={profilePageJsonLd()} />
+      <AboutSections />
+    </main>
   )
 }

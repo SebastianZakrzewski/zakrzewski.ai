@@ -1,0 +1,121 @@
+.page {
+  width: min(var(--z-width), var(--z-container-max));
+  margin-inline: auto;
+  padding-block: var(--z-space-10);
+}
+
+.page h1 {
+  margin: 0 0 var(--z-space-4);
+  font: var(--z-weight-bold) var(--z-size-title) / var(--z-leading-title) var(--z-font-display);
+  color: var(--z-heading);
+}
+
+.layout {
+  display: grid;
+  gap: var(--z-space-8);
+}
+
+.lead {
+  max-width: var(--z-reading-max);
+  margin: 0 0 var(--z-space-8);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  color: var(--z-text);
+}
+
+.toc {
+  border: var(--z-line-width) solid var(--z-rule);
+  padding: var(--z-space-4);
+  background: var(--z-panel);
+}
+
+.tocSummary {
+  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
+  color: var(--z-heading);
+  cursor: pointer;
+}
+
+.tocList {
+  margin: var(--z-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--z-space-2);
+}
+
+.tocLink {
+  display: inline-flex;
+  gap: var(--z-space-2);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  color: var(--z-link);
+  text-decoration: none;
+}
+
+.tocLink:hover {
+  color: var(--z-hover);
+}
+
+.tocNumber {
+  font-variant-numeric: tabular-nums;
+}
+
+.content {
+  display: grid;
+  gap: var(--z-space-8);
+}
+
+.sectionHeading {
+  margin: 0 0 var(--z-space-4);
+  scroll-margin-top: 15rem;
+  font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
+  color: var(--z-heading);
+  outline: none;
+}
+
+.sectionHeading:focus-visible {
+  outline: var(--z-focus-width) solid var(--z-focus);
+  outline-offset: var(--z-focus-offset);
+}
+
+.sectionBody p {
+  max-width: var(--z-reading-max);
+  margin: 0 0 var(--z-space-4);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  color: var(--z-text);
+}
+
+.sectionBody p:last-child {
+  margin-bottom: 0;
+}
+
+@media (width >= 1024px) {
+  .sectionHeading {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@media (width >= 760px) {
+  .layout {
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .toc {
+    position: sticky;
+    top: calc(var(--z-icon-target) + var(--z-space-4));
+  }
+
+  .tocSummary {
+    display: none;
+  }
+
+  .tocList {
+    margin-top: 0;
+    display: grid;
+  }
+}
+
+@media (width < 760px) {
+  .toc:not([open]) .tocList {
+    display: none;
+  }
+}

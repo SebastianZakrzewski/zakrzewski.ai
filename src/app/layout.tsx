@@ -8,6 +8,7 @@ import '@fontsource/playfair-display/latin-700.css'
 import '@fontsource/playfair-display/latin-ext-700.css'
 import '../design/tokens.css'
 import './globals.css'
+import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
 import { defaultRobots } from '../features/seo/indexing.ts'
 import { siteUrl } from '../features/seo/site-url.ts'
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
         <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   )

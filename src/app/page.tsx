@@ -43,7 +43,6 @@ export default function Home() {
         <AuthorPortrait testId="hero-portrait" className={styles.heroPortrait} />
       </section>
       <HomeLatestPosts />
-      <footer>Sebastian Zakrzewski</footer>
     </main>
   )
 }
