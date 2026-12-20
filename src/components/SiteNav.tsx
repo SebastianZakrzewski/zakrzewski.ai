@@ -5,14 +5,22 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from './Icon'
 import { isNavActive, NAV_ITEMS } from './nav-items'
+import { Spotlight } from './Spotlight'
 import { ThemeToggle } from './ThemeToggle'
 import styles from './SiteHeader.module.css'
 
 const DESKTOP_QUERY = '(min-width: 1024px)'
 
-export function SiteNav() {
+type SiteNavProps = {
+  searchIndexPath: string
+  catalogOrder: string[]
+}
+
+export function SiteNav({ searchIndexPath, catalogOrder }: SiteNavProps) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const [spotlightOpen, setSpotlightOpen] = useState(false)
+  const searchButtonRef = useRef<HTMLButtonElement>(null)
   const [enhanced, setEnhanced] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLElement>(null)
@@ -48,6 +56,23 @@ export function SiteNav() {
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [open])
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      const key = event.key.toLowerCase()
+      if (key !== 'k' || (!event.metaKey && !event.ctrlKey)) return
+      event.preventDefault()
+      setOpen(false)
+      setSpotlightOpen(true)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  function openSpotlight() {
+    setOpen(false)
+    setSpotlightOpen(true)
+  }
 
   useEffect(() => {
     const media = window.matchMedia(DESKTOP_QUERY)
@@ -95,7 +120,15 @@ export function SiteNav() {
       </nav>
       <div className={styles.tools}>
         <ThemeToggle />
-        <button className={styles.iconButton} type="button" aria-label="Otwórz wyszukiwarkę">
+        <button
+          ref={searchButtonRef}
+          className={styles.iconButton}
+          type="button"
+          aria-label="Otwórz wyszukiwarkę"
+          aria-haspopup="dialog"
+          aria-expanded={spotlightOpen}
+          onClick={openSpotlight}
+        >
           <Icon name="search" />
         </button>
         <button
@@ -134,6 +167,13 @@ export function SiteNav() {
           ))}
         </ul>
       </nav>
+      <Spotlight
+        open={spotlightOpen}
+        onClose={() => setSpotlightOpen(false)}
+        searchIndexPath={searchIndexPath}
+        catalogOrder={catalogOrder}
+        triggerRef={searchButtonRef}
+      />
     </>
   )
 }
