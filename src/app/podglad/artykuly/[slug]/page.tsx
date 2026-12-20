@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const access = checkPreviewAccess(await headers())
   if (!access.allowed) {
     return {
-      title: 'Podgląd niedostępny · zakrzewski.ai',
+      title: 'Podgląd niedostępny',
       robots: { index: false, follow: false },
     }
   }
@@ -23,12 +23,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   try {
     const entry = requirePreviewPost(slug)
     return {
-      title: `Podgląd: ${entry.title} · zakrzewski.ai`,
+      title: `Podgląd: ${entry.title}`,
       robots: { index: false, follow: false },
     }
   } catch {
     return {
-      title: 'Podgląd niedostępny · zakrzewski.ai',
+      title: 'Podgląd niedostępny',
       robots: { index: false, follow: false },
     }
   }
