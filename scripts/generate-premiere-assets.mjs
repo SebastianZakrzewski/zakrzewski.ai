@@ -1,5 +1,6 @@
 /**
- * Generuje raster portretu 1200×1200 i okładki premierowe 1600×1200 (US31).
+ * Generuje okładki premierowe 1600×1200 (US31). Portret: wyłącznie SVG w repo;
+ * zdjęcie studyjne 1200×1200 wrzuca autor pod public/images/sebastian-portrait-1200.png.
  * Uruchom: node scripts/generate-premiere-assets.mjs
  */
 import { deflateSync } from 'node:zlib'
@@ -63,75 +64,93 @@ function createPng(width, height, pixelAt) {
   ])
 }
 
-function lerp(a, b, t) {
-  return Math.round(a + (b - a) * t)
-}
-
-function portraitPixel(x, y, width, height) {
-  const cx = width / 2
-  const cy = height * 0.42
-  const dx = (x - cx) / (width * 0.35)
-  const dy = (y - cy) / (height * 0.38)
-  const face = dx * dx + dy * dy
-  const bgTop = [0xe8, 0xf0, 0xff]
-  const bgBottom = [0xd6, 0xe4, 0xff]
+function jokeCover(x, y, width, height) {
+  const top = [0xe8, 0xf0, 0xff, 255]
+  const band = [0x1f, 0x4e, 0x9f, 255]
   const t = y / (height - 1)
   const base = [
-    lerp(bgTop[0], bgBottom[0], t),
-    lerp(bgTop[1], bgBottom[1], t),
-    lerp(bgTop[2], bgBottom[2], t),
+    top[0] + (band[0] - top[0]) * t * 0.25,
+    top[1] + (band[1] - top[1]) * t * 0.25,
+    top[2] + (band[2] - top[2]) * t * 0.25,
+    255,
   ]
-  if (face < 1) {
-    return [0x1f, 0x4e, 0x9f, 255]
+  if (y > height * 0.78) {
+    return band
   }
-  return [...base, 255]
+  if (x >= width * 0.08 && x < width * 0.42 && y >= height * 0.12 && y < height * 0.28) {
+    return [255, 255, 255, 255]
+  }
+  if (x >= width * 0.46 && x < width * 0.8 && y >= height * 0.12 && y < height * 0.28) {
+    return [255, 255, 255, 255]
+  }
+  if (x >= width * 0.1 && x < width * 0.9 && y >= height * 0.36 && y < height * 0.42) {
+    return [0x6b, 0x9d, 0xf5, 255]
+  }
+  return base
 }
 
-function coverPixel(x, y, width, height, accent) {
-  const band = Math.sin((x / width) * Math.PI * 2) * 0.04
-  const t = y / (height - 1) + band
-  const [r1, g1, b1] = accent.bg
-  const [r2, g2, b2] = accent.fg
-  const r = lerp(r1, r2, t)
-  const g = lerp(g1, g2, t)
-  const b = lerp(b1, b2, t)
-  const stripe = x > width * 0.62 && y > height * 0.18 && y < height * 0.82
-  if (stripe) {
-    return [0xff, 0xff, 0xff, Math.round(42 + 30 * Math.sin(y / 24))]
+function labCover(x, y, width, height) {
+  const t = y / (height - 1)
+  const r = Math.round(15 + t * 20)
+  const g = Math.round(45 + t * 40)
+  const b = Math.round(92 + t * 30)
+  if (x > width * 0.55 && y > height * 0.15 && y < height * 0.85) {
+    const col = Math.floor((x - width * 0.55) / (width * 0.12))
+    const row = Math.floor((y - height * 0.15) / (height * 0.14))
+    if (col >= 0 && col < 3 && row >= 0 && row < 4) {
+      const filled = (col + row) % 2 === 0
+      return filled ? [79, 195, 247, 220] : [30, 70, 120, 180]
+    }
+  }
+  if (x < width * 0.48 && y > height * 0.2 && y < height * 0.8 && x % 80 < 12) {
+    return [79, 195, 247, 200]
   }
   return [r, g, b, 255]
 }
 
+function costCover(x, y, width, height) {
+  const bg = [18, 48, 42, 255]
+  const bars = [
+    { x0: 0.12, h: 0.35, color: [125, 226, 181, 255] },
+    { x0: 0.32, h: 0.55, color: [94, 200, 160, 255] },
+    { x0: 0.52, h: 0.78, color: [62, 175, 140, 255] },
+    { x0: 0.72, h: 0.48, color: [94, 200, 160, 255] },
+  ]
+  const baseY = height * 0.82
+  for (const bar of bars) {
+    const left = width * bar.x0
+    const right = left + width * 0.14
+    const top = baseY - height * bar.h
+    if (x >= left && x < right && y >= top && y <= baseY) {
+      return bar.color
+    }
+  }
+  if (y > height * 0.84 && y < height * 0.87 && x > width * 0.08 && x < width * 0.92) {
+    return [230, 245, 240, 255]
+  }
+  const t = y / height
+  return [bg[0] + t * 8, bg[1] + t * 10, bg[2] + t * 6, 255]
+}
+
 const root = process.cwd()
-mkdirSync(join(root, 'public/images'), { recursive: true })
-
-writeFileSync(
-  join(root, 'public/images/sebastian-portrait-1200.png'),
-  createPng(1200, 1200, portraitPixel),
-)
-
 const covers = [
   {
     dir: 'content/posts/czy-maszyna-wie-co-mowi',
-    accent: { bg: [0x1a, 0x3d, 0x7a], fg: [0x6b, 0x9d, 0xf5] },
+    pixelAt: jokeCover,
   },
   {
     dir: 'content/posts/kiedy-chatbot-staje-sie-agentem',
-    accent: { bg: [0x0f, 0x2d, 0x5c], fg: [0x4f, 0xc3, 0xf7] },
+    pixelAt: labCover,
   },
   {
     dir: 'content/posts/ile-kosztuje-jedna-odpowiedz-ai',
-    accent: { bg: [0x12, 0x3a, 0x2f], fg: [0x7d, 0xe2, 0xb5] },
+    pixelAt: costCover,
   },
 ]
 
 for (const cover of covers) {
   mkdirSync(join(root, cover.dir), { recursive: true })
-  const out = join(root, cover.dir, 'okladka.png')
-  writeFileSync(
-    out,
-    createPng(1600, 1200, (x, y, w, h) => coverPixel(x, y, w, h, cover.accent)),
-  )
+  writeFileSync(join(root, cover.dir, 'okladka.png'), createPng(1600, 1200, cover.pixelAt))
 }
 
-console.log('Wygenerowano portret 1200×1200 i trzy okładki 1600×1200.')
+console.log('Wygenerowano trzy okładki editorialne 1600×1200.')

@@ -5,9 +5,9 @@ import type { TocEntry } from '../extract-mdx-headings.ts'
 export const publicPosts = [
   {
     "status": "published",
-    "slug": "jedyny-plan-eksperymentu",
-    "title": "Jedyny plan US18",
-    "lead": "Lead jedynego opublikowanego planu w wariancie brzegowym.",
+    "slug": "plan-eksperymentu-us19",
+    "title": "Plan eksperymentu US19",
+    "lead": "Lead planu do akceptacji US19 — bez deklarowanych wyników.",
     "author": "sebastian-zakrzewski",
     "category": "ai",
     "format": "experiment",
@@ -16,25 +16,36 @@ export const publicPosts = [
     "publishedAt": "2026-12-20",
     "cover": {
       "file": "okladka.webp",
-      "alt": "Okładka jedynego planu US18."
+      "alt": "Okładka planu eksperymentu US19."
     },
     "sources": [],
     "experiment": {
       "stage": "plan",
-      "question": "Czy pojedynczy plan jest widoczny na telefonie?"
+      "question": "Czy asystent odczyta dostępność terminu w kalendarzu testowym?"
     },
-    "file": "tests/fixtures/us18-b-posts/jedyny-plan-eksperymentu/index.mdx"
+    "file": "tests/fixtures/us19-p-posts/plan-eksperymentu-us19/index.mdx"
   }
 ] as ValidatedPublishedPost[]
 
 export const readingMinutesBySlug = {
-  "jedyny-plan-eksperymentu": 1
+  "plan-eksperymentu-us19": 1
 } as Record<string, number>
 
 export const tableOfContentsBySlug = {
-  "jedyny-plan-eksperymentu": []
+  "plan-eksperymentu-us19": [
+    {
+      "level": 2,
+      "text": "Jak to sprawdzę?",
+      "id": "jak-to-sprawdze"
+    },
+    {
+      "level": 2,
+      "text": "Co uznam za sukces?",
+      "id": "co-uznam-za-sukces"
+    }
+  ]
 } as Record<string, TocEntry[]>
 
-export const searchIndexPublicPath = '/search/index.fee1e8dbc950.json'
+export const searchIndexPublicPath = '/search/index.f879f6730054.json'
 
-export const searchIndexHash = 'fee1e8dbc950'
+export const searchIndexHash = 'f879f6730054'

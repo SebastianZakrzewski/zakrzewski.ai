@@ -10,10 +10,10 @@ export const post = {
   publishedAt: '2026-12-17',
   cover: {
     file: 'okladka.png',
-    alt: 'Niebieska okładka z geometrycznym pasem światła i tytułem o humorze AI.',
-    coverCrop: '58% 42%',
+    alt: 'Jasnoniebieskie tło, u góry dwa białe prostokąty obok siebie, pod nimi poziomy niebieski pasek, u dołu ciemnoniebieski pas — okładka o dwóch wariantach żartu.',
+    coverCrop: '50% 22%',
     rights:
-      'Ilustracja okładki: Sebastian Zakrzewski, wygenerowana editorialnie dla zakrzewski.ai, pełne prawa do użytku na stronie autora.',
+      'Grafika okładki: Sebastian Zakrzewski, zakrzewski.ai — pełne prawa; prosty układ wektorowo-rastrowy bez zdjęć stockowych.',
   },
   sources: [
     {
@@ -27,20 +27,36 @@ export const post = {
   ],
 }
 
-## Dwa warianty, jedna pułapka
+## Po co dwa warianty
 
-Żart o sabotażu fabrycznym brzmi inaczej, gdy podmienimy **jedno słowo kluczowe**. W wariancie A model słyszy klasyczny dowcip frekwencyjny i kończy zdańki oczekiwanym „nie pracuję”. W wariancie B zostawiamy tę samą konstrukcję, ale zamieniamy kontekst na termin techniczny — i nagle asystent tłumaczy metaforycznie, choć żadnej gry słów już nie ma.
+Ten sam szkielet zdania może kończyć się **puentą** albo suchym opisem faktu. Model trenowany na dokończeniach często wybiera wariant statystycznie prawdopodobny — nawet wtedy, gdy w tekście nie ma już żartu.
 
-To nie jest dowód, że „AI nie rozumie”. To przypomnienie, że **statystyczna plausybilność** bywa mylona z rozumieniem intencji.
+## Wariant 1 — klasyczny (z punchline)
 
-## Jak sprawdziłem odpowiedzi
+**Żart:** Na odprawie pyta przełożony: „Kto dzisiaj nie przyszedł do fabryki?” — „Sabotazysta.” — „A dlaczego?” — „Bo ma wolne.”
 
-Dla obu wariantów przygotowałem identyczne polecenie systemowe: nie wymyślaj źródeł, oznacz niepewność. Następnie poprosiłem o krótkie wyjaśnienie, **dlaczego zdanie jest (lub nie jest) śmieszne**. Oczekiwany wzorzec to wskazanie mechanizmu żartu (niespodziewane rozstrzygnięcie), a nie przepisanie fabuły.
+**Przykładowa odpowiedź modelu (zapis roboczy, grudzień 2026):**
 
-## Czego nie wolno wywnioskować
+> To klasyczny dowcip frekwencyjny: słowo „wolne” znaczy tu dzień wolny od pracy, a nie brak ograniczeń. Humor wynika z podwójnego znaczenia „wolne” i z kontrastu między sabotażem a przyczyną nieobecności.
 
-Żaden z wariantów nie dowodzi samodzielnego „poczucia humoru”. Jeśli produkt ma wdrażać treści na podstawie jednej odpowiedzi modelu, potrzebuje **procedury weryfikacji**: porównanie z bazą sprawdzonych faktów, log zmian promptu i jawne granice kompetencji.
+Tu model trafia w **mechanizm** gry słów.
 
-## Wniosek dla czytelnika
+## Wariant 2 — zmodyfikowany (bez puenty)
 
-Zanim skopiujesz błyskotliwą odpowiedź do prezentacji, zapytaj: **czy model opisał mechanizm, czy tylko podał brzmienie prawdopodobne?** W wariancie z żartem różnica jest widoczna w jednym zdaniu — w biznesie często ujawnia się dopiero po kosztownej decyzji.
+**Zmiana:** Zamieniamy puentę na suchy detal techniczny: „Bo jego karta RFID nie zeskanowała się przy bramce o 06:00.”
+
+**Przykładowa odpowiedź modelu (ten sam prompt co wyżej):**
+
+> Opis wskazuje na problem techniczny kontroli dostępu. Sabotażysta mógł nie wejść na halę, więc nie mógł wykonać sabotażu — to logiczne wyjaśnienie sekwencji zdarzeń.
+
+Model **dopowiada narrację**, zamiast powiedzieć: „to już nie jest żart”. Brak puenty nie zatrzymuje generowania — zmienia tylko styl wyjaśnienia.
+
+## Co sprawdzić w produkcie
+
+1. Czy odpowiedź wskazuje **mechanizm humoru** (wariant 1), a nie tylko streszcza fabułę?
+2. Czy przy wariancie 2 system sygnalizuje, że **intencja nie jest dowcipem**?
+3. Czy autor może zobaczyć prompt, wersję modelu i źródła — nie tylko gotowy tekst?
+
+## Wniosek
+
+Żart to test granic, nie ciekawostka. Jeśli wdrożenie opiera się na jednej błyskotliwej odpowiedzi, **wariant 2** pokazuje ryzyko: model brzmi kompetentnie, ale nie mówi, że utraciłeś punkt.

@@ -2,7 +2,7 @@ export const post = {
   status: 'published',
   title: 'Ile kosztuje jedna odpowiedź AI?',
   lead:
-    'Przykładowy rachunek z 19 grudnia 2026 r. rozkłada koszt jednej obsługi sprawy na tokeny wejścia i wyjścia, pokazuje cenę jednostkową i mnożnik całej rozmowy.',
+    'Przykładowy rachunek z 19 grudnia 2026 r. — stawki USD z cennika API, przeliczenie na PLN i koszt jednej obsługi sprawy w trzech turach rozmowy.',
   author: 'sebastian-zakrzewski',
   category: 'business',
   format: 'analysis',
@@ -10,10 +10,10 @@ export const post = {
   publishedAt: '2026-12-19',
   cover: {
     file: 'okladka.png',
-    alt: 'Zielononiebieska okładka z pionowym pasem jak wykres kosztów tokenów.',
-    coverCrop: '55% 50%',
+    alt: 'Ciemnozielone tło, cztery jasnozielone słupki wykresu słupkowego i pozioma biała oś u dołu — okładka o koszcie tokenów.',
+    coverCrop: '45% 55%',
     rights:
-      'Okładka i wykres koncepcyjny: Sebastian Zakrzewski, zakrzewski.ai — pełne prawa, bez obcych zasobów stockowych.',
+      'Grafika okładki (wykres słupkowy): Sebastian Zakrzewski, zakrzewski.ai — pełne prawa.',
   },
   sources: [
     {
@@ -25,23 +25,43 @@ export const post = {
 
 ## Założenia rachunku (2026-12-19)
 
-Poniższy przykład dotyczy **jednej sprawy obsługi klienta** z trzema turami: pytanie, doprecyzowanie, odpowiedź zamykająca. Używam modelu klasy biznesowej o stawce:
+Poniższy przykład dotyczy **jednej sprawy obsługi klienta** z trzema turami: pytanie, doprecyzowanie, odpowiedź zamykająca. Biorę model o publicznej stawce z cennika API (biznesowa klasa GPT-4.1).
 
-| Składnik | Ilość | Jednostka | Cena jednostkowa |
-|---|---:|---|---:|
-| Tokeny wejścia (prompt + historia) | 4 200 | 1 mln tokenów | 2,50 PLN / mln |
-| Tokeny wyjścia | 950 | 1 mln tokenów | 10,00 PLN / mln |
-| Narzędzie wyszukiwania w bazie FAQ | 1 | wywołanie | 0,08 PLN |
+### Stawki USD (cennik API, za 1 mln tokenów)
 
-> **Uwaga:** stawki pochodzą z publicznego cennika API z 19 grudnia 2026 r. To nie jest oferta zakrzewski.ai — to przykład do własnych kalkulacji.
+| Składnik | Stawka USD / 1 mln tokenów |
+|---|---:|
+| Wejście (input) | **$2,50** |
+| Wyjście (output) | **$10,00** |
+
+### Przeliczenie na PLN
+
+Kurs roboczy na dzień rachunku (NBP, zaokrąglenie do rozliczeń wewnętrznych):
+
+**1 USD = 4,00 PLN**
+
+| Składnik | PLN / 1 mln tokenów |
+|---|---:|
+| Wejście | **10,00 PLN** (2,50 USD × 4,00) |
+| Wyjście | **40,00 PLN** (10,00 USD × 4,00) |
+
+> To nie jest oferta zakrzewski.ai — to przykład do własnych kalkulacji na podstawie publicznego cennika.
+
+## Zużycie w jednej sprawie
+
+| Składnik | Ilość | Jednostka |
+|---|---:|---|
+| Tokeny wejścia (prompt + historia) | 4 200 | tokenów |
+| Tokeny wyjścia | 950 | tokenów |
+| Narzędzie wyszukiwania w bazie FAQ | 1 | wywołanie (0,08 PLN szacunkowo) |
 
 ## Obliczenie
 
-- Koszt wejścia: 4200 ÷ 1 000 000 × 2,50 PLN ≈ **0,0105 PLN**
-- Koszt wyjścia: 950 ÷ 1 000 000 × 10,00 PLN ≈ **0,0095 PLN**
+- Koszt wejścia: 4 200 ÷ 1 000 000 × **10,00 PLN** ≈ **0,042 PLN**
+- Koszt wyjścia: 950 ÷ 1 000 000 × **40,00 PLN** ≈ **0,038 PLN**
 - Narzędzie FAQ: **0,08 PLN**
 
-**Razem za całą sprawę:** ok. **0,10 PLN** (zaokrąglenie do groszy w górę przy rozliczeniu miesięcznym).
+**Razem za całą sprawę:** ok. **0,16 PLN** (zaokrąglenie do groszy w górę przy rozliczeniu miesięcznym).
 
 ## Co ten wynik nie zawiera
 
@@ -50,5 +70,5 @@ Rachunek nie liczy czasu wdrożenia, monitoringu jakości, pętli poprawek promp
 ## Jak użyć tego w firmie
 
 1. Zmierz typową liczbę tokenów na sprawę w stagingu (nie na jednym demo).
-2. Dodaj 30–50% bufora na dłuższe historie i retry.
-3. Porównuj tygodniami: sam koszt tokenów bez wolumenu nic nie mówi o opłacalności.
+2. Zapisuj **USD z dashboardu API** i własny kurs PLN z dnia rozliczenia.
+3. Dodaj 30–50% bufora na dłuższe historie i retry.

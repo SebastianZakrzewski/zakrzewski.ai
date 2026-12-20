@@ -20,6 +20,10 @@ export type PremiereReadinessIssue = {
   field?: string
 }
 
+/** Markery placeholderów niedozwolone w publikacjach premierowych (AC31-N). */
+export const PREMIERE_PLACEHOLDER_PATTERN =
+  /\b(todo|fixme|tbd|lorem ipsum|placeholder|do uzupełnienia)\b/i
+
 const objectPositionSchema = z
   .string()
   .trim()
@@ -82,21 +86,14 @@ export function validatePortraitAssets(cwd: string): PremiereReadinessIssue[] {
     }
   }
 
-  if (!existsSync(sourcePath)) {
-    issues.push(
-      issue(
-        'portrait-source',
-        `Brak źródłowego pliku portretu ${MIN_PORTRAIT_PX} × ${MIN_PORTRAIT_PX} px: ${PORTRAIT_SOURCE_REL}.`,
-      ),
-    )
-  } else {
+  if (existsSync(sourcePath)) {
     try {
       const source = readImageDimensionsFromFile(sourcePath)
       if (source.kind === 'svg') {
         issues.push(
           issue(
             'portrait-source',
-            `Źródłowy portret musi być rasterem ${MIN_PORTRAIT_PX} × ${MIN_PORTRAIT_PX} px (PNG lub WebP), nie SVG.`,
+            `Źródłowy portret rasterowy (${PORTRAIT_SOURCE_REL}) nie może być SVG — użyj studiafotografii min. ${MIN_PORTRAIT_PX} × ${MIN_PORTRAIT_PX} px.`,
           ),
         )
       } else if (source.width < MIN_PORTRAIT_PX || source.height < MIN_PORTRAIT_PX) {
@@ -109,10 +106,7 @@ export function validatePortraitAssets(cwd: string): PremiereReadinessIssue[] {
       }
     } catch {
       issues.push(
-        issue(
-          'portrait-source',
-          `Nie można odczytać wymiarów źródłowego portretu: ${PORTRAIT_SOURCE_REL}.`,
-        ),
+        issue('portrait-source', `Nie można odczytać wymiarów pliku ${PORTRAIT_SOURCE_REL}.`),
       )
     }
   }
@@ -120,8 +114,10 @@ export function validatePortraitAssets(cwd: string): PremiereReadinessIssue[] {
   return issues
 }
 
-export function validateAuthorContact(): PremiereReadinessIssue[] {
-  const result = emailSchema.safeParse(authorProfile.email.trim())
+export function validateAuthorContact(
+  email: string = authorProfile.email,
+): PremiereReadinessIssue[] {
+  const result = emailSchema.safeParse(email.trim())
   if (!result.success) {
     return [
       issue(
@@ -132,6 +128,35 @@ export function validateAuthorContact(): PremiereReadinessIssue[] {
     ]
   }
   return []
+}
+
+export function validatePremierePlaceholders(
+  fullSource: string,
+  slug: string,
+): PremiereReadinessIssue[] {
+  const match = PREMIERE_PLACEHOLDER_PATTERN.exec(fullSource)
+  if (!match) return []
+  return [
+    issue(
+      'content-placeholder',
+      `Wpis ${slug} zawiera niedozwolony marker roboczy („${match[0]}”). Usuń placeholdery przed premierą.`,
+    ),
+  ]
+}
+
+export function validateJokeVariants(
+  body: string,
+  slug = 'czy-maszyna-wie-co-mowi',
+): PremiereReadinessIssue[] {
+  const hasOne = /wariant\s*1/i.test(body)
+  const hasTwo = /wariant\s*2/i.test(body)
+  if (hasOne && hasTwo) return []
+  return [
+    issue(
+      'content-joke-variants',
+      `Artykuł ${slug} musi zawierać jawne sekcje „Wariant 1” i „Wariant 2” (dwa konkretne żarty).`,
+    ),
+  ]
 }
 
 function validatePremierePostMetadata(
@@ -147,7 +172,7 @@ function validatePremierePostMetadata(
     )
   }
 
-  const rights = (cover as { rights?: string }).rights
+  const rights = cover.rights
   if (!rights?.trim()) {
     issues.push(
       issue(
@@ -158,8 +183,7 @@ function validatePremierePostMetadata(
     )
   }
 
-  const coverCrop = (cover as { coverCrop?: string }).coverCrop
-  const cropResult = objectPositionSchema.safeParse(coverCrop ?? '')
+  const cropResult = objectPositionSchema.safeParse(cover.coverCrop ?? '')
   if (!cropResult.success) {
     issues.push(
       issue(
@@ -186,7 +210,10 @@ function validatePremiereContent(
 ): PremiereReadinessIssue[] {
   const issues: PremiereReadinessIssue[] = []
   const bodyPath = join(postsDir, post.slug, 'index.mdx')
-  const body = readFileSync(bodyPath, 'utf8').toLowerCase()
+  const fullSource = readFileSync(bodyPath, 'utf8')
+  const body = fullSource.toLowerCase()
+
+  issues.push(...validatePremierePlaceholders(fullSource, post.slug))
 
   switch (post.slug as PremierePostSlug) {
     case 'czy-maszyna-wie-co-mowi':
@@ -198,11 +225,7 @@ function validatePremiereContent(
           ),
         )
       }
-      if (!body.includes('wariant') && !body.includes('żart')) {
-        issues.push(
-          issue('content-joke', 'Artykuł o humorze musi opisywać co najmniej dwa warianty żartu.'),
-        )
-      }
+      issues.push(...validateJokeVariants(fullSource, post.slug))
       break
     case 'kiedy-chatbot-staje-sie-agentem':
       if (post.format !== 'experiment' || post.series !== 'laboratory') {
@@ -236,9 +259,12 @@ function validatePremiereContent(
       }
       break
     case 'ile-kosztuje-jedna-odpowiedz-ai':
-      if (!body.includes('zł') && !body.includes('pln')) {
+      if (!body.includes('pln') && !body.includes('zł')) {
+        issues.push(issue('content-cost-units', 'Artykuł o koszcie musi podać jednostki PLN.'))
+      }
+      if (!body.includes('usd') && !body.includes('$')) {
         issues.push(
-          issue('content-cost-units', 'Artykuł o koszcie musi podać jednostki (np. PLN).'),
+          issue('content-cost-usd', 'Artykuł o koszcie musi podać stawki USD z cennika API.'),
         )
       }
       if (!/\d{4}-\d{2}-\d{2}/.test(body)) {

@@ -1,10 +1,10 @@
 # US31 · Materiały premierowe — protokół gotowości
 
-**Identyfikator:** SEL-260 · **Data protokołu:** 2026-12-20 · **Wersja repozytorium:** gałąź PR `cursor/us31-premiere-materials-3857`
+**Identyfikator:** SEL-260 · **Data protokołu:** 2026-12-20 · **Gałąź:** `cursor/us31-premiere-materials-3857` · **PR:** [#26](https://github.com/SebastianZakrzewski/zakrzewski.ai/pull/26)
 
 ## Zakres
 
-Trzy publikacje startowe z PRD §3, portret autora, okładki, prawa, kanał kontaktu oraz automatyczna bramka `scripts/check-premiere-readiness.mjs` (uruchamiana w `npm run check`).
+Trzy publikacje startowe z PRD §3, portret autora (SVG w repo), okładki editorialne 1600×1200, prawa, kanał kontaktu oraz bramka `npm run check-premiere-readiness` (także w `npm run check`). Katalog `src/features/content/generated/` budowany wyłącznie z `content/posts` (`npm run build:content`).
 
 ## Rejestr publikacji premierowych
 
@@ -14,52 +14,52 @@ Trzy publikacje startowe z PRD §3, portret autora, okładki, prawa, kanał kont
 | `kiedy-chatbot-staje-sie-agentem` | Kiedy chatbot staje się agentem? | Eksperyment · Laboratorium · **etap plan** | 2026-12-18 | — (plan bez wyników) |
 | `ile-kosztuje-jedna-odpowiedz-ai` | Ile kosztuje jedna odpowiedź AI? | Analiza · Biznes | 2026-12-19 | OpenAI API pricing |
 
-## Rejestr praw do ilustracji
+Treść „humor”: jawne sekcje **Wariant 1** i **Wariant 2** z przykładowymi odpowiedziami modelu. Treść „koszt”: stawki **USD** ($2,50 / $10,00 za 1 mln tokenów wejścia/wyjścia) + przeliczenie **1 USD = 4,00 PLN**.
 
-| Zasób | Ścieżka | Właściciel praw | Atrybucja w MDX (`cover.rights` / portret) |
-|---|---|---|---|
-| Portret wyświetlany | `public/images/sebastian-portrait.svg` | Sebastian Zakrzewski | Duoton editorial SVG (N08: bez filtrów CSS) |
-| Portret źródłowy raster | `public/images/sebastian-portrait-1200.png` | Sebastian Zakrzewski | Weryfikacja AC31-B (1200 × 1200 px) |
-| Okładka humor / AI | `content/posts/czy-maszyna-wie-co-mowi/okladka.png` | Sebastian Zakrzewski | Pole `cover.rights` w `index.mdx` |
-| Okładka Laboratorium | `content/posts/kiedy-chatbot-staje-sie-agentem/okladka.png` | Sebastian Zakrzewski | Pole `cover.rights` w `index.mdx` |
-| Okładka kosztów | `content/posts/ile-kosztuje-jedna-odpowiedz-ai/okladka.png` | Sebastian Zakrzewski | Pole `cover.rights` w `index.mdx` |
+## Portret autora (N08)
 
-## Weryfikacja wymiarów i kadru mobilnego
-
-| Zasób | Wymiary źródła | Minimum AC31-B | `coverCrop` (object-position) | `alt` |
-|---|---:|---:|---|---|
-| Portret SVG | 1200 × 1200 (viewBox) | 1200 × 1200 | `center` (CSS komponentu) | Opis w SVG `aria-label` |
-| Portret PNG | 1200 × 1200 | 1200 × 1200 | — | — |
-| Okładka humor | 1600 × 1200 | 1600 × 1200 | `58% 42%` | Niepusty opis na okładce |
-| Okładka agent | 1600 × 1200 | 1600 × 1200 | `52% 38%` | Niepusty opis na okładce |
-| Okładka koszt | 1600 × 1200 | 1600 × 1200 | `55% 50%` | Niepusty opis na okładce |
-
-Kadrowanie mobilne: karty (`--z-ratio-card` 4∶3) i okładka artykułu (`object-fit: cover` + `coverCrop`) — sprawdzone automatycznie (obecność `coverCrop`) i do wizualnego potwierdzenia N07 przed wydaniem.
-
-## Biogram i kontakt
-
-| Element | Wartość | Status |
+| Element | Ścieżka | Status w repo |
 |---|---|---|
-| E-mail publiczny | `kontakt@zakrzewski.ai` | Zatwierdzony (`author-profile.ts`) |
-| Ścieżka kontaktu | `/o-mnie#kontakt` | Zgodna z US16 |
-| N08 portret | Ten sam plik SVG na starcie i w biogramie, brak filtrów | Do zrzutów par AC06-B |
+| Wyświetlany (hero + „O mnie”) | `public/images/sebastian-portrait.svg` | Tak — duoton editorial, 1200×1200 viewBox, **bez filtrów CSS** w `AuthorPortrait.module.css` |
+| Zdjęcie studyjne 1200×1200 (AC31-B raster) | `public/images/sebastian-portrait-1200.png` | **Nie commitujemy placeholdera.** Sebastian wrzuca własne zdjęcie pod tę ścieżkę przed podpisem AC31-P; bramka wtedy sprawdza wymiary, jeśli plik istnieje. |
 
-## Automatyczna bramka
+Procedura zastępcza: po dodaniu pliku uruchom `CONTENT_TODAY=<data> npm run check-premiere-readiness` i zaktualizuj ten protokół (wymiary EXIF / potwierdzenie praw).
 
-| Kontrola | Polecenie / test |
-|---|---|
-| Walidacja MDX + katalog | `node scripts/check-content.mjs` |
-| Gotowość premierowa US31 | `node scripts/check-premiere-readiness.mjs` |
-| AC31-B brzeg | `tests/us31-premiere-readiness.test.ts` (1599 px) |
-| AC31-N negatyw | `tests/us31-premiere-readiness.test.ts` (brak `cover.rights`, brak portretu źródłowego) |
-| AC31-P pozytyw | `tests/us31-premiere-readiness.test.ts` (katalog `content/posts`) |
+## Rejestr praw — okładki
+
+| Wpis | Plik | `cover.alt` (skrót) |
+|---|---|---|
+| Humor | `content/posts/czy-maszyna-wie-co-mowi/okladka.png` | Dwa białe prostokąty u góry, pasek i ciemny pas u dołu |
+| Laboratorium | `content/posts/kiedy-chatbot-staje-sie-agentem/okladka.png` | Siatka kalendarza po prawej, pionowe kreski po lewej |
+| Koszt | `content/posts/ile-kosztuje-jedna-odpowiedz-ai/okladka.png` | Cztery zielone słupki wykresu i oś u dołu |
+
+Regeneracja okładek: `node scripts/generate-premiere-assets.mjs` (1600×1200 PNG).
+
+## Weryfikacja wymiarów i kadru
+
+| Zasób | Wymiary | `coverCrop` |
+|---|---:|---|
+| Portret SVG | 1200 × 1200 | `center` (komponent) |
+| Okładki ×3 | 1600 × 1200 | Zgodne z `cover.coverCrop` w MDX |
+
+## Automatyczna bramka (AC31-N)
+
+Odrzuca m.in.: `TODO`, `FIXME`, `TBD`, `lorem ipsum`, `placeholder`, `do uzupełnienia`; wymaga **Wariant 1** i **Wariant 2** w artykule o humorze; weryfikuje e-mail kontaktu.
+
+| Polecenie |
+|---|
+| `CONTENT_TODAY=2026-12-20 npm run build:content` |
+| `CONTENT_TODAY=2026-12-20 npm run check-premiere-readiness` |
+| `CONTENT_TODAY=2026-12-20 npm run check` |
+
+Potwierdzenie braku importów fixture: `rg 'tests/fixtures' src/features/content/generated/` → brak trafień.
 
 ## Tabela odbioru AC31
 
-| ID | Wynik | Dowód | Uwagi |
-|---|---|---|---|
-| **AC31-P** | Do zatwierdzenia przez Sebastiana | Ten protokół + treści w `content/posts/` | Plan eksperymentu pozostaje `stage: plan` |
-| **AC31-N** | Automatyka PASS (symulacja w Vitest) | Testy negatywne + komunikaty `[cover-rights]` / `[contact]` | Ręczna próba: usunięcie `cover.rights` → `check` FAIL |
-| **AC31-B** | Automatyka PASS | Wymiary plików + test 1599 px | Komunikat wymaga wymiany okładki |
+| ID | Wynik | Uwagi |
+|---|---|---|
+| **AC31-P** | Do podpisu Sebastiana | Treści i grafiki zaktualizowane w PR #26 |
+| **AC31-N** | Automatyka + Vitest | Placeholdery, warianty żartu, kontakt |
+| **AC31-B** | Okładki + opcjonalny raster portretu | Test 1599 px; PNG portretu po drop-in |
 
 **Podpis autora (AC31-P):** _oczekuje na Sebastiana Zakrzewskiego przed premierą (US32)._

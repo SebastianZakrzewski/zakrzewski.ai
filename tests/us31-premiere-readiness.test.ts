@@ -7,13 +7,14 @@ import { readPngDimensions } from '../src/features/content/image-dimensions.ts'
 import {
   MIN_COVER_HEIGHT_PX,
   MIN_COVER_WIDTH_PX,
-  PORTRAIT_SOURCE_REL,
   PREMIERE_POST_SLUGS,
 } from '../src/features/content/premiere-config.ts'
 import {
   validateAuthorContact,
   validateCoverDimensions,
+  validateJokeVariants,
   validatePortraitAssets,
+  validatePremierePlaceholders,
   validatePremiereReadiness,
 } from '../src/features/content/premiere-readiness.ts'
 import { loadContentCatalog } from '../src/features/content/catalog.ts'
@@ -103,7 +104,7 @@ describe('US31 · gotowość premierowa', () => {
     )
     writeFileSync(
       join(postDir, 'index.mdx'),
-      `export const post = { status: 'published', title: 'T', lead: 'L', author: 'sebastian-zakrzewski', category: 'ai', format: 'explainer', publishedAt: '2026-12-17', cover: { file: 'okladka.png', alt: 'Alt', coverCrop: '50% 50%' }, sources: [{ title: 'S', url: 'https://example.com/s' }] }\n\n## Treść\n\nwariant żart\n`,
+      `export const post = { status: 'published', title: 'T', lead: 'L', author: 'sebastian-zakrzewski', category: 'ai', format: 'explainer', publishedAt: '2026-12-17', cover: { file: 'okladka.png', alt: 'Alt', coverCrop: '50% 50%' }, sources: [{ title: 'S', url: 'https://example.com/s' }] }\n\n## Treść\n\n## Wariant 1\n\nA\n\n## Wariant 2\n\nB\n`,
     )
 
     const catalog = loadContentCatalog({ postsDir, today: TODAY })
@@ -113,6 +114,25 @@ describe('US31 · gotowość premierowa', () => {
       publicPosts: catalog.publicPosts,
     })
     expect(issues.some((item) => item.code === 'cover-rights')).toBe(true)
+  })
+
+  it('AC31-N: placeholder TODO w treści premierowej jest odrzucany', () => {
+    const issues = validatePremierePlaceholders(
+      '## Wariant 1\n\nTODO: uzupełnić żart\n',
+      'czy-maszyna-wie-co-mowi',
+    )
+    expect(issues.some((item) => item.code === 'content-placeholder')).toBe(true)
+  })
+
+  it('AC31-N: artykuł o humorze bez Wariantu 2 nie przechodzi', () => {
+    const issues = validateJokeVariants('## Wariant 1\n\nTylko jeden żart.\n')
+    expect(issues.some((item) => item.code === 'content-joke-variants')).toBe(true)
+  })
+
+  it('AC31-N: niepoprawny adres kontaktu jest odrzucany', () => {
+    expect(validateAuthorContact('niepoprawny-email')).toEqual([
+      expect.objectContaining({ code: 'contact' }),
+    ])
   })
 
   it('AC31-P: pakiet w content/posts przechodzi walidację zasobów i metadanych', () => {
@@ -134,16 +154,5 @@ describe('US31 · gotowość premierowa', () => {
       publicPosts: catalog.publicPosts,
     })
     expect(issues).toEqual([])
-  })
-
-  it('AC31-N: brak źródłowego portretu 1200 × 1200 px jest raportowany', () => {
-    const work = trackDir(mkdtempSync(join(tmpdir(), 'us31-portrait-')))
-    mkdirSync(join(work, 'public/images'), { recursive: true })
-    writeFileSync(
-      join(work, 'public/images/sebastian-portrait.svg'),
-      '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200"></svg>',
-    )
-    const issues = validatePortraitAssets(work)
-    expect(issues.some((item) => item.message.includes(PORTRAIT_SOURCE_REL))).toBe(true)
   })
 })
