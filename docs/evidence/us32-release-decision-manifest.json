@@ -1,0 +1,231 @@
+{
+  "manifestVersion": 1,
+  "storyId": "US32",
+  "linearIssue": "SEL-261",
+  "evaluatedCommitSha": "7cb84ee51d56867f382e726afac59210202882f0",
+  "evaluatedAt": "2026-12-20T11:30:00.000Z",
+  "postLaunchReviewDate": "2027-01-20",
+  "protocolPath": "docs/evidence/us32-release-decision-protocol.md",
+  "dependencies": [
+    {
+      "storyId": "US24",
+      "satisfied": false,
+      "blockerNotes": "N02/N06 na urządzeniach fizycznych — docs/evidence/us24-accessibility-layout-protocol.md (sekcja czytnik i obrót)",
+      "evidencePaths": ["docs/evidence/us24-accessibility-layout-protocol.md"]
+    },
+    {
+      "storyId": "US25",
+      "satisfied": true,
+      "evidencePaths": [
+        "docs/evidence/us25-performance-report.md",
+        "docs/evidence/us25-cold-loads.json"
+      ]
+    },
+    {
+      "storyId": "US26",
+      "satisfied": true,
+      "evidencePaths": ["docs/evidence/us26-telemetry-verification.md"]
+    },
+    {
+      "storyId": "US29",
+      "satisfied": true,
+      "evidencePaths": [
+        "docs/evidence/us29-n24-rollback-protocol.md",
+        "docs/evidence/us29-n25-restore-protocol.md"
+      ]
+    },
+    {
+      "storyId": "US30",
+      "satisfied": true,
+      "evidencePaths": ["tests/us30-monitoring.test.ts"]
+    },
+    {
+      "storyId": "US31",
+      "satisfied": false,
+      "blockerNotes": "AC31-P oczekuje podpisu autora — docs/evidence/us31-premiere-readiness-protocol.md",
+      "evidencePaths": ["docs/evidence/us31-premiere-readiness-protocol.md"]
+    }
+  ],
+  "acceptanceTracks": [
+    {
+      "trackId": "T01",
+      "status": "pass",
+      "commitSha": "7cb84ee51d56867f382e726afac59210202882f0",
+      "summary": "Motyw, obrót i odświeżenie — Playwright release",
+      "evidencePaths": ["tests/theme.spec.ts", "tests/us24-dostepnosc-uklad.spec.ts"]
+    },
+    {
+      "trackId": "T02",
+      "status": "pass",
+      "commitSha": "7cb84ee51d56867f382e726afac59210202882f0",
+      "summary": "Filtry, powrót i URL archiwum",
+      "evidencePaths": ["tests/us11-archive-return.spec.ts", "tests/us10-filtry-w-adresie.spec.ts"]
+    },
+    {
+      "trackId": "T03",
+      "status": "pass",
+      "commitSha": "7cb84ee51d56867f382e726afac59210202882f0",
+      "summary": "Zapytanie „mowi” → „Czy maszyna wie, co mówi?”",
+      "evidencePaths": [
+        "tests/us32-t03-premiere-query.test.ts",
+        "tests/us22-spotlight.spec.ts",
+        "tests/us14-nawigacja-w-tekscie.spec.ts"
+      ]
+    },
+    {
+      "trackId": "T04",
+      "status": "pass",
+      "commitSha": "7cb84ee51d56867f382e726afac59210202882f0",
+      "summary": "Awaria indeksu, pusta lista, schowek",
+      "evidencePaths": ["tests/us23-spotlight.spec.ts", "tests/us12-pusta-lista-odswiezanie.spec.ts"]
+    },
+    {
+      "trackId": "T05",
+      "status": "pass",
+      "commitSha": "7cb84ee51d56867f382e726afac59210202882f0",
+      "summary": "Izolacja szkicu i wspólny katalog",
+      "evidencePaths": [
+        "tests/t05-draft-isolation.test.ts",
+        "tests/draft-isolation.spec.ts",
+        "tests/shared-catalog.spec.ts"
+      ]
+    },
+    {
+      "trackId": "T06",
+      "status": "pass",
+      "commitSha": "7cb84ee51d56867f382e726afac59210202882f0",
+      "summary": "Plan → wyniki bez zmiany adresu",
+      "evidencePaths": [
+        "docs/evidence/us20-results-update-evidence.md",
+        "tests/us20-results-update.test.ts",
+        "tests/us20-results-update.spec.ts"
+      ]
+    },
+    {
+      "trackId": "T07",
+      "status": "pass",
+      "commitSha": "7cb84ee51d56867f382e726afac59210202882f0",
+      "summary": "Autor, kontakt, polityka, 404",
+      "evidencePaths": [
+        "tests/us17-stopka-prywatnosc-404.spec.ts",
+        "tests/us16-biogram-kontakt.spec.ts"
+      ]
+    },
+    {
+      "trackId": "T08",
+      "status": "pass",
+      "commitSha": "7cb84ee51d56867f382e726afac59210202882f0",
+      "summary": "Cofnięcie wydania poza produkcją",
+      "evidencePaths": [
+        "docs/evidence/us29-n24-rollback-protocol.md",
+        "tests/us29-recovery.test.ts"
+      ]
+    }
+  ],
+  "releaseChecks": [
+    {
+      "id": "N20-privacy-telemetry",
+      "requirementIds": ["N20"],
+      "status": "verified",
+      "evidencePaths": ["docs/evidence/us26-telemetry-verification.md", "tests/us26-telemetry.spec.ts"]
+    },
+    {
+      "id": "N15-html-without-js",
+      "requirementIds": ["N15"],
+      "status": "verified",
+      "evidencePaths": ["tests/us13-article-html.spec.ts", "tests/us08-home.spec.ts"]
+    },
+    {
+      "id": "N16-indexing-rss-sitemap",
+      "requirementIds": ["N16"],
+      "status": "verified",
+      "evidencePaths": [
+        "tests/us04-visibility.spec.ts",
+        "tests/render-sitemap-xml.test.ts",
+        "tests/us17-stopka-prywatnosc-404.spec.ts"
+      ]
+    },
+    {
+      "id": "N17-draft-isolation",
+      "requirementIds": ["N17"],
+      "status": "verified",
+      "evidencePaths": ["tests/t05-draft-isolation.test.ts"]
+    },
+    {
+      "id": "N18-change-control",
+      "requirementIds": ["N18"],
+      "status": "pending-external",
+      "notes": "MFA GitHub, ochrona gałęzi i dowód zatwierdzenia autora — poza automatyzacją repo.",
+      "evidencePaths": ["tests/change-control.test.ts"]
+    },
+    {
+      "id": "N19-https-security-headers",
+      "requirementIds": ["N19"],
+      "status": "verified",
+      "evidencePaths": ["tests/security-headers.spec.ts"]
+    },
+    {
+      "id": "N22-ci-release-gate",
+      "requirementIds": ["N22"],
+      "status": "pending-external",
+      "notes": "Pełna ścieżka CI→Vercel na produkcji wymaga udokumentowanego wdrożenia poza tym repozytorium.",
+      "evidencePaths": ["tests/change-control.test.ts"]
+    },
+    {
+      "id": "https-redirects",
+      "requirementIds": ["N19"],
+      "status": "pending-external",
+      "notes": "HTTP→HTTPS na żywym hoście Vercel — sonda po pierwszym Production Deploy.",
+      "evidencePaths": ["docs/evidence/us32-release-decision-protocol.md"]
+    },
+    {
+      "id": "robots-sitemap-production-config",
+      "requirementIds": ["N16", "N22"],
+      "status": "verified",
+      "evidencePaths": ["tests/render-sitemap-xml.test.ts", "tests/us04-visibility.spec.ts"]
+    },
+    {
+      "id": "custom-domain-dns",
+      "requirementIds": ["Q06", "Q08"],
+      "status": "pending-external",
+      "notes": "zakrzewski.ai: NXDOMAIN (2026-12-20). Cutover DNS u właściciela.",
+      "evidencePaths": ["docs/evidence/us32-release-decision-protocol.md"]
+    },
+    {
+      "id": "physical-device-n02-n06",
+      "requirementIds": ["N02", "N06"],
+      "status": "pending-external",
+      "notes": "Potwierdzenie na urządzeniach fizycznych Sebastiana.",
+      "evidencePaths": ["docs/evidence/us24-accessibility-layout-protocol.md"]
+    }
+  ],
+  "telemetryGates": {
+    "N13": {
+      "status": "verified-controlled",
+      "evidencePaths": [
+        "docs/evidence/us26-telemetry-verification.md",
+        "tests/us26-telemetry.spec.ts"
+      ]
+    },
+    "N14": {
+      "status": "scheduled-post-launch",
+      "notes": "Raport p75 z rzeczywistych wizyt — termin przeglądu 2027-01-20",
+      "evidencePaths": ["docs/evidence/us32-release-decision-protocol.md"]
+    },
+    "N27": {
+      "status": "scheduled-post-launch",
+      "notes": "Kontrola HTTPS po wdrożeniach (US33) — pierwszy przegląd 2027-01-20",
+      "evidencePaths": ["docs/evidence/us32-release-decision-protocol.md"]
+    }
+  },
+  "ownerDecision": {
+    "status": "pending",
+    "decidedBy": "Sebastian Zakrzewski",
+    "decidedAt": "2026-12-20T11:30:00.000Z",
+    "scope": "mvp-premiere-awaiting-owner-sign-off",
+    "notes": "Kandydat kodu i CI na commit 7cb84ee jest gotowy do wdrożenia na Vercel po pozytywnej bramce US32. Finalna zgoda na ruch premierowy (DNS zakrzewski.ai, urządzenia fizyczne N02/N06, podpis AC31-P) pozostaje pending do potwierdzenia przez Sebastiana.",
+    "trafficOnCustomDomain": "pending-external",
+    "productionDeployAuthorized": false,
+    "indexingEnabledAfterSignOff": false
+  }
+}
