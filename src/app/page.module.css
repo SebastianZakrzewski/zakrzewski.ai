@@ -2,32 +2,22 @@
   width: var(--z-width);
   max-width: 76rem;
   margin: auto;
-  min-height: 100svh;
+  min-height: calc(100svh - 5rem);
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 1fr auto;
 }
-.page header,
 .page h1 {
-  font: 700 var(--z-size-logo)/1.15 var(--z-font-display);
+  margin: 0;
+  max-width: 13ch;
+  font: 700 var(--z-size-title)/1.15 var(--z-font-display);
   color: var(--z-heading);
-}
-.page header,
-.page footer {
-  padding-block: var(--z-space-8);
-}
-.page span {
-  color: var(--z-accent);
 }
 .page section {
   align-self: center;
   padding-block: var(--z-space-10);
 }
-.page h1 {
-  margin: 0;
-  max-width: 13ch;
-  font-size: var(--z-size-title);
-}
 .page footer {
+  padding-block: var(--z-space-8);
   border-top: 1px solid var(--z-rule);
   color: var(--z-muted);
   font-size: var(--z-size-meta);
