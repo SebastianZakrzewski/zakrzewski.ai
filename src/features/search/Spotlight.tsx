@@ -159,6 +159,13 @@ export function Spotlight({
   }, [applyQuery, open, payload, phase, query])
 
   useEffect(() => {
+    setActiveIndex((index) => {
+      if (hits.length === 0) return 0
+      return Math.min(Math.max(index, 0), hits.length - 1)
+    })
+  }, [hits])
+
+  useEffect(() => {
     if (!open || hits.length === 0) return
     const hit = hits[activeIndex]
     if (!hit) return
@@ -363,7 +370,7 @@ export function Spotlight({
                   key={hit.slug}
                   id={optionId}
                   role="option"
-                  aria-selected={index === activeIndex}
+                  aria-selected={index === activeIndex ? 'true' : 'false'}
                   className={styles.resultRow}
                   data-slug={hit.slug}
                   data-active={index === activeIndex ? 'true' : undefined}
