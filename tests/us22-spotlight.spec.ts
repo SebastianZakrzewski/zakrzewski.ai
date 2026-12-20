@@ -47,11 +47,15 @@ test.describe('US22 · Obsługa Spotlight', () => {
     await page.keyboard.press('Meta+K')
     await expect(page.getByTestId('spotlight-dialog')).toHaveCount(1)
 
+    const dialog = page.getByTestId('spotlight-dialog')
+    await expect(dialog).toHaveAttribute('data-phase', 'ready')
+
     const input = page.getByTestId('spotlight-input')
     await input.fill(SPOTLIGHT_TOKEN)
 
     const results = page.getByTestId('spotlight-results')
     await expect(results.locator(`[data-slug="${ALFA_SLUG}"]`)).toHaveCount(1)
+    await expect(results.locator('[role="option"][aria-selected="true"]')).toHaveCount(1)
 
     await input.press('ArrowDown')
     const activeOption = results.locator('[role="option"][aria-selected="true"]')
