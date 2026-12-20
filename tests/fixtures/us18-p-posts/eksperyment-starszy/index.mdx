@@ -7,13 +7,27 @@ export const post = {
   format: 'experiment',
   series: 'laboratory',
   publishedAt: '2026-12-15',
+  updatedAt: '2026-12-16',
   cover: { file: 'okladka.webp', alt: 'Okładka starszego eksperymentu US18.' },
   experiment: {
     stage: 'results',
     question: 'Czy starszy eksperyment trafia tylko do listy poniżej?',
+    resultsDate: '2026-12-16',
+    modelVersion: 'syntetyczny-model 2026.11',
+    tools: ['notatnik'],
+    prompt: 'Odpowiedz jednym zdaniem na pytanie badawcze.',
+    trialCount: 3,
+    observations: 'Starszy eksperyment w serii US18 pozostaje tylko na liście Więcej.',
+    limitations: 'To skrócony wariant syntetyczny dla listy serii.',
+    conclusions: 'Wyróżnienie trafia do najnowszego planu, nie do tego wpisu.',
   },
 }
 
 ## Treść
 
 Publiczny eksperyment z wynikami w serii US18 pozytywnej.
+
+<ExperimentComparison
+  expected="Wpis pojawi się w wyróżnieniu Laboratorium."
+  observed="Wpis pozostaje wyłącznie w sekcji Więcej z laboratorium."
+/>

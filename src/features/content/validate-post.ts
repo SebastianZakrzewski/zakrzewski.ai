@@ -10,6 +10,10 @@ import {
   type ValidatedPost,
 } from './post-schema.ts'
 import { foreignImportIssue, isLocalModuleSpecifier, scanMdxImports } from './scan-mdx-imports.ts'
+import {
+  validateExperimentResultsBody,
+  validateExperimentResultsDates,
+} from './validate-experiment.ts'
 
 export type ValidatePostOptions = {
   slug: string
@@ -47,6 +51,10 @@ function ruleFromZodIssue(issue: { code: string; path: PropertyKey[]; message: s
     return 'data musi być kalendarzowa w formacie YYYY-MM-DD'
   if (field === 'cover.file') return 'okładka wymaga nazwy pliku w katalogu wpisu'
   if (field === 'cover.alt') return 'okładka wymaga niepustego opisu alternatywnego'
+  if (field.startsWith('experiment.')) {
+    return issue.message || 'pole wyników eksperymentu jest niekompletne lub niepoprawne'
+  }
+  if (field === 'experiment') return 'eksperyment wymaga pytania i etapu plan lub results'
   if (issue.code === 'unrecognized_keys') return 'metadane zawierają niedozwolone pole'
   return issue.message || 'wartość nie spełnia kontraktu metadanych'
 }
@@ -229,6 +237,18 @@ export function validatePost(options: ValidatePostOptions): {
           contentIssue(file, 'experiment.stage', 'eksperyment wymaga etapu plan lub results'),
         )
       }
+      if (metadata.experiment.stage === 'results' && metadata.publishedAt) {
+        issues.push(
+          ...validateExperimentResultsDates(
+            file,
+            metadata.publishedAt,
+            metadata.updatedAt,
+            metadata.experiment.resultsDate,
+            today,
+          ),
+        )
+        issues.push(...validateExperimentResultsBody(source, file))
+      }
     }
   } else if (metadata.experiment) {
     issues.push(
@@ -262,13 +282,7 @@ export function validatePost(options: ValidatePostOptions): {
       updatedAt: metadata.updatedAt,
       cover: metadata.cover as { file: string; alt: string },
       sources: metadata.sources ?? [],
-      experiment:
-        metadata.experiment?.stage && metadata.experiment.question?.trim()
-          ? {
-              stage: metadata.experiment.stage,
-              question: metadata.experiment.question.trim(),
-            }
-          : undefined,
+      experiment: metadata.experiment,
       file,
     },
   }

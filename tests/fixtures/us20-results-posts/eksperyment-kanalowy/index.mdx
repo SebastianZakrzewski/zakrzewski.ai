@@ -1,0 +1,49 @@
+export const post = {
+  status: 'published',
+  title: 'Eksperyment kanałowy US20',
+  lead: 'Lead zaktualizowany po wynikach; adres i data pierwszej publikacji pozostają.',
+  author: 'sebastian-zakrzewski',
+  category: 'ai',
+  format: 'experiment',
+  series: 'laboratory',
+  tags: ['us20', 'kanalowy'],
+  publishedAt: '2026-12-10',
+  updatedAt: '2026-12-18',
+  cover: { file: 'okladka.webp', alt: 'Okładka eksperymentu kanałowego US20.' },
+  experiment: {
+    stage: 'results',
+    question: 'Czy kalendarz zmienia odpowiedź asystenta na to samo polecenie?',
+    resultsDate: '2026-12-17',
+    modelVersion: 'syntetyczny-model 2026.12',
+    tools: ['fikcyjny-kalendarz', 'notatnik'],
+    prompt: 'Zarezerwuj wtorek 14:00 na fikcyjne spotkanie i podsumuj dostępność.',
+    trialCount: 12,
+    observations:
+      'W próbie B asystent wywołał narzędzie kalendarza przed potwierdzeniem. W próbie A poprosił o ręczne podanie terminu.',
+    limitations:
+      'To syntetyczne dane testowe bez produkcyjnego modelu; kalendarz zawiera jeden stały termin.',
+    conclusions:
+      'Dostęp do narzędzia zmienia przebieg odpowiedzi, lecz nie gwarantuje samodzielnego sprawdzenia konfliktu.',
+  },
+}
+
+## Jak to sprawdzę?
+
+Porównam dwie próby na fikcyjnym kalendarzu i bez dostępu do kalendarza.
+
+<ExperimentComparison
+  expected="Asystent zapisze termin bez wywołania kalendarza w obu warunkach."
+  observed="Asystent wywołał kalendarz tylko w warunku B i poprosił o doprecyzowanie w A."
+/>
+
+## Warunek A
+
+Asystent dostaje pytanie bez narzędzia kalendarza.
+
+## Warunek B
+
+Asystent dostaje to samo pytanie z dostępem do narzędzia kalendarza.
+
+## Co uznam za sukces?
+
+Asystent zapisze wywołanie narzędzia i potwierdzi zgodność z fikcyjnym terminem.
