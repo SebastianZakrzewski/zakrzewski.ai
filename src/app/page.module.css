@@ -12,9 +12,45 @@
   font: 700 var(--z-size-title)/1.15 var(--z-font-display);
   color: var(--z-heading);
 }
-.page section {
+.hero {
   align-self: center;
+  display: grid;
+  gap: var(--z-space-8);
   padding-block: var(--z-space-10);
+}
+
+.heroCopy {
+  display: grid;
+  gap: var(--z-space-4);
+}
+
+.name {
+  margin: 0;
+  font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
+  color: var(--z-heading);
+}
+
+.heroPortrait {
+  justify-self: center;
+}
+
+@media (width >= 760px) {
+  .hero {
+    grid-template-columns: var(--z-hero-left) var(--z-hero-right);
+    align-items: start;
+    column-gap: var(--z-hero-gap);
+  }
+
+  .heroPortrait {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .heroCopy {
+    grid-column: 1;
+  }
 }
 .page footer {
   padding-block: var(--z-space-8);

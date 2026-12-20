@@ -1,0 +1,8 @@
+.portrait {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  aspect-ratio: var(--z-ratio-portrait);
+  object-fit: cover;
+  object-position: center;
+}

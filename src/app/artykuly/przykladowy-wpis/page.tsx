@@ -8,6 +8,9 @@ export default function SampleArticlePage() {
         Syntetyczna strona artykułu do sprawdzenia nawigacji. Menu mobilne przesuwa tę treść w dół,
         a wybór pozycji zamyka panel i otwiera wskazany widok.
       </p>
+      <p style={{ marginTop: '120vh' }} data-testid="article-scroll-anchor">
+        Punkt kontrolny miejsca lektury.
+      </p>
     </main>
   )
 }

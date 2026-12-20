@@ -1,22 +1,24 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { readDocumentTheme, setTheme, type ThemePreference } from '../features/theme/theme'
 import { Icon } from './Icon'
 import styles from './SiteHeader.module.css'
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false)
+  const [theme, setThemeState] = useState<ThemePreference>('light')
 
   useEffect(() => {
-    setDark(document.documentElement.dataset.theme === 'dark')
+    setThemeState(readDocumentTheme())
   }, [])
 
   function toggleTheme() {
-    const next = !dark
-    setDark(next)
-    if (next) document.documentElement.dataset.theme = 'dark'
-    else delete document.documentElement.dataset.theme
+    const next: ThemePreference = theme === 'dark' ? 'light' : 'dark'
+    setThemeState(next)
+    setTheme(next)
   }
+
+  const dark = theme === 'dark'
 
   return (
     <button
