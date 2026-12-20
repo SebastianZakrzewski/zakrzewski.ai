@@ -25,7 +25,6 @@
   },
   "appErrorReceipt": {
     "provider": "vercel-runtime-logs",
-    "configured": true,
-    "description": "Błędy aplikacji obserwuje Vercel; webhook do zewnętrznego kanału ustawić przed produkcją."
+    "description": "Błędy aplikacji przekazuj przez APP_ERROR_WEBHOOK_URL; w produkcji podłącz webhook Vercel lub zewnętrzny kanał."
   }
 }

@@ -3,7 +3,7 @@
 /** @typedef {{
   path: string,
   ok: boolean,
-  reason?: 'http' | 'canary',
+  reason?: 'http' | 'canary' | 'missing',
   statusCode: number,
 }} PageProbeResult */
 
@@ -12,6 +12,7 @@
   executed: true,
   success: boolean,
   pages: PageProbeResult[],
+  incomplete?: boolean,
 }} SyntheticProbeEvaluation */
 
 /**
@@ -32,16 +33,40 @@ export function evaluatePageProbe(page) {
 /**
  * @param {string} at ISO timestamp
  * @param {PageFetchSnapshot[]} pages
+ * @param {string[]} [requiredTargetPaths]
  * @returns {SyntheticProbeEvaluation}
  */
-export function evaluateSyntheticProbe(at, pages) {
-  const results = pages.map((page) => evaluatePageProbe(page))
-  const success = results.every((r) => r.ok)
+export function evaluateSyntheticProbe(at, pages, requiredTargetPaths = []) {
+  const required = requiredTargetPaths.length > 0 ? requiredTargetPaths : pages.map((p) => p.path)
+
+  if (pages.length === 0 || required.length === 0) {
+    return {
+      at,
+      executed: true,
+      success: false,
+      pages: [],
+      incomplete: true,
+    }
+  }
+
+  /** @type {PageProbeResult[]} */
+  const results = []
+  for (const path of required) {
+    const snapshot = pages.find((p) => p.path === path)
+    if (!snapshot) {
+      results.push({ path, statusCode: 0, ok: false, reason: 'missing' })
+      continue
+    }
+    results.push(evaluatePageProbe(snapshot))
+  }
+
+  const success = results.length === required.length && results.every((r) => r.ok)
   return {
     at,
     executed: true,
     success,
     pages: results,
+    incomplete: results.some((r) => r.reason === 'missing'),
   }
 }
 

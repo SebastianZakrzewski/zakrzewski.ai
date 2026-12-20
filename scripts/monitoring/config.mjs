@@ -11,7 +11,7 @@ const CONFIG_PATH = join(process.cwd(), 'ops', 'monitoring.config.json')
   targets: ProbeTarget[],
   downtimeAlertRecipient: { role: string, displayName: string, channel: string, address: string },
   costAlertRecipient: { displayName: string, channel: string, address: string },
-  appErrorReceipt: { provider: string, configured: boolean, description: string },
+  appErrorReceipt: { provider: string, description: string },
 }} MonitoringConfig */
 
 /**
@@ -39,7 +39,8 @@ function assertMonitoringConfig(value) {
   if (typeof cost.address !== 'string' || cost.address.length < 3) return false
   const appErr = c.appErrorReceipt
   if (!appErr || typeof appErr !== 'object') return false
-  if (typeof appErr.configured !== 'boolean') return false
+  if (typeof appErr.provider !== 'string' || appErr.provider.length < 1) return false
+  if (typeof appErr.description !== 'string') return false
   return true
 }
 
@@ -63,18 +64,5 @@ export function assertCostAlertRecipientConfigured(config) {
     address: recipient.address,
     channel: recipient.channel,
     displayName: recipient.displayName,
-  }
-}
-
-/** @param {MonitoringConfig} config */
-export function describeAppErrorReceipt(config) {
-  const receipt = config.appErrorReceipt
-  if (!receipt.configured) {
-    throw new Error('Odbiór błędu aplikacji nie jest skonfigurowany')
-  }
-  return {
-    provider: receipt.provider,
-    configured: true,
-    loggedAt: new Date().toISOString(),
   }
 }

@@ -31,9 +31,9 @@ Miesięczny cel operacyjny: **99,5%** (NFR).
 
 ## Odbiorcy i błędy aplikacji
 
-- Alarmy niedostępności: `downtimeAlertRecipient` w konfiguracji.
+- Alarmy niedostępności (e-mail / konto w `downtimeAlertRecipient`) oraz **dostawa HTTP**: `MONITOR_ALERT_WEBHOOK_URL` — `POST` z `downtime_alert` lub `recovery` (sekretów nie commituj).
 - Alerty kosztowe: `costAlertRecipient` w konfiguracji.
-- Odbiór błędów aplikacji: sekcja `appErrorReceipt` — przed produkcją potwierdź kanał (np. webhook / logi Vercel).
+- Odbiór błędów aplikacji: `APP_ERROR_WEBHOOK_URL` + opis dostawcy w `appErrorReceipt` — raportuj `reportApplicationError` i potwierdź HTTP 2xx.
 
 ## Ćwiczenie poza produkcją
 

@@ -2,84 +2,95 @@ import { describe, expect, it } from 'vitest'
 import {
   loadMonitoringConfig,
   assertCostAlertRecipientConfigured,
-  describeAppErrorReceipt,
   evaluatePageProbe,
   evaluateSyntheticProbe,
   recordProbeGap,
   computeAvailabilityMetrics,
   createAlertStateMachine,
-  createProbeJournal,
+  runSyntheticProbe,
+  runUs30AlarmDrill,
+  createProbeSiteServer,
 } from '../scripts/monitoring/index.mjs'
 
 const HOME_CANARY = 'Zrozumieć AI. Zrozumieć przyszłość.'
 const POST_CANARY = 'Przykładowy wpis'
+const REQUIRED_PATHS = ['/', '/artykuly/przykladowy-wpis']
 
 describe('US30 · Alarm o awarii', () => {
-  it('AC30-P: dwa kolejne błędy, alarm, potwierdzenie powrotu, czasy i odbiór błędu aplikacji', () => {
-    const config = loadMonitoringConfig()
-    const journal = createProbeJournal()
-    const machine = createAlertStateMachine({
-      threshold: config.consecutiveFailuresForAlert,
-      alertRecipient: config.downtimeAlertRecipient,
+  it('AC30-P: integracja HTTP — 2 awarie, webhook alarmu i recovery, odbiór błędu aplikacji', async () => {
+    const result = await runUs30AlarmDrill()
+
+    expect(result.appReceipt.received).toBe(true)
+    expect(result.appReceipt.httpStatus).toBeGreaterThanOrEqual(200)
+    expect(result.appReceipt.httpStatus).toBeLessThan(300)
+    expect(result.appReceipt.observedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/)
+    expect(result.errorReceiverDeliveries.length).toBeGreaterThanOrEqual(1)
+
+    const probes = result.journal.entries.filter((e) => e.type === 'probe')
+    expect(probes).toHaveLength(4)
+    expect(probes[1]).toMatchObject({ success: false, at: '2026-12-20T10:01:00.000Z' })
+    expect(probes[2]).toMatchObject({ success: false, at: '2026-12-20T10:02:00.000Z' })
+    expect(probes[3]).toMatchObject({ success: true, at: '2026-12-20T10:03:00.000Z' })
+
+    type WebhookDelivery = { at: string; body: unknown; httpStatus: number }
+    const downtimeDeliveries = result.alertReceiverDeliveries.filter((d: WebhookDelivery) => {
+      const body = d.body
+      return (
+        body &&
+        typeof body === 'object' &&
+        'kind' in body &&
+        (body as { kind: string }).kind === 'downtime_alert'
+      )
+    })
+    const recoveryDeliveries = result.alertReceiverDeliveries.filter((d: WebhookDelivery) => {
+      const body = d.body
+      return (
+        body &&
+        typeof body === 'object' &&
+        'kind' in body &&
+        (body as { kind: string }).kind === 'recovery'
+      )
     })
 
-    const appReceipt = describeAppErrorReceipt(config)
-    journal.logAppErrorReceipt(appReceipt)
-    expect(appReceipt.configured).toBe(true)
-    expect(appReceipt.loggedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/)
+    expect(downtimeDeliveries).toHaveLength(1)
+    expect(recoveryDeliveries).toHaveLength(1)
+    expect(downtimeDeliveries[0]?.at).toMatch(/^\d{4}-\d{2}-\d{2}T/)
+    expect(recoveryDeliveries[0]?.at).toMatch(/^\d{4}-\d{2}-\d{2}T/)
+    expect(result.alertDeliveries.every((d) => d.acknowledged && d.httpStatus >= 200)).toBe(true)
+  })
 
-    const failPages = [
-      { path: '/', statusCode: 500, body: '', canaryFragment: HOME_CANARY },
-      {
-        path: '/artykuly/przykladowy-wpis',
-        statusCode: 200,
-        body: POST_CANARY,
-        canaryFragment: POST_CANARY,
-      },
-    ]
-    const okPages = [
-      { path: '/', statusCode: 200, body: HOME_CANARY, canaryFragment: HOME_CANARY },
-      {
-        path: '/artykuly/przykladowy-wpis',
-        statusCode: 200,
-        body: POST_CANARY,
-        canaryFragment: POST_CANARY,
-      },
-    ]
+  it('runSyntheticProbe wykonuje GET na start i stały wpis kontrolny', async () => {
+    const config = loadMonitoringConfig()
+    const state = { mode: 'healthy' as const }
+    const probeServer = await createProbeSiteServer(config, state)
+    try {
+      const probe = await runSyntheticProbe(probeServer.url, config, '2026-12-20T14:00:00.000Z')
+      expect(probe.success).toBe(true)
+      expect(probe.pages.map((p) => p.path)).toEqual(REQUIRED_PATHS)
+      expect(probe.pages.every((p) => p.ok)).toBe(true)
+    } finally {
+      await probeServer.close()
+    }
+  })
 
-    const t1 = '2026-12-20T11:00:00.000Z'
-    const t2 = '2026-12-20T11:01:00.000Z'
-    const t3 = '2026-12-20T11:02:00.000Z'
+  it('evaluateSyntheticProbe: pusta lub niekompletna lista pages kończy się niepowodzeniem', () => {
+    const empty = evaluateSyntheticProbe('2026-12-20T15:00:00.000Z', [], REQUIRED_PATHS)
+    expect(empty.success).toBe(false)
+    expect(empty.incomplete).toBe(true)
+    expect(empty.pages).toHaveLength(0)
 
-    const probe1 = evaluateSyntheticProbe(t1, failPages)
-    journal.logProbe(probe1)
-    const after1 = machine.recordProbeResult(probe1.success, t1)
-    for (const event of after1.events) journal.logAlert(event)
-    expect(after1.events).toHaveLength(0)
-    expect(machine.consecutiveFailures).toBe(1)
-
-    const probe2 = evaluateSyntheticProbe(t2, failPages)
-    journal.logProbe(probe2)
-    const after2 = machine.recordProbeResult(probe2.success, t2)
-    for (const event of after2.events) journal.logAlert(event)
-    expect(after2.events.map((e) => e.kind)).toEqual(['downtime_alert'])
-    expect(after2.notifications[0]?.type).toBe('downtime_alert')
-    expect(after2.notifications[0]?.recipient).toBe(config.downtimeAlertRecipient.address)
-    expect(machine.downtimeActive).toBe(true)
-
-    const probe3 = evaluateSyntheticProbe(t3, okPages)
-    journal.logProbe(probe3)
-    const after3 = machine.recordProbeResult(probe3.success, t3)
-    for (const event of after3.events) journal.logAlert(event)
-    expect(after3.events.map((e) => e.kind)).toEqual(['recovery'])
-    expect(after3.notifications[0]?.type).toBe('recovery')
-
-    const logged = journal.entries
-    expect(logged.filter((e) => e.type === 'probe')).toHaveLength(3)
-    expect(logged.find((e) => e.type === 'probe' && e.at === t2)).toMatchObject({ success: false })
-    expect(logged.some((e) => e.type === 'app_error_receipt')).toBe(true)
-    expect(logged.some((e) => e.kind === 'downtime_alert' && e.at === t2)).toBe(true)
-    expect(logged.some((e) => e.kind === 'recovery' && e.at === t3)).toBe(true)
+    const partial = evaluateSyntheticProbe(
+      '2026-12-20T15:01:00.000Z',
+      [{ path: '/', statusCode: 200, body: HOME_CANARY, canaryFragment: HOME_CANARY }],
+      REQUIRED_PATHS,
+    )
+    expect(partial.success).toBe(false)
+    expect(partial.incomplete).toBe(true)
+    expect(partial.pages).toHaveLength(2)
+    expect(partial.pages.find((p) => p.path === '/')?.ok).toBe(true)
+    expect(partial.pages.find((p) => p.path === '/artykuly/przykladowy-wpis')?.reason).toBe(
+      'missing',
+    )
   })
 
   it('AC30-N: HTTP 200 bez fragmentu kontrolnego — błąd próby, dostępność obniżona, brak alarmu serii', () => {
@@ -98,30 +109,38 @@ describe('US30 · Alarm o awarii', () => {
     expect(badContent.ok).toBe(false)
     expect(badContent.reason).toBe('canary')
 
-    const failedProbe = evaluateSyntheticProbe('2026-12-20T12:00:00.000Z', [
-      { path: '/', statusCode: 200, body: 'bez hasła', canaryFragment: HOME_CANARY },
-      {
-        path: '/artykuly/przykladowy-wpis',
-        statusCode: 200,
-        body: POST_CANARY,
-        canaryFragment: POST_CANARY,
-      },
-    ])
+    const failedProbe = evaluateSyntheticProbe(
+      '2026-12-20T12:00:00.000Z',
+      [
+        { path: '/', statusCode: 200, body: 'bez hasła', canaryFragment: HOME_CANARY },
+        {
+          path: '/artykuly/przykladowy-wpis',
+          statusCode: 200,
+          body: POST_CANARY,
+          canaryFragment: POST_CANARY,
+        },
+      ],
+      REQUIRED_PATHS,
+    )
     expect(failedProbe.success).toBe(false)
 
     const { events } = machine.recordProbeResult(false, failedProbe.at)
     expect(events).toHaveLength(0)
     expect(machine.consecutiveFailures).toBe(1)
 
-    const goodProbe = evaluateSyntheticProbe('2026-12-20T12:01:00.000Z', [
-      { path: '/', statusCode: 200, body: HOME_CANARY, canaryFragment: HOME_CANARY },
-      {
-        path: '/artykuly/przykladowy-wpis',
-        statusCode: 200,
-        body: POST_CANARY,
-        canaryFragment: POST_CANARY,
-      },
-    ])
+    const goodProbe = evaluateSyntheticProbe(
+      '2026-12-20T12:01:00.000Z',
+      [
+        { path: '/', statusCode: 200, body: HOME_CANARY, canaryFragment: HOME_CANARY },
+        {
+          path: '/artykuly/przykladowy-wpis',
+          statusCode: 200,
+          body: POST_CANARY,
+          canaryFragment: POST_CANARY,
+        },
+      ],
+      REQUIRED_PATHS,
+    )
     machine.recordProbeResult(goodProbe.success, goodProbe.at)
     expect(machine.consecutiveFailures).toBe(0)
 
@@ -170,8 +189,10 @@ describe('US30 · Alarm o awarii', () => {
 
   it('konfiguracja monitoruje start i stały wpis kontrolny', () => {
     const config = loadMonitoringConfig()
-    expect(config.targets.map((t) => t.path)).toEqual(['/', '/artykuly/przykladowy-wpis'])
+    expect(config.targets.map((t) => t.path)).toEqual(REQUIRED_PATHS)
     expect(config.probeIntervalMinutes).toBe(1)
     expect(config.consecutiveFailuresForAlert).toBe(2)
+    expect(config.appErrorReceipt.provider).toBeTruthy()
+    expect('configured' in config.appErrorReceipt).toBe(false)
   })
 })
