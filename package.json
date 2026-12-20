@@ -33,7 +33,7 @@
     "dev": "next dev --hostname 127.0.0.1",
     "start": "next start",
     "build": "node scripts/check-content.mjs && next build --webpack",
-    "check": "prettier --check src tests scripts *.ts *.mjs && eslint . && tsc --noEmit && node scripts/check-content.mjs && node src/design/build.mjs --check && node src/design/test.mjs && vitest run tests/reading-time.test.ts",
+    "check": "prettier --check src tests scripts *.ts *.mjs && eslint . && tsc --noEmit && node scripts/check-content.mjs && node src/design/build.mjs --check && node src/design/test.mjs && vitest run",
     "test:release": "playwright test"
   },
   "type": "module"
