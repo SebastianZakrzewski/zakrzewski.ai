@@ -3,6 +3,8 @@ import { ArticleReading } from '@/features/articles/ArticleReading.tsx'
 import { publicCoverUrl } from '@/features/content/public-cover-url.ts'
 import { postHref } from '@/features/content/post-href.ts'
 import {
+  getTableOfContents,
+  listRelatedPostCards,
   listPublicPostSlugs,
   publicReadingMinutes,
   requirePublicPost,
@@ -47,7 +49,14 @@ export default async function PublicArticlePage({ params }: PageProps) {
   const minutes = publicReadingMinutes(slug)
   return (
     <main id="tresc" tabIndex={-1} className={styles.page}>
-      <ArticleReading slug={slug} post={entry.post} minutes={minutes} Content={entry.Component} />
+      <ArticleReading
+        slug={slug}
+        post={entry.post}
+        minutes={minutes}
+        toc={getTableOfContents(slug)}
+        readAlso={listRelatedPostCards(slug)}
+        Content={entry.Component}
+      />
     </main>
   )
 }
