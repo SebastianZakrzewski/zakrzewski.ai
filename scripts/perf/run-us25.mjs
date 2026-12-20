@@ -47,11 +47,18 @@ try {
     US25_SCALE_RESULTS_JSON: scaleResults,
   })
 
-  run('node', ['scripts/perf/write-us25-report.mjs'], {
+  const reportArgs = ['scripts/perf/write-us25-report.mjs']
+  if (process.env.US25_UPDATE_BASELINE === '1') {
+    reportArgs.push('--update-baseline')
+  }
+  run('node', reportArgs, {
     US25_PERF_RESULTS_JSON: coldResults,
     US25_SCALE_RESULTS_JSON: scaleResults,
   })
+
 } finally {
   restoreContentArtifacts(snapshot)
   run('node', ['scripts/build-content.mjs'])
+  run('git', ['checkout', '--', 'src/features/content/generated/'])
 }
+run('node', ['scripts/perf/verify-generated-clean.mjs'])

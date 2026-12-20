@@ -1,0 +1,1033 @@
+{
+  "generatedAt": "2026-12-20T05:56:56.598Z",
+  "articleSlug": "publikacja-alfa",
+  "measurementProfiles": [
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "cpuThrottleRate": 4,
+      "network": {
+        "id": "mobile-slow-4g",
+        "label": "mobilny · ~1,5 Mb/s down, 40 ms RTT",
+        "downloadThroughput": 196608,
+        "uploadThroughput": 96000,
+        "latency": 40
+      }
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1200,
+        "height": 900
+      },
+      "cpuThrottleRate": 1,
+      "network": {
+        "id": "desktop-broadband",
+        "label": "desktop · 20 Mb/s down, 5 ms RTT",
+        "downloadThroughput": 2621440,
+        "uploadThroughput": 1310720,
+        "latency": 5
+      }
+    }
+  ],
+  "spotlightUiTimeToResultsMs": 101,
+  "summary": [
+    {
+      "profile": "mobile",
+      "route": "/",
+      "samples": [
+        {
+          "profile": "mobile",
+          "route": "/",
+          "run": 1,
+          "lcpMs": 284,
+          "cls": 0,
+          "transferKiB": 272.8955078125,
+          "breakdownKiB": {
+            "javascript": 144.501953125,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 1.703125,
+            "document": 16.427734375,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "mobile",
+          "route": "/",
+          "run": 2,
+          "lcpMs": 276,
+          "cls": 0,
+          "transferKiB": 272.8955078125,
+          "breakdownKiB": {
+            "javascript": 144.501953125,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 1.703125,
+            "document": 16.427734375,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "mobile",
+          "route": "/",
+          "run": 3,
+          "lcpMs": 248,
+          "cls": 0,
+          "transferKiB": 272.89453125,
+          "breakdownKiB": {
+            "javascript": 144.501953125,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 1.703125,
+            "document": 16.4267578125,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        }
+      ],
+      "medianLcpMs": 276,
+      "medianCls": 0,
+      "medianTransferKiB": 272.8955078125,
+      "budgetViolationsAfterRetry": 0
+    },
+    {
+      "profile": "mobile",
+      "route": "/artykuly",
+      "samples": [
+        {
+          "profile": "mobile",
+          "route": "/artykuly",
+          "run": 1,
+          "lcpMs": 304,
+          "cls": 0,
+          "transferKiB": 296.5234375,
+          "breakdownKiB": {
+            "javascript": 171.7412109375,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.525390625,
+            "document": 10.994140625,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "mobile",
+          "route": "/artykuly",
+          "run": 2,
+          "lcpMs": 260,
+          "cls": 0,
+          "transferKiB": 296.5234375,
+          "breakdownKiB": {
+            "javascript": 171.7412109375,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.525390625,
+            "document": 10.994140625,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "mobile",
+          "route": "/artykuly",
+          "run": 3,
+          "lcpMs": 268,
+          "cls": 0,
+          "transferKiB": 296.5234375,
+          "breakdownKiB": {
+            "javascript": 171.7412109375,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.525390625,
+            "document": 10.994140625,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        }
+      ],
+      "medianLcpMs": 268,
+      "medianCls": 0,
+      "medianTransferKiB": 296.5234375,
+      "budgetViolationsAfterRetry": 0
+    },
+    {
+      "profile": "mobile",
+      "route": "/artykuly/publikacja-alfa",
+      "samples": [
+        {
+          "profile": "mobile",
+          "route": "/artykuly/publikacja-alfa",
+          "run": 1,
+          "lcpMs": 264,
+          "cls": 0,
+          "transferKiB": 274.8974609375,
+          "breakdownKiB": {
+            "javascript": 146.0302734375,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 2.017578125,
+            "document": 16.5869140625,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "mobile",
+          "route": "/artykuly/publikacja-alfa",
+          "run": 2,
+          "lcpMs": 264,
+          "cls": 0,
+          "transferKiB": 274.8974609375,
+          "breakdownKiB": {
+            "javascript": 146.0302734375,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 2.017578125,
+            "document": 16.5869140625,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "mobile",
+          "route": "/artykuly/publikacja-alfa",
+          "run": 3,
+          "lcpMs": 280,
+          "cls": 0,
+          "transferKiB": 274.8974609375,
+          "breakdownKiB": {
+            "javascript": 146.0302734375,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 2.017578125,
+            "document": 16.5869140625,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        }
+      ],
+      "medianLcpMs": 264,
+      "medianCls": 0,
+      "medianTransferKiB": 274.8974609375,
+      "budgetViolationsAfterRetry": 0
+    },
+    {
+      "profile": "mobile",
+      "route": "/laboratorium",
+      "samples": [
+        {
+          "profile": "mobile",
+          "route": "/laboratorium",
+          "run": 1,
+          "lcpMs": 268,
+          "cls": 0,
+          "transferKiB": 266.7744140625,
+          "breakdownKiB": {
+            "javascript": 143.1376953125,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.1611328125,
+            "document": 10.212890625,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "mobile",
+          "route": "/laboratorium",
+          "run": 2,
+          "lcpMs": 256,
+          "cls": 0,
+          "transferKiB": 266.7744140625,
+          "breakdownKiB": {
+            "javascript": 143.1376953125,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.1611328125,
+            "document": 10.212890625,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "mobile",
+          "route": "/laboratorium",
+          "run": 3,
+          "lcpMs": 252,
+          "cls": 0,
+          "transferKiB": 266.7744140625,
+          "breakdownKiB": {
+            "javascript": 143.1376953125,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.1611328125,
+            "document": 10.212890625,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        }
+      ],
+      "medianLcpMs": 256,
+      "medianCls": 0,
+      "medianTransferKiB": 266.7744140625,
+      "budgetViolationsAfterRetry": 0
+    },
+    {
+      "profile": "desktop",
+      "route": "/",
+      "samples": [
+        {
+          "profile": "desktop",
+          "route": "/",
+          "run": 1,
+          "lcpMs": 72,
+          "cls": 0,
+          "transferKiB": 304.6123046875,
+          "breakdownKiB": {
+            "javascript": 170.4013671875,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.1611328125,
+            "document": 20.787109375,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "desktop",
+          "route": "/",
+          "run": 2,
+          "lcpMs": 92,
+          "cls": 0,
+          "transferKiB": 304.6123046875,
+          "breakdownKiB": {
+            "javascript": 170.4013671875,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.1611328125,
+            "document": 20.787109375,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "desktop",
+          "route": "/",
+          "run": 3,
+          "lcpMs": 64,
+          "cls": 0,
+          "transferKiB": 304.61328125,
+          "breakdownKiB": {
+            "javascript": 170.4013671875,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.1611328125,
+            "document": 20.7880859375,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        }
+      ],
+      "medianLcpMs": 72,
+      "medianCls": 0,
+      "medianTransferKiB": 304.6123046875,
+      "budgetViolationsAfterRetry": 0
+    },
+    {
+      "profile": "desktop",
+      "route": "/artykuly",
+      "samples": [
+        {
+          "profile": "desktop",
+          "route": "/artykuly",
+          "run": 1,
+          "lcpMs": 76,
+          "cls": 0,
+          "transferKiB": 308.3251953125,
+          "breakdownKiB": {
+            "javascript": 173.10546875,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 4.9404296875,
+            "document": 20.0166015625,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "desktop",
+          "route": "/artykuly",
+          "run": 2,
+          "lcpMs": 72,
+          "cls": 0,
+          "transferKiB": 308.3251953125,
+          "breakdownKiB": {
+            "javascript": 173.10546875,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 4.9404296875,
+            "document": 20.0166015625,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "desktop",
+          "route": "/artykuly",
+          "run": 3,
+          "lcpMs": 64,
+          "cls": 0,
+          "transferKiB": 308.3251953125,
+          "breakdownKiB": {
+            "javascript": 173.10546875,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 4.9404296875,
+            "document": 20.0166015625,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        }
+      ],
+      "medianLcpMs": 72,
+      "medianCls": 0,
+      "medianTransferKiB": 308.3251953125,
+      "budgetViolationsAfterRetry": 0
+    },
+    {
+      "profile": "desktop",
+      "route": "/artykuly/publikacja-alfa",
+      "samples": [
+        {
+          "profile": "desktop",
+          "route": "/artykuly/publikacja-alfa",
+          "run": 1,
+          "lcpMs": 60,
+          "cls": 0,
+          "transferKiB": 308.119140625,
+          "breakdownKiB": {
+            "javascript": 171.9296875,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.4755859375,
+            "document": 22.451171875,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "desktop",
+          "route": "/artykuly/publikacja-alfa",
+          "run": 2,
+          "lcpMs": 64,
+          "cls": 0,
+          "transferKiB": 308.1201171875,
+          "breakdownKiB": {
+            "javascript": 171.9296875,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.4755859375,
+            "document": 22.4521484375,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "desktop",
+          "route": "/artykuly/publikacja-alfa",
+          "run": 3,
+          "lcpMs": 68,
+          "cls": 0,
+          "transferKiB": 308.1201171875,
+          "breakdownKiB": {
+            "javascript": 171.9296875,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.4755859375,
+            "document": 22.4521484375,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        }
+      ],
+      "medianLcpMs": 64,
+      "medianCls": 0,
+      "medianTransferKiB": 308.1201171875,
+      "budgetViolationsAfterRetry": 0
+    },
+    {
+      "profile": "desktop",
+      "route": "/laboratorium",
+      "samples": [
+        {
+          "profile": "desktop",
+          "route": "/laboratorium",
+          "run": 1,
+          "lcpMs": 60,
+          "cls": 0,
+          "transferKiB": 304.564453125,
+          "breakdownKiB": {
+            "javascript": 170.4013671875,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.1611328125,
+            "document": 20.7392578125,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "desktop",
+          "route": "/laboratorium",
+          "run": 2,
+          "lcpMs": 64,
+          "cls": 0,
+          "transferKiB": 304.5654296875,
+          "breakdownKiB": {
+            "javascript": 170.4013671875,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.1611328125,
+            "document": 20.740234375,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        },
+        {
+          "profile": "desktop",
+          "route": "/laboratorium",
+          "run": 3,
+          "lcpMs": 60,
+          "cls": 0,
+          "transferKiB": 304.5634765625,
+          "breakdownKiB": {
+            "javascript": 170.4013671875,
+            "css": 8.5986328125,
+            "fonts": 101.6640625,
+            "heroImage": 3.1611328125,
+            "document": 20.73828125,
+            "other": 0
+          },
+          "n10Ok": true,
+          "budgetViolations": [],
+          "retried": false
+        }
+      ],
+      "medianLcpMs": 60,
+      "medianCls": 0,
+      "medianTransferKiB": 304.564453125,
+      "budgetViolationsAfterRetry": 0
+    }
+  ],
+  "samples": [
+    {
+      "profile": "mobile",
+      "route": "/",
+      "run": 1,
+      "lcpMs": 284,
+      "cls": 0,
+      "transferKiB": 272.8955078125,
+      "breakdownKiB": {
+        "javascript": 144.501953125,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 1.703125,
+        "document": 16.427734375,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "mobile",
+      "route": "/",
+      "run": 2,
+      "lcpMs": 276,
+      "cls": 0,
+      "transferKiB": 272.8955078125,
+      "breakdownKiB": {
+        "javascript": 144.501953125,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 1.703125,
+        "document": 16.427734375,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "mobile",
+      "route": "/",
+      "run": 3,
+      "lcpMs": 248,
+      "cls": 0,
+      "transferKiB": 272.89453125,
+      "breakdownKiB": {
+        "javascript": 144.501953125,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 1.703125,
+        "document": 16.4267578125,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "mobile",
+      "route": "/artykuly",
+      "run": 1,
+      "lcpMs": 304,
+      "cls": 0,
+      "transferKiB": 296.5234375,
+      "breakdownKiB": {
+        "javascript": 171.7412109375,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.525390625,
+        "document": 10.994140625,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "mobile",
+      "route": "/artykuly",
+      "run": 2,
+      "lcpMs": 260,
+      "cls": 0,
+      "transferKiB": 296.5234375,
+      "breakdownKiB": {
+        "javascript": 171.7412109375,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.525390625,
+        "document": 10.994140625,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "mobile",
+      "route": "/artykuly",
+      "run": 3,
+      "lcpMs": 268,
+      "cls": 0,
+      "transferKiB": 296.5234375,
+      "breakdownKiB": {
+        "javascript": 171.7412109375,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.525390625,
+        "document": 10.994140625,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "mobile",
+      "route": "/artykuly/publikacja-alfa",
+      "run": 1,
+      "lcpMs": 264,
+      "cls": 0,
+      "transferKiB": 274.8974609375,
+      "breakdownKiB": {
+        "javascript": 146.0302734375,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 2.017578125,
+        "document": 16.5869140625,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "mobile",
+      "route": "/artykuly/publikacja-alfa",
+      "run": 2,
+      "lcpMs": 264,
+      "cls": 0,
+      "transferKiB": 274.8974609375,
+      "breakdownKiB": {
+        "javascript": 146.0302734375,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 2.017578125,
+        "document": 16.5869140625,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "mobile",
+      "route": "/artykuly/publikacja-alfa",
+      "run": 3,
+      "lcpMs": 280,
+      "cls": 0,
+      "transferKiB": 274.8974609375,
+      "breakdownKiB": {
+        "javascript": 146.0302734375,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 2.017578125,
+        "document": 16.5869140625,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "mobile",
+      "route": "/laboratorium",
+      "run": 1,
+      "lcpMs": 268,
+      "cls": 0,
+      "transferKiB": 266.7744140625,
+      "breakdownKiB": {
+        "javascript": 143.1376953125,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.1611328125,
+        "document": 10.212890625,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "mobile",
+      "route": "/laboratorium",
+      "run": 2,
+      "lcpMs": 256,
+      "cls": 0,
+      "transferKiB": 266.7744140625,
+      "breakdownKiB": {
+        "javascript": 143.1376953125,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.1611328125,
+        "document": 10.212890625,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "mobile",
+      "route": "/laboratorium",
+      "run": 3,
+      "lcpMs": 252,
+      "cls": 0,
+      "transferKiB": 266.7744140625,
+      "breakdownKiB": {
+        "javascript": 143.1376953125,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.1611328125,
+        "document": 10.212890625,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "desktop",
+      "route": "/",
+      "run": 1,
+      "lcpMs": 72,
+      "cls": 0,
+      "transferKiB": 304.6123046875,
+      "breakdownKiB": {
+        "javascript": 170.4013671875,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.1611328125,
+        "document": 20.787109375,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "desktop",
+      "route": "/",
+      "run": 2,
+      "lcpMs": 92,
+      "cls": 0,
+      "transferKiB": 304.6123046875,
+      "breakdownKiB": {
+        "javascript": 170.4013671875,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.1611328125,
+        "document": 20.787109375,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "desktop",
+      "route": "/",
+      "run": 3,
+      "lcpMs": 64,
+      "cls": 0,
+      "transferKiB": 304.61328125,
+      "breakdownKiB": {
+        "javascript": 170.4013671875,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.1611328125,
+        "document": 20.7880859375,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "desktop",
+      "route": "/artykuly",
+      "run": 1,
+      "lcpMs": 76,
+      "cls": 0,
+      "transferKiB": 308.3251953125,
+      "breakdownKiB": {
+        "javascript": 173.10546875,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 4.9404296875,
+        "document": 20.0166015625,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "desktop",
+      "route": "/artykuly",
+      "run": 2,
+      "lcpMs": 72,
+      "cls": 0,
+      "transferKiB": 308.3251953125,
+      "breakdownKiB": {
+        "javascript": 173.10546875,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 4.9404296875,
+        "document": 20.0166015625,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "desktop",
+      "route": "/artykuly",
+      "run": 3,
+      "lcpMs": 64,
+      "cls": 0,
+      "transferKiB": 308.3251953125,
+      "breakdownKiB": {
+        "javascript": 173.10546875,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 4.9404296875,
+        "document": 20.0166015625,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "desktop",
+      "route": "/artykuly/publikacja-alfa",
+      "run": 1,
+      "lcpMs": 60,
+      "cls": 0,
+      "transferKiB": 308.119140625,
+      "breakdownKiB": {
+        "javascript": 171.9296875,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.4755859375,
+        "document": 22.451171875,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "desktop",
+      "route": "/artykuly/publikacja-alfa",
+      "run": 2,
+      "lcpMs": 64,
+      "cls": 0,
+      "transferKiB": 308.1201171875,
+      "breakdownKiB": {
+        "javascript": 171.9296875,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.4755859375,
+        "document": 22.4521484375,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "desktop",
+      "route": "/artykuly/publikacja-alfa",
+      "run": 3,
+      "lcpMs": 68,
+      "cls": 0,
+      "transferKiB": 308.1201171875,
+      "breakdownKiB": {
+        "javascript": 171.9296875,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.4755859375,
+        "document": 22.4521484375,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "desktop",
+      "route": "/laboratorium",
+      "run": 1,
+      "lcpMs": 60,
+      "cls": 0,
+      "transferKiB": 304.564453125,
+      "breakdownKiB": {
+        "javascript": 170.4013671875,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.1611328125,
+        "document": 20.7392578125,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "desktop",
+      "route": "/laboratorium",
+      "run": 2,
+      "lcpMs": 64,
+      "cls": 0,
+      "transferKiB": 304.5654296875,
+      "breakdownKiB": {
+        "javascript": 170.4013671875,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.1611328125,
+        "document": 20.740234375,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    },
+    {
+      "profile": "desktop",
+      "route": "/laboratorium",
+      "run": 3,
+      "lcpMs": 60,
+      "cls": 0,
+      "transferKiB": 304.5634765625,
+      "breakdownKiB": {
+        "javascript": 170.4013671875,
+        "css": 8.5986328125,
+        "fonts": 101.6640625,
+        "heroImage": 3.1611328125,
+        "document": 20.73828125,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [],
+      "retried": false
+    }
+  ]
+}

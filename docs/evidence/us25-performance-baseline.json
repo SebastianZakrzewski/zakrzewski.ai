@@ -1,61 +1,62 @@
 {
-  "calibratedAt": "2026-12-20T05:31:17.669Z",
+  "calibratedAt": "2026-12-20T05:57:02.150Z",
+  "note": "Zaktualizowano flagą --update-baseline / US25_UPDATE_BASELINE=1",
   "coldSummary": [
     {
       "profile": "mobile",
       "route": "/",
-      "medianLcpMs": 140,
+      "medianLcpMs": 276,
       "medianCls": 0,
-      "medianTransferKiB": 297.8427734375
+      "medianTransferKiB": 272.8955078125
     },
     {
       "profile": "mobile",
       "route": "/artykuly",
-      "medianLcpMs": 124,
+      "medianLcpMs": 268,
       "medianCls": 0,
-      "medianTransferKiB": 295.693359375
+      "medianTransferKiB": 296.5234375
     },
     {
       "profile": "mobile",
       "route": "/artykuly/publikacja-alfa",
-      "medianLcpMs": 132,
+      "medianLcpMs": 264,
       "medianCls": 0,
-      "medianTransferKiB": 297.9638671875
+      "medianTransferKiB": 274.8974609375
     },
     {
       "profile": "mobile",
       "route": "/laboratorium",
-      "medianLcpMs": 124,
+      "medianLcpMs": 256,
       "medianCls": 0,
-      "medianTransferKiB": 265.8212890625
+      "medianTransferKiB": 266.7744140625
     },
     {
       "profile": "desktop",
       "route": "/",
-      "medianLcpMs": 56,
+      "medianLcpMs": 72,
       "medianCls": 0,
-      "medianTransferKiB": 303.6591796875
+      "medianTransferKiB": 304.6123046875
     },
     {
       "profile": "desktop",
       "route": "/artykuly",
-      "medianLcpMs": 68,
+      "medianLcpMs": 72,
       "medianCls": 0,
-      "medianTransferKiB": 307.4931640625
+      "medianTransferKiB": 308.3251953125
     },
     {
       "profile": "desktop",
       "route": "/artykuly/publikacja-alfa",
-      "medianLcpMs": 56,
+      "medianLcpMs": 64,
       "medianCls": 0,
-      "medianTransferKiB": 305.28515625
+      "medianTransferKiB": 308.1201171875
     },
     {
       "profile": "desktop",
       "route": "/laboratorium",
-      "medianLcpMs": 56,
+      "medianLcpMs": 60,
       "medianCls": 0,
-      "medianTransferKiB": 303.611328125
+      "medianTransferKiB": 304.564453125
     }
   ],
   "scaleRows": [
@@ -67,10 +68,14 @@
       "slugsConsistent": true,
       "sampleHref": "/artykuly/publikacja-gamma",
       "contentBuildMs": 32,
-      "searchIndexSizeKiB": 1.19,
-      "searchQueryLatencyMs": 0.581,
+      "searchIndexSizeKiB": 1.36,
+      "spotlightFetchMs": 21.649,
+      "spotlightParseMs": 0.015,
+      "spotlightQueryToHitsMs": 0.315,
+      "spotlightTimeToResultsMs": 21.979,
       "searchHitCount": 2,
-      "searchIndexHash": "70b90b861808"
+      "searchIndexHash": "1cd790659551",
+      "searchIndexPublicPath": "/search/index.1cd790659551.json"
     },
     {
       "publicPostCount": 50,
@@ -79,11 +84,15 @@
       "sitemapArticleSlugCount": 50,
       "slugsConsistent": true,
       "sampleHref": "/artykuly/skala-0028",
-      "contentBuildMs": 108,
+      "contentBuildMs": 111,
       "searchIndexSizeKiB": 34.03,
-      "searchQueryLatencyMs": 0.179,
+      "spotlightFetchMs": 7.234,
+      "spotlightParseMs": 0.067,
+      "spotlightQueryToHitsMs": 0.203,
+      "spotlightTimeToResultsMs": 7.505,
       "searchHitCount": 50,
-      "searchIndexHash": "da464464b9f1"
+      "searchIndexHash": "da464464b9f1",
+      "searchIndexPublicPath": "/search/index.da464464b9f1.json"
     },
     {
       "publicPostCount": 500,
@@ -92,11 +101,47 @@
       "sitemapArticleSlugCount": 500,
       "slugsConsistent": true,
       "sampleHref": "/artykuly/skala-0028",
-      "contentBuildMs": 550,
+      "contentBuildMs": 547,
       "searchIndexSizeKiB": 342.71,
-      "searchQueryLatencyMs": 1.418,
+      "spotlightFetchMs": 5.084,
+      "spotlightParseMs": 0.421,
+      "spotlightQueryToHitsMs": 1.46,
+      "spotlightTimeToResultsMs": 6.965,
       "searchHitCount": 500,
-      "searchIndexHash": "13263fafe918"
+      "searchIndexHash": "13263fafe918",
+      "searchIndexPublicPath": "/search/index.13263fafe918.json"
+    }
+  ],
+  "measurementProfiles": [
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "cpuThrottleRate": 4,
+      "network": {
+        "id": "mobile-slow-4g",
+        "label": "mobilny · ~1,5 Mb/s down, 40 ms RTT",
+        "downloadThroughput": 196608,
+        "uploadThroughput": 96000,
+        "latency": 40
+      }
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1200,
+        "height": 900
+      },
+      "cpuThrottleRate": 1,
+      "network": {
+        "id": "desktop-broadband",
+        "label": "desktop · 20 Mb/s down, 5 ms RTT",
+        "downloadThroughput": 2621440,
+        "uploadThroughput": 1310720,
+        "latency": 5
+      }
     }
   ]
 }

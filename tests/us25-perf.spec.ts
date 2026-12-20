@@ -8,6 +8,10 @@ import {
 } from '../src/features/perf/n10-spotlight-index.ts'
 import { collectColdLoadMetricsInPage } from '../src/features/perf/collect-web-vitals.ts'
 import {
+  networkProfileForDevice,
+  type Us25MeasurementProfileLog,
+} from '../src/features/perf/network-profiles.ts'
+import {
   US25_COLD_RUNS_PER_CELL,
   US25_PERF_PROFILES,
   us25AllRoutes,
@@ -114,10 +118,18 @@ async function measureWithOptionalRetry(
     })
     await context.clearCookies()
     const page = await context.newPage()
+    const client = await context.newCDPSession(page)
     if (profile.cpuThrottleRate > 1) {
-      const client = await context.newCDPSession(page)
       await client.send('Emulation.setCPUThrottlingRate', { rate: profile.cpuThrottleRate })
     }
+    const network = networkProfileForDevice(profile.id)
+    await client.send('Network.enable')
+    await client.send('Network.emulateNetworkConditions', {
+      offline: false,
+      downloadThroughput: network.downloadThroughput,
+      uploadThroughput: network.uploadThroughput,
+      latency: network.latency,
+    })
     try {
       return await measureColdLoad(page, route, profile.id, run)
     } finally {
@@ -137,6 +149,12 @@ async function measureWithOptionalRetry(
 test.describe('US25 · AC25-P i N10/N11 na produkcyjnej kompilacji', () => {
   test('24 zimne wejścia + 0 KiB indeksu przed Spotlight', async ({ browser }) => {
     const routes = us25AllRoutes(articleSlug)
+    const measurementProfiles: Us25MeasurementProfileLog[] = US25_PERF_PROFILES.map((profile) => ({
+      device: profile.id,
+      viewport: { width: profile.width, height: profile.height },
+      cpuThrottleRate: profile.cpuThrottleRate,
+      network: networkProfileForDevice(profile.id),
+    }))
     for (const profile of US25_PERF_PROFILES) {
       for (const route of routes) {
         const runValues: SampleRow[] = []
@@ -181,6 +199,25 @@ test.describe('US25 · AC25-P i N10/N11 na produkcyjnej kompilacji', () => {
       await context.close()
     })
 
+    let spotlightUiTimeToResultsMs: number | null = null
+    await test.step('Spotlight — czas do widocznych wyników (perf katalog)', async () => {
+      const context = await browser.newContext({
+        viewport: { width: 1200, height: 900 },
+        locale: 'pl-PL',
+      })
+      const page = await context.newPage()
+      await page.goto('/')
+      const started = Date.now()
+      await page.getByRole('button', { name: 'Otwórz wyszukiwarkę' }).click()
+      const input = page.getByTestId('spotlight-input')
+      await input.fill('wyjatekxspotlight8731')
+      await expect(
+        page.getByTestId('spotlight-results').locator('[role="option"]').first(),
+      ).toBeVisible()
+      spotlightUiTimeToResultsMs = Date.now() - started
+      await context.close()
+    })
+
     if (resultsOut) {
       const grouped: Record<
         string,
@@ -215,7 +252,18 @@ test.describe('US25 · AC25-P i N10/N11 na produkcyjnej kompilacji', () => {
       })
       writeFileSync(
         resultsOut,
-        `${JSON.stringify({ generatedAt: new Date().toISOString(), articleSlug, summary, samples }, null, 2)}\n`,
+        `${JSON.stringify(
+          {
+            generatedAt: new Date().toISOString(),
+            articleSlug,
+            measurementProfiles,
+            spotlightUiTimeToResultsMs,
+            summary,
+            samples,
+          },
+          null,
+          2,
+        )}\n`,
         'utf8',
       )
     }
