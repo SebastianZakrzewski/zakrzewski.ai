@@ -55,7 +55,6 @@ try {
     US25_PERF_RESULTS_JSON: coldResults,
     US25_SCALE_RESULTS_JSON: scaleResults,
   })
-
 } finally {
   restoreContentArtifacts(snapshot)
   run('node', ['scripts/build-content.mjs'])
