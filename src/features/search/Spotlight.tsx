@@ -44,6 +44,7 @@ export function Spotlight({
   const inputRef = useRef<HTMLInputElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const openRef = useRef(open)
+  const queryRef = useRef('')
   const [query, setQuery] = useState('')
   const [fetching, setFetching] = useState(false)
   const [indexError, setIndexError] = useState(false)
@@ -70,6 +71,7 @@ export function Spotlight({
 
   const loadIndex = useCallback(async (): Promise<SearchIndexPayload | null> => {
     const requestId = ++loadRequestId.current
+    setIndexError(false)
     setFetching(true)
     try {
       const nextPayload = await fetchSearchIndex(searchIndexPath)
@@ -123,6 +125,14 @@ export function Spotlight({
     queueMicrotask(() => inputRef.current?.focus())
   }, [])
 
+  const handleIndexRetry = useCallback(() => {
+    void loadIndex().then((loaded) => {
+      if (!loaded) return
+      applyQuery(loaded, queryRef.current)
+      queueMicrotask(() => inputRef.current?.focus())
+    })
+  }, [applyQuery, loadIndex])
+
   const navigateToActiveHit = useCallback(() => {
     const hit = hits[activeIndex]
     if (!hit) return
@@ -131,6 +141,7 @@ export function Spotlight({
   }, [activeIndex, hits, onClose, router])
 
   openRef.current = open
+  queryRef.current = query
 
   useEffect(() => {
     if (!open) {
@@ -276,11 +287,7 @@ export function Spotlight({
                 type="button"
                 data-testid="spotlight-retry"
                 disabled={fetching}
-                onClick={() => {
-                  void loadIndex().then((loaded) => {
-                    if (loaded) applyQuery(loaded, query)
-                  })
-                }}
+                onClick={handleIndexRetry}
               >
                 Spróbuj ponownie
               </button>

@@ -169,6 +169,14 @@ test.describe('US23 · Brak wyniku i awaria Spotlight', () => {
               label: 'explainer',
               minutes: 2,
             },
+            {
+              slug: ALFA_SLUG,
+              title: `Świeży ${SPOTLIGHT_TOKEN}`,
+              tags: [SPOTLIGHT_TOKEN],
+              text: 'nowy',
+              label: 'explainer',
+              minutes: 4,
+            },
           ],
         }),
       })
@@ -186,10 +194,13 @@ test.describe('US23 · Brak wyniku i awaria Spotlight', () => {
 
     resolveRetryGate?.()
 
-    await expect(
-      page.getByTestId('spotlight-results').locator(`[data-slug="${staleSlug}"]`),
-    ).toHaveCount(0)
+    const results = page.getByTestId('spotlight-results')
+    await expect(results.locator(`[data-slug="${staleSlug}"]`)).toHaveCount(0)
+    const freshRow = results.locator(`[data-slug="${ALFA_SLUG}"]`)
+    await expect(freshRow).toHaveCount(1)
+    await expect(freshRow).toContainText(latestQuery)
     await expect(retryInput).toHaveValue(latestQuery)
+    await expect(retryInput).toBeFocused()
     await expect(page.getByTestId('spotlight-skeleton')).toHaveCount(0)
   })
 })
