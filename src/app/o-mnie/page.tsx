@@ -1,12 +1,22 @@
-import { AuthorPortrait } from '../../components/AuthorPortrait'
+import type { Metadata } from 'next'
+import { AboutSections } from '@/features/about/AboutSections.tsx'
+import { SiteFooter } from '@/features/about/SiteFooter.tsx'
+import { authorProfile } from '@/features/about/author-profile.ts'
 import styles from './about.module.css'
+
+export const metadata: Metadata = {
+  title: `O mnie · ${authorProfile.name}`,
+  description: authorProfile.tagline,
+  alternates: { canonical: authorProfile.aboutPath },
+}
 
 export default function AboutPage() {
   return (
-    <main id="tresc" tabIndex={-1} className={styles.page}>
-      <h1>O mnie</h1>
-      <p>Biogram pojawi się w kolejnych historiach.</p>
-      <AuthorPortrait testId="about-portrait" className={styles.portrait} />
-    </main>
+    <>
+      <main id="tresc" tabIndex={-1} className={styles.page}>
+        <AboutSections />
+      </main>
+      <SiteFooter />
+    </>
   )
 }
