@@ -51,6 +51,47 @@ test.describe('US05 nawigacja', () => {
     await expect(page.getByRole('button', { name: 'Otwórz menu' })).toBeFocused()
   })
 
+  test('skip link przenosi fokus do #tresc i kolejny Tab wchodzi w treść', async ({ page }) => {
+    await page.setViewportSize(desktop)
+    const response = await page.goto('/nieznana')
+    expect(response?.status()).toBe(404)
+    const skip = page.getByRole('link', { name: 'Przejdź do treści' })
+    await skip.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('#tresc')).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('link', { name: 'Wróć na stronę główną' })).toBeFocused()
+  })
+
+  test('zwężenie okna przenosi fokus z Artykuły na przycisk menu', async ({ page }) => {
+    await page.setViewportSize(desktop)
+    await page.goto('/laboratorium')
+    const articles = page.getByRole('navigation', { name: 'Nawigacja główna' }).getByRole('link', {
+      name: 'Artykuły',
+    })
+    await articles.focus()
+    await expect(articles).toBeFocused()
+    await page.setViewportSize(phone)
+    await expect(page.getByRole('button', { name: 'Otwórz menu' })).toBeFocused()
+  })
+
+  test('zamknięty panel mobilny nie jest w Tab przed hydracją klienta', async ({ page }) => {
+    await page.setViewportSize(phone)
+    await page.route('**/_next/static/chunks/**', (route) => route.abort())
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('html.js')).toBeAttached()
+    await page.getByRole('button', { name: 'Otwórz menu' }).focus()
+    for (let step = 0; step < 4; step += 1) {
+      await page.keyboard.press('Tab')
+      const inClosedPanel = await page.evaluate(() => {
+        const panel = document.getElementById('menu-glowne')
+        const active = document.activeElement
+        return Boolean(panel && active instanceof Node && panel.contains(active))
+      })
+      expect(inClosedPanel).toBe(false)
+    }
+  })
+
   test('AC05-B poszerzenie okna przenosi fokus na Artykuły', async ({ page }) => {
     await page.setViewportSize(phone)
     await page.goto('/laboratorium')

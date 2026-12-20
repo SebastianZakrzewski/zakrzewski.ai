@@ -11,7 +11,7 @@
   padding: var(--z-space-2) var(--z-space-4);
   background: var(--z-page);
   color: var(--z-heading);
-  font: var(--z-weight-bold) 1rem / 1.4 var(--z-font-body);
+  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
   text-decoration: none;
   transform: translateY(-200%);
 }
@@ -53,7 +53,7 @@
 
 .navLink,
 .panelLink {
-  font: var(--z-weight-bold) 1rem / 1.4 var(--z-font-body);
+  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
   color: var(--z-heading);
   text-decoration: none;
   transition: color var(--z-feedback) linear;
@@ -113,7 +113,9 @@
   grid-template-rows: 1fr;
   width: 100%;
   overflow: hidden;
-  transition: grid-template-rows var(--z-panel-time) var(--z-ease);
+  transition:
+    grid-template-rows var(--z-panel-time) var(--z-ease),
+    visibility 0s linear var(--z-panel-time);
 }
 
 .panelList {
@@ -137,10 +139,15 @@
 
 :global(html.js) .panel {
   grid-template-rows: 0fr;
+  visibility: hidden;
 }
 
 :global(html.js) .panel[data-open='true'] {
   grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--z-panel-time) var(--z-ease),
+    visibility 0s linear 0s;
 }
 
 @media (width >= 1024px) {

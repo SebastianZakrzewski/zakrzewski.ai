@@ -16,6 +16,7 @@ export function SiteNav() {
   const [enhanced, setEnhanced] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLElement>(null)
+  const desktopNavRef = useRef<HTMLElement>(null)
   const firstDesktopLinkRef = useRef<HTMLAnchorElement>(null)
   const lastFocusRef = useRef<EventTarget | null>(null)
 
@@ -51,14 +52,21 @@ export function SiteNav() {
   useEffect(() => {
     const media = window.matchMedia(DESKTOP_QUERY)
     function onChange() {
-      if (!media.matches) return
       const last = lastFocusRef.current
-      const fromMenu =
-        last === buttonRef.current ||
-        (last instanceof Node && Boolean(panelRef.current?.contains(last)))
+      if (media.matches) {
+        const fromMenu =
+          last === buttonRef.current ||
+          (last instanceof Node && Boolean(panelRef.current?.contains(last)))
+        setOpen(false)
+        if (fromMenu) {
+          queueMicrotask(() => firstDesktopLinkRef.current?.focus())
+        }
+        return
+      }
+      const fromDesktop = last instanceof Node && Boolean(desktopNavRef.current?.contains(last))
       setOpen(false)
-      if (fromMenu) {
-        queueMicrotask(() => firstDesktopLinkRef.current?.focus())
+      if (fromDesktop) {
+        queueMicrotask(() => buttonRef.current?.focus())
       }
     }
     media.addEventListener('change', onChange)
@@ -72,7 +80,7 @@ export function SiteNav() {
 
   return (
     <>
-      <nav className={styles.desktopNav} aria-label="Nawigacja główna">
+      <nav ref={desktopNavRef} className={styles.desktopNav} aria-label="Nawigacja główna">
         {NAV_ITEMS.map((item, index) => (
           <Link
             key={item.href}
