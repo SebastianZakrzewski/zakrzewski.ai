@@ -1,0 +1,85 @@
+import { z } from 'zod'
+
+export const AUTHOR_ID = 'sebastian-zakrzewski'
+export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+export const POST_STATUSES = ['draft', 'published'] as const
+export const POST_CATEGORIES = ['ai', 'technology', 'business'] as const
+export const POST_FORMATS = ['explainer', 'experiment', 'analysis', 'guide', 'essay'] as const
+export const POST_SERIES = ['laboratory'] as const
+export const EXPERIMENT_STAGES = ['plan', 'results'] as const
+
+const isoDate = z.iso.date()
+const nonEmpty = z.string().trim().min(1)
+
+const coverSchema = z
+  .object({
+    file: nonEmpty,
+    alt: nonEmpty,
+  })
+  .strict()
+
+const sourceSchema = z
+  .object({
+    title: nonEmpty,
+    url: z.url().refine((value) => value.startsWith('https://') || value.startsWith('http://'), {
+      message: 'adres źródła musi używać http lub https',
+    }),
+  })
+  .strict()
+
+const experimentSchema = z
+  .object({
+    stage: z.enum(EXPERIMENT_STAGES),
+    question: nonEmpty,
+  })
+  .strict()
+
+export const postMetadataSchema = z
+  .object({
+    status: z.enum(POST_STATUSES).optional(),
+    title: nonEmpty.optional(),
+    lead: nonEmpty.optional(),
+    author: z.literal(AUTHOR_ID).optional(),
+    category: z.enum(POST_CATEGORIES).optional(),
+    format: z.enum(POST_FORMATS).optional(),
+    series: z.enum(POST_SERIES).optional(),
+    tags: z.array(nonEmpty).optional(),
+    publishedAt: isoDate.optional(),
+    updatedAt: isoDate.optional(),
+    cover: coverSchema.optional(),
+    sources: z.array(sourceSchema).optional(),
+    experiment: experimentSchema.optional(),
+  })
+  .strict()
+
+export type PostMetadataInput = z.infer<typeof postMetadataSchema>
+export type PostStatus = (typeof POST_STATUSES)[number]
+export type PostCategory = (typeof POST_CATEGORIES)[number]
+export type PostFormat = (typeof POST_FORMATS)[number]
+
+export type ValidatedDraft = {
+  status: 'draft'
+  slug: string
+  title: string
+  file: string
+}
+
+export type ValidatedPublishedPost = {
+  status: 'published'
+  slug: string
+  title: string
+  lead: string
+  author: typeof AUTHOR_ID
+  category: PostCategory
+  format: PostFormat
+  series?: (typeof POST_SERIES)[number]
+  tags: string[]
+  publishedAt: string
+  updatedAt?: string
+  cover: { file: string; alt: string }
+  sources: { title: string; url: string }[]
+  experiment?: { stage: (typeof EXPERIMENT_STAGES)[number]; question: string }
+  file: string
+}
+
+export type ValidatedPost = ValidatedDraft | ValidatedPublishedPost

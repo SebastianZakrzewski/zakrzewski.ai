@@ -25,7 +25,7 @@ Jeśli Chromium jest już dostępny, można podać jego pełną ścieżkę w zmi
 ## Granice podglądu
 
 - Znacznik i nagłówek noindex ograniczają indeksowanie. Przed podłączeniem hostingu włącz ochronę dostępu do podglądu. Nie publikuj go jako produkcji.
-- Katalog content/posts jest pusty. Skrypt check-content blokuje budowę po dodaniu materiału do czasu zastąpienia go walidatorem US01–US03. W repozytorium mogą znajdować się wyłącznie zaufane źródła MDX.
+- Katalog content/posts jest pusty. Skrypt check-content waliduje metadane MDX bez wykonywania wpisu, dopuszcza poprawne publikacje do katalogu publicznego i zatrzymuje wydanie przy błędzie. W repozytorium mogą znajdować się wyłącznie zaufane źródła MDX.
 - Kontrole startowe obejmują format, lint, typy, tokeny, czas lektury, HTML bez JS oraz odpowiedzi 404. Testy T01–T08, pełny zakres 04.9 i test:perf dotyczą kolejnych sprintów. Pierwszy podgląd nie stanowi odbioru MVP.
 - Po utworzeniu prywatnego repozytorium potwierdź właściciela, wymagane kontrole PR, MFA, ochronę gałęzi main i rzeczywisty wynik CI. Zmiany wprowadzaj w osobnej gałęzi. Sebastian zatwierdza scalenie.
 
