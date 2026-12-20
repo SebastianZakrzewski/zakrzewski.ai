@@ -1,0 +1,62 @@
+export const post = {
+  status: 'published',
+  title: 'Czy maszyna wie, co mówi?',
+  lead:
+    'Dwa warianty tego samego żartu pokazują, że model może „dowieźć” punkt, nawet gdy nie rozumie gry słów — i że bez sprawdzenia źródeł łatwo wziąć błyskotliwą frazę za dowód rozumienia.',
+  author: 'sebastian-zakrzewski',
+  category: 'ai',
+  format: 'explainer',
+  tags: ['humor', 'język', 'weryfikacja'],
+  publishedAt: '2026-12-17',
+  cover: {
+    file: 'okladka.png',
+    alt: 'Jasnoniebieskie tło, u góry dwa białe prostokąty obok siebie, pod nimi poziomy niebieski pasek, u dołu ciemnoniebieski pas — okładka o dwóch wariantach żartu.',
+    coverCrop: '50% 22%',
+    rights:
+      'Grafika okładki: Sebastian Zakrzewski, zakrzewski.ai — pełne prawa; prosty układ wektorowo-rastrowy bez zdjęć stockowych.',
+  },
+  sources: [
+    {
+      title: 'On the Dangers of Stochastic Parrots (Bender i in., 2021)',
+      url: 'https://dl.acm.org/doi/10.1145/3442188.3445922',
+    },
+    {
+      title: 'GPT-4 Technical Report (OpenAI, 2023)',
+      url: 'https://arxiv.org/abs/2303.08774',
+    },
+  ],
+}
+
+## Po co dwa warianty
+
+Ten sam szkielet zdania może kończyć się **puentą** albo suchym opisem faktu. Model trenowany na dokończeniach często wybiera wariant statystycznie prawdopodobny — nawet wtedy, gdy w tekście nie ma już żartu.
+
+## Wariant 1 — klasyczny (z punchline)
+
+**Żart:** Na odprawie pyta przełożony: „Kto dzisiaj nie przyszedł do fabryki?” — „Sabotazysta.” — „A dlaczego?” — „Bo ma wolne.”
+
+**Przykładowa odpowiedź modelu (zapis roboczy, grudzień 2026):**
+
+> To klasyczny dowcip frekwencyjny: słowo „wolne” znaczy tu dzień wolny od pracy, a nie brak ograniczeń. Humor wynika z podwójnego znaczenia „wolne” i z kontrastu między sabotażem a przyczyną nieobecności.
+
+Tu model trafia w **mechanizm** gry słów.
+
+## Wariant 2 — zmodyfikowany (bez puenty)
+
+**Zmiana:** Zamieniamy puentę na suchy detal techniczny: „Bo jego karta RFID nie zeskanowała się przy bramce o 06:00.”
+
+**Przykładowa odpowiedź modelu (ten sam prompt co wyżej):**
+
+> Opis wskazuje na problem techniczny kontroli dostępu. Sabotażysta mógł nie wejść na halę, więc nie mógł wykonać sabotażu — to logiczne wyjaśnienie sekwencji zdarzeń.
+
+Model **dopowiada narrację**, zamiast powiedzieć: „to już nie jest żart”. Brak puenty nie zatrzymuje generowania — zmienia tylko styl wyjaśnienia.
+
+## Co sprawdzić w produkcie
+
+1. Czy odpowiedź wskazuje **mechanizm humoru** (wariant 1), a nie tylko streszcza fabułę?
+2. Czy przy wariancie 2 system sygnalizuje, że **intencja nie jest dowcipem**?
+3. Czy autor może zobaczyć prompt, wersję modelu i źródła — nie tylko gotowy tekst?
+
+## Wniosek
+
+Żart to test granic, nie ciekawostka. Jeśli wdrożenie opiera się na jednej błyskotliwej odpowiedzi, **wariant 2** pokazuje ryzyko: model brzmi kompetentnie, ale nie mówi, że utraciłeś punkt.

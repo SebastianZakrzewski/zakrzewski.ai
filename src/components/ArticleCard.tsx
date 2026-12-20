@@ -25,7 +25,13 @@ export function ArticleCard({ card }: ArticleCardProps) {
     >
       <span className={styles.media} data-testid="article-card-cover">
         {/* Dekoracyjna okładka w linku — puste alt, żeby nie powielać nazwy dostępnej. */}
-        <img className={styles.cover} src={card.coverUrl} alt="" decoding="async" />
+        <img
+          className={styles.cover}
+          src={card.coverUrl}
+          alt=""
+          decoding="async"
+          style={card.coverCrop ? { objectPosition: card.coverCrop } : undefined}
+        />
       </span>
       <span className={styles.copy}>
         <span className={styles.label}>{categoryLabel(card.category)}</span>

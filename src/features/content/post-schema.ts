@@ -21,6 +21,8 @@ const coverSchema = z
   .object({
     file: nonEmpty,
     alt: nonEmpty,
+    coverCrop: nonEmpty.optional(),
+    rights: nonEmpty.optional(),
   })
   .strict()
 
@@ -73,7 +75,7 @@ export type ValidatedPublishedPost = {
   tags: string[]
   publishedAt: string
   updatedAt?: string
-  cover: { file: string; alt: string }
+  cover: { file: string; alt: string; coverCrop?: string; rights?: string }
   sources: { title: string; url: string }[]
   experiment?: ExperimentMetadata
   file: string

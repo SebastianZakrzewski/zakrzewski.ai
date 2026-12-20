@@ -1,0 +1,72 @@
+export const post = {
+  status: 'published',
+  title: 'Ile kosztuje jedna odpowiedź AI?',
+  lead:
+    'Przykładowy rachunek z 19 grudnia 2026 r. — stawki USD z cennika API, przeliczenie na PLN i koszt jednej obsługi sprawy w trzech turach rozmowy.',
+  author: 'sebastian-zakrzewski',
+  category: 'business',
+  format: 'analysis',
+  tags: ['koszt', 'tokeny', 'wdrożenie'],
+  publishedAt: '2026-12-19',
+  cover: {
+    file: 'okladka.png',
+    alt: 'Ciemnozielone tło, cztery jasnozielone słupki wykresu słupkowego i pozioma biała oś u dołu — okładka o koszcie tokenów.',
+    coverCrop: '45% 55%',
+    rights:
+      'Grafika okładki (wykres słupkowy): Sebastian Zakrzewski, zakrzewski.ai — pełne prawa.',
+  },
+  sources: [
+    {
+      title: 'OpenAI API pricing (stan na grudzień 2026)',
+      url: 'https://openai.com/api/pricing/',
+    },
+  ],
+}
+
+## Założenia rachunku (2026-12-19)
+
+Poniższy przykład dotyczy **jednej sprawy obsługi klienta** z trzema turami: pytanie, doprecyzowanie, odpowiedź zamykająca. Biorę **GPT-4o** — publiczne stawki z cennika API OpenAI.
+
+### Stawki USD (cennik API, za 1 mln tokenów)
+
+| Składnik | Stawka USD / 1 mln tokenów |
+|---|---:|
+| Wejście (input) | **$2,50** |
+| Wyjście (output) | **$10,00** |
+
+### Przeliczenie na PLN
+
+Dla przejrzystości rachunku przyjmuję zaokrąglony kurs orientacyjny **1 USD = 4,00 PLN** (nie jest to notowanie z tabeli NBP — przy własnym rozliczeniu użyj kursu z dnia faktury).
+
+| Składnik | PLN / 1 mln tokenów |
+|---|---:|
+| Wejście | **10,00 PLN** (2,50 USD × 4,00) |
+| Wyjście | **40,00 PLN** (10,00 USD × 4,00) |
+
+> To nie jest oferta zakrzewski.ai — to przykład do własnych kalkulacji na podstawie publicznego cennika.
+
+## Zużycie w jednej sprawie
+
+| Składnik | Ilość | Jednostka |
+|---|---:|---|
+| Tokeny wejścia (prompt + historia) | 4 200 | tokenów |
+| Tokeny wyjścia | 950 | tokenów |
+| Narzędzie wyszukiwania w bazie FAQ | 1 | wywołanie (0,08 PLN szacunkowo) |
+
+## Obliczenie
+
+- Koszt wejścia: 4 200 ÷ 1 000 000 × **10,00 PLN** ≈ **0,042 PLN**
+- Koszt wyjścia: 950 ÷ 1 000 000 × **40,00 PLN** ≈ **0,038 PLN**
+- Narzędzie FAQ: **0,08 PLN**
+
+**Razem za całą sprawę:** ok. **0,16 PLN** (zaokrąglenie do groszy w górę przy rozliczeniu miesięcznym).
+
+## Co ten wynik nie zawiera
+
+Rachunek nie liczy czasu wdrożenia, monitoringu jakości, pętli poprawek promptu ani kosztu ludzkiego nadzoru. W praktyce **jednostka tokena** to dopiero dolna granica — górę buduje proces.
+
+## Jak użyć tego w firmie
+
+1. Zmierz typową liczbę tokenów na sprawę w stagingu (nie na jednym demo).
+2. Zapisuj **USD z dashboardu API** i własny kurs PLN z dnia rozliczenia.
+3. Dodaj 30–50% bufora na dłuższe historie i retry.

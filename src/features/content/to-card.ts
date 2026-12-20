@@ -15,6 +15,7 @@ export type PostCard = {
   experimentQuestion?: string
   coverUrl: string
   coverAlt: string
+  coverCrop?: string
 }
 
 export function toCard(post: ValidatedPublishedPost, minutes: number): PostCard {
@@ -31,5 +32,6 @@ export function toCard(post: ValidatedPublishedPost, minutes: number): PostCard 
     experimentQuestion: post.experiment?.question,
     coverUrl: publicCoverUrl(post.slug, post.cover.file),
     coverAlt: post.cover.alt,
+    coverCrop: post.cover.coverCrop,
   }
 }
