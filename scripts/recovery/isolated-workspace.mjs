@@ -115,25 +115,84 @@ export function runNpmScript(workDir, args, extraEnv = {}) {
 
 /**
  * @param {string} workDir
+ */
+function resolveNextCliPath(workDir) {
+  const candidates = [
+    join(workDir, 'node_modules', 'next', 'dist', 'bin', 'next'),
+    join(workDir, 'node_modules', '.bin', 'next'),
+  ]
+  for (const candidate of candidates) {
+    if (existsSync(candidate)) return candidate
+  }
+  throw new Error(`Nie znaleziono CLI Next.js w workspace: ${workDir}`)
+}
+
+/**
+ * @param {import('node:child_process').ChildProcess} child
+ */
+async function terminateProcessTree(child) {
+  if (child.exitCode !== null) return
+  const pid = child.pid
+  if (!pid) return
+
+  await new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      try {
+        process.kill(-pid, 'SIGKILL')
+      } catch {
+        try {
+          child.kill('SIGKILL')
+        } catch {
+          // already gone
+        }
+      }
+      resolve(undefined)
+    }, 3000)
+
+    const finish = () => {
+      clearTimeout(timer)
+      resolve(undefined)
+    }
+    child.once('exit', finish)
+    child.once('close', finish)
+
+    try {
+      process.kill(-pid, 'SIGTERM')
+    } catch {
+      try {
+        child.kill('SIGTERM')
+      } catch {
+        finish()
+      }
+    }
+  })
+}
+
+/**
+ * @param {string} workDir
  * @param {number} port
  * @param {NodeJS.ProcessEnv} extraEnv
  * @returns {Promise<{ url: string, close: () => Promise<void> }>}
  */
 export async function startNextServer(workDir, port, extraEnv) {
   const { spawn } = await import('node:child_process')
+  const nextCli = resolveNextCliPath(workDir)
+  const env = {
+    ...process.env,
+    ...extraEnv,
+    SITE_URL: `http://127.0.0.1:${port}`,
+  }
   const child = spawn(
-    'npm',
-    ['run', 'start', '--', '--hostname', '127.0.0.1', '--port', String(port)],
+    process.execPath,
+    [nextCli, 'start', '--hostname', '127.0.0.1', '--port', String(port)],
     {
       cwd: workDir,
-      env: {
-        ...process.env,
-        ...extraEnv,
-        SITE_URL: `http://127.0.0.1:${port}`,
-      },
+      env,
+      detached: true,
       stdio: ['ignore', 'pipe', 'pipe'],
     },
   )
+  child.unref()
 
   const url = `http://127.0.0.1:${port}`
   await waitForHttp(url, child, 120_000)
@@ -141,26 +200,7 @@ export async function startNextServer(workDir, port, extraEnv) {
   return {
     url,
     async close() {
-      if (child.exitCode !== null) return
-      try {
-        child.kill('SIGTERM')
-      } catch {
-        // already gone
-      }
-      await new Promise((resolve) => {
-        const timer = setTimeout(() => {
-          try {
-            child.kill('SIGKILL')
-          } catch {
-            // ignore
-          }
-          resolve(undefined)
-        }, 3000)
-        child.once('exit', () => {
-          clearTimeout(timer)
-          resolve(undefined)
-        })
-      })
+      await terminateProcessTree(child)
     },
   }
 }
