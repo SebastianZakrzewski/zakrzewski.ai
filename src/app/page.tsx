@@ -3,10 +3,7 @@ import styles from './page.module.css'
 
 export default function Home() {
   return (
-    <main className={styles.page}>
-      <header>
-        zakrzewski<span>.ai</span>
-      </header>
+    <main id="tresc" className={styles.page}>
       <section>
         <Intro />
       </section>

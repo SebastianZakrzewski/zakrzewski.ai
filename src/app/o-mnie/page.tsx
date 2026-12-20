@@ -1,0 +1,10 @@
+import styles from '../page-shell.module.css'
+
+export default function AboutPage() {
+  return (
+    <main id="tresc" className={styles.page}>
+      <h1>O mnie</h1>
+      <p>Biogram pojawi się w kolejnych historiach.</p>
+    </main>
+  )
+}

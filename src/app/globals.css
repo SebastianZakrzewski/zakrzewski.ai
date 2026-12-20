@@ -4,3 +4,8 @@ body {
   color: var(--z-text);
   font: var(--z-size-body)/1.6 var(--z-font-body);
 }
+
+:focus-visible {
+  outline: var(--z-focus-width) solid var(--z-focus);
+  outline-offset: var(--z-focus-offset);
+}

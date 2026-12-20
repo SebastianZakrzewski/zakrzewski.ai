@@ -1,0 +1,93 @@
+import { expect, test } from '@playwright/test'
+
+test.use({ javaScriptEnabled: true })
+
+const phone = { width: 390, height: 820 }
+const desktop = { width: 1200, height: 820 }
+
+test.describe('US05 nawigacja', () => {
+  test('AC05-P telefon: menu przesuwa treść i otwiera Laboratorium', async ({ page }) => {
+    await page.setViewportSize(phone)
+    await page.goto('/artykuly/przykladowy-wpis')
+    const heading = page.getByRole('heading', { level: 1, name: 'Przykładowy wpis' })
+    await expect(heading).toBeVisible()
+    const before = await heading.boundingBox()
+    expect(before).not.toBeNull()
+
+    await page.getByRole('button', { name: 'Otwórz menu' }).click()
+    const menu = page.getByRole('navigation', { name: 'Menu główne' })
+    await expect(menu.getByRole('link', { name: 'Laboratorium' })).toBeVisible()
+    await expect.poll(async () => (await heading.boundingBox())?.y ?? 0).toBeGreaterThan(before!.y)
+
+    await menu.getByRole('link', { name: 'Laboratorium' }).click()
+    await expect(page).toHaveURL('/laboratorium')
+    await expect(page.getByRole('heading', { level: 1, name: 'Laboratorium' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Otwórz menu' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    )
+    await expect
+      .poll(async () =>
+        page.locator('#menu-glowne').evaluate((node) => node.getBoundingClientRect().height),
+      )
+      .toBe(0)
+  })
+
+  test('AC05-N Escape i krzyżyk zamykają menu bez zmiany adresu', async ({ page }) => {
+    await page.setViewportSize(phone)
+    await page.goto('/artykuly/przykladowy-wpis')
+    const startUrl = page.url()
+    const openButton = page.getByRole('button', { name: 'Otwórz menu' })
+
+    await openButton.click()
+    await expect(page.getByRole('button', { name: 'Zamknij menu' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page).toHaveURL(startUrl)
+    await expect(page.getByRole('button', { name: 'Otwórz menu' })).toBeFocused()
+
+    await page.getByRole('button', { name: 'Otwórz menu' }).click()
+    await page.getByRole('button', { name: 'Zamknij menu' }).click()
+    await expect(page).toHaveURL(startUrl)
+    await expect(page.getByRole('button', { name: 'Otwórz menu' })).toBeFocused()
+  })
+
+  test('AC05-B poszerzenie okna przenosi fokus na Artykuły', async ({ page }) => {
+    await page.setViewportSize(phone)
+    await page.goto('/laboratorium')
+    await page.getByRole('button', { name: 'Otwórz menu' }).focus()
+    await expect(page.getByRole('button', { name: 'Otwórz menu' })).toBeFocused()
+
+    await page.setViewportSize(desktop)
+    const articles = page.getByRole('navigation', { name: 'Nawigacja główna' }).getByRole('link', {
+      name: 'Artykuły',
+    })
+    await expect(articles).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(
+      page.getByRole('navigation', { name: 'Nawigacja główna' }).getByRole('link', {
+        name: 'Laboratorium',
+      }),
+    ).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Nawigacja główna' })
+        .getByRole('link', { name: 'O mnie' }),
+    ).toBeFocused()
+
+    await page.getByRole('link', { name: 'zakrzewski.ai' }).click()
+    await expect(page).toHaveURL('/')
+  })
+
+  for (const width of [320, 390, 768, 1200, 1440]) {
+    test('Nagłówek mieści się w szerokości ' + width, async ({ page }) => {
+      await page.setViewportSize({ width, height: 820 })
+      await page.goto('/')
+      await page.evaluate(() => document.fonts.ready)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        width,
+      )
+      await expect(page.getByRole('link', { name: 'zakrzewski.ai' })).toBeVisible()
+    })
+  }
+})
