@@ -31,9 +31,11 @@ export function ArticleCard({ card }: ArticleCardProps) {
         <span className={styles.label}>{categoryLabel(card.category)}</span>
         <h2 className={styles.title}>{card.title}</h2>
         <p className={styles.meta}>
-          {card.experimentStage
-            ? experimentStatusLabel(card.experimentStage)
-            : formatLabel(card.format)}{' '}
+          {planExperiment
+            ? formatLabel(card.format)
+            : card.experimentStage
+              ? experimentStatusLabel(card.experimentStage)
+              : formatLabel(card.format)}{' '}
           · {card.minutes} min czytania
         </p>
         {planExperiment && experimentStatus ? (

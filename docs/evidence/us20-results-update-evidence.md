@@ -62,13 +62,14 @@ Przykłady negatywne: `tests/us20-results-update.test.ts` (AC20-N).
 
 ## Kontrole wykonane w ramach zadania
 
-| Polecenie | Wynik |
+| Polecenie | Wynik (lokalnie, 2026-12-20, po scaleniu z US19) |
 |---|---|
-| `npm ci` | (uruchomione w CI / lokalnie przy PR) |
-| `npm run check` | (uruchomione przy PR) |
-| `npm run build` | (uruchomione przy PR) |
-| `npm run test:release` | (uruchomione przy PR) |
-| `npm audit --omit=dev` | (uruchomione przy PR) |
+| `npm ci` | OK |
+| `npm run check` | OK — 112 testów Vitest (`tests/*.test.ts`), w tym US20 AC20-B/N i US19 |
+| `npm run build` | OK |
+| `npm run test:release` | OK — 98 scenariuszy Playwright (projekty `release`, `us18`, `us19`, `us20`); US19 AC19-P i US20 AC20-P/B bez naruszenia strict mode |
+| `npm audit --omit=dev` | 0 podatności |
+| `git diff origin/main -- src/features/content/generated/` | pusty (brak commitu artefaktów z fixture) |
 
 ## Ryzyko pozostałe
 
