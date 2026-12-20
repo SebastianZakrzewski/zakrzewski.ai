@@ -41,26 +41,41 @@ function isolatedProcessEnv(port: number): NodeJS.ProcessEnv {
   }
 }
 
-function writePosts(postsDir: string, count: number, slugPrefix: string): string[] {
+export type CatalogPostSpec = {
+  slug: string
+  title?: string
+  format: 'explainer' | 'experiment'
+  category?: 'ai' | 'technology' | 'business'
+  series?: string
+  publishedAt: string
+}
+
+function writePostsFromSpecs(postsDir: string, specs: CatalogPostSpec[]): string[] {
   mkdirSync(postsDir, { recursive: true })
   const slugs: string[] = []
-  for (let index = 0; index < count; index += 1) {
-    const slug = `${slugPrefix}-${String(index + 1).padStart(2, '0')}`
-    slugs.push(slug)
-    const dir = join(postsDir, slug)
+  for (const spec of specs) {
+    slugs.push(spec.slug)
+    const dir = join(postsDir, spec.slug)
     mkdirSync(dir, { recursive: true })
     copyFileSync(COVER, join(dir, 'okladka.webp'))
+    const category = spec.category ?? 'ai'
+    const seriesLine = spec.series ? `\n  series: '${spec.series}',` : ''
+    const experimentBlock =
+      spec.format === 'experiment'
+        ? `,
+  experiment: { stage: 'plan', question: 'Pytanie badawcze US24?' }`
+        : ''
     writeFileSync(
       join(dir, 'index.mdx'),
       `export const post = {
   status: 'published',
-  title: 'Katalog ${slug}',
+  title: '${spec.title ?? spec.slug}',
   lead: 'Lead testowy.',
   author: 'sebastian-zakrzewski',
-  category: 'ai',
-  format: 'explainer',
-  publishedAt: '2026-12-${String(20 - (index % 10)).padStart(2, '0')}',
-  cover: { file: 'okladka.webp', alt: 'Okładka testowa.' },
+  category: '${category}',
+  format: '${spec.format}',${seriesLine}
+  publishedAt: '${spec.publishedAt}',
+  cover: { file: 'okladka.webp', alt: 'Okładka testowa.' }${experimentBlock}
 }
 
 Treść testowa archiwum.
@@ -69,6 +84,86 @@ Treść testowa archiwum.
     )
   }
   return slugs
+}
+
+function writePosts(postsDir: string, count: number, slugPrefix: string): string[] {
+  const specs: CatalogPostSpec[] = []
+  for (let index = 0; index < count; index += 1) {
+    specs.push({
+      slug: `${slugPrefix}-${String(index + 1).padStart(2, '0')}`,
+      format: 'explainer',
+      publishedAt: `2026-12-${String(20 - (index % 10)).padStart(2, '0')}`,
+    })
+  }
+  return writePostsFromSpecs(postsDir, specs)
+}
+
+/** Dokładnie 3 explainer → 1 wyróżniony + para `data-count="2"`. */
+export function us24ArchivePairCatalogSpecs(): CatalogPostSpec[] {
+  return [1, 2, 3].map((n) => ({
+    slug: `us24-pair-${String(n).padStart(2, '0')}`,
+    format: 'explainer' as const,
+    publishedAt: `2026-12-${String(20 - n).padStart(2, '0')}`,
+  }))
+}
+
+export function us24LayoutCatalogSpecs(): CatalogPostSpec[] {
+  const specs: CatalogPostSpec[] = []
+  for (let index = 0; index < 8; index += 1) {
+    specs.push({
+      slug: `us24-arch-${String(index + 1).padStart(2, '0')}`,
+      format: 'explainer',
+      publishedAt: `2026-12-${String(20 - index).padStart(2, '0')}`,
+    })
+  }
+  for (let index = 0; index < 4; index += 1) {
+    specs.push({
+      slug: `us24-lab-${String(index + 1).padStart(2, '0')}`,
+      title: `Eksperyment laboratorium US24 ${index + 1}`,
+      format: 'experiment',
+      series: 'laboratory',
+      publishedAt: `2026-11-${String(28 - index).padStart(2, '0')}`,
+    })
+  }
+  return specs
+}
+
+export async function prepareCatalogServerFromSpecs(specs: CatalogPostSpec[]): Promise<{
+  baseURL: string
+  slugs: string[]
+  cleanup: () => Promise<void>
+  port: number
+}> {
+  const port = await getFreePort()
+  const work = cloneWorkspace()
+  const postsDir = join(work, 'tests', 'catalog-synthetic-posts')
+  rmSync(postsDir, { recursive: true, force: true })
+  const slugs = specs.length > 0 ? writePostsFromSpecs(postsDir, specs) : []
+  if (specs.length === 0) mkdirSync(postsDir, { recursive: true })
+  buildWorkspace(work, postsDir, port)
+  const built = readFileSync(join(work, 'src/features/content/generated/content-build.ts'), 'utf8')
+  const publicSection = built.split('export const draftPosts')[0] ?? built
+  const builtCount = [...publicSection.matchAll(/"slug":/g)].length
+  if (builtCount !== specs.length) {
+    throw new Error(`Oczekiwano ${specs.length} publikacji w buildzie, jest ${builtCount}.`)
+  }
+  const child = startServer(work, port)
+  await waitForServer(port, child)
+  return {
+    baseURL: `http://127.0.0.1:${port}`,
+    slugs,
+    port,
+    cleanup: () => stopServerAndRemoveWork(child, work, port),
+  }
+}
+
+export async function prepareUs24LayoutCatalog(): Promise<{
+  baseURL: string
+  slugs: string[]
+  cleanup: () => Promise<void>
+  port: number
+}> {
+  return prepareCatalogServerFromSpecs(us24LayoutCatalogSpecs())
 }
 
 function cloneWorkspace(): string {

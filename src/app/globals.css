@@ -2,10 +2,6 @@
   --header-height: 84px;
 }
 
-html {
-  overflow-x: clip;
-}
-
 body {
   margin: 0;
   background: var(--z-page);

@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest'
 import {
   gateFromAxeViolations,
   gateFromContrastSamples,
-  gateFromFocusTrapMarkup,
   mergeAuditGates,
   us24PositiveSignOff,
 } from '../src/features/accessibility/audit-gate.ts'
+import { gateFromFocusTrapProbe } from '../src/features/accessibility/focus-trap-audit.ts'
 import { contrastRatio, parseRgb } from '../src/features/accessibility/contrast.ts'
 
 describe('US24 · AC24-N — bramka audytu (próba kontrolna)', () => {
@@ -43,20 +43,18 @@ describe('US24 · AC24-N — bramka audytu (próba kontrolna)', () => {
     expect(gate.contrastFailures.length).toBe(1)
   })
 
-  it('wykrywa pułapkę fokusu w markupie kontrolnym', () => {
-    const trapHtml = `
-      <div role="dialog" aria-modal="true" tabindex="0">
-        <button>Schwytany</button>
-      </div>
-    `
-    expect(gateFromFocusTrapMarkup(trapHtml).ok).toBe(false)
+  it('odrzuca behawioralną pułapkę Tab', () => {
+    const trapped = gateFromFocusTrapProbe({
+      trapped: true,
+      visitedFocusIds: ['trap-a', 'trap-b', 'trap-a'],
+    })
+    expect(trapped.ok).toBe(false)
 
-    const safeHtml = `
-      <div role="dialog" aria-modal="true" data-focus-trap-exit tabindex="0">
-        <button>Zamknij</button>
-      </div>
-    `
-    expect(gateFromFocusTrapMarkup(safeHtml).ok).toBe(true)
+    const free = gateFromFocusTrapProbe({
+      trapped: false,
+      visitedFocusIds: ['trap-a', 'after'],
+    })
+    expect(free.ok).toBe(true)
   })
 
   it('pozytywny odbiór wymaga braku naruszeń we wszystkich bramkach', () => {

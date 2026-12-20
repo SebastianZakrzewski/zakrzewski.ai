@@ -10,8 +10,22 @@ import {
   parseRgb,
   type ContrastSample,
 } from '../../src/features/accessibility/contrast.ts'
+import {
+  gateFromFocusTrapProbe,
+  type FocusTrapProbeResult,
+} from '../../src/features/accessibility/focus-trap-audit.ts'
 
 export const US24_PUBLIC_ROUTES = [
+  '/',
+  '/artykuly',
+  '/artykuly/publikacja-alfa',
+  '/laboratorium',
+  '/o-mnie',
+  '/polityka-prywatnosci',
+  '/nie-istnieje-404',
+] as const
+
+export const US24_AXE_ROUTES = [
   '/',
   '/artykuly',
   '/artykuly/publikacja-alfa',
@@ -32,22 +46,20 @@ export const WCAG_AXE_TAGS = [
   'wcag22aa',
 ] as const
 
+export const WCAG_1412_STYLES = `
+  html { font-size: 200% !important; }
+  * {
+    line-height: 1.5 !important;
+    letter-spacing: 0.12em !important;
+    word-spacing: 0.16em !important;
+  }
+  p { margin-bottom: 2em !important; }
+`
+
 export type ThemeMode = 'light' | 'dark'
 
 export async function readPageTheme(page: Page): Promise<ThemeMode> {
   return page.evaluate(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
-}
-
-export async function setTheme(page: Page, theme: ThemeMode) {
-  await page.evaluate((mode) => {
-    try {
-      localStorage.setItem('zakrzewski-theme', mode)
-    } catch {
-      // ignore blocked storage in edge cases
-    }
-    if (mode === 'dark') document.documentElement.dataset.theme = 'dark'
-    else delete document.documentElement.dataset.theme
-  }, theme)
 }
 
 export async function themeInitScript(page: Page, theme: ThemeMode) {
@@ -65,11 +77,41 @@ export function formatAxeFailures(gate: AuditGateResult): string {
   return gate.violations.map((v) => `${v.id}: ${v.detail}`).join('\n')
 }
 
-export async function sampleKeyContrastPairs(page: Page): Promise<ContrastSample[]> {
-  return page.evaluate(() => {
+type ContrastProbe = {
+  label: string
+  selector: string
+  requirement: ContrastSample['requirement']
+}
+
+const CONTRAST_PROBES: ContrastProbe[] = [
+  { label: 'main-body', selector: 'main#tresc', requirement: 'normal' },
+  { label: 'heading-h1', selector: 'main h1', requirement: 'large' },
+  {
+    label: 'muted-reading-meta',
+    selector: '[data-testid="article-reading-minutes"]',
+    requirement: 'normal',
+  },
+  { label: 'archive-status', selector: '[data-testid="archive-status"]', requirement: 'normal' },
+  { label: 'main-link', selector: 'main a[href]', requirement: 'normal' },
+  {
+    label: 'archive-select-border',
+    selector: '[data-testid="archive-category-select"]',
+    requirement: 'ui',
+  },
+  { label: 'focus-button', selector: 'header button', requirement: 'ui' },
+]
+
+const N03_CONTRAST_ROUTES = [
+  '/',
+  '/artykuly',
+  '/artykuly/publikacja-alfa',
+  '/laboratorium',
+  '/o-mnie',
+] as const
+
+export async function sampleContrastPairsOnPage(page: Page): Promise<ContrastSample[]> {
+  return page.evaluate((probes) => {
     function parseRgbLocal(css: string) {
-      const m = /^rgba?\(\s*(\d+)[^)]+\)/.exec(css.trim())
-      if (!m) return null
       const parts = css.match(/\d+(?:\.\d+)?/g)
       if (!parts || parts.length < 3) return null
       return { r: +parts[0], g: +parts[1], b: +parts[2] }
@@ -104,49 +146,118 @@ export async function sampleKeyContrastPairs(page: Page): Promise<ContrastSample
       return getComputedStyle(document.body).backgroundColor
     }
 
-    function largeText(fs: number, fw: number) {
-      if (fs >= 24) return true
-      return fs >= 18.66 && fw >= 700
+    function uiContrast(el: Element) {
+      const style = getComputedStyle(el)
+      const border = style.borderColor
+      const bg = effectiveBg(el)
+      const fg = parseRgbLocal(border)
+      const background = parseRgbLocal(bg)
+      if (!fg || !background) return null
+      return {
+        ratio: ratio(fg, background),
+        foreground: border,
+        background: bg,
+      }
     }
 
-    const selectors: Array<{ label: string; sel: string }> = [
-      { label: 'main-body', sel: 'main' },
-      { label: 'heading-h1', sel: 'main h1' },
-      { label: 'muted', sel: 'main .z-muted, main [class*="muted"]' },
-      { label: 'link', sel: 'main a[href]' },
-      { label: 'button', sel: 'header button, main button' },
-    ]
-
-    const samples: Array<{
-      label: string
-      ratio: number
-      requirement: 'normal' | 'large' | 'ui'
-      foreground: string
-      background: string
-    }> = []
-
-    for (const { label, sel } of selectors) {
-      const el = document.querySelector(sel)
+    const samples: ContrastSample[] = []
+    for (const probe of probes) {
+      const el = document.querySelector(probe.selector)
       if (!el) continue
+      if (probe.requirement === 'ui') {
+        const ui = uiContrast(el)
+        if (!ui) continue
+        samples.push({
+          label: probe.label,
+          ratio: ui.ratio,
+          requirement: 'ui',
+          foreground: ui.foreground,
+          background: ui.background,
+        })
+        continue
+      }
       const style = getComputedStyle(el)
       const fg = parseRgbLocal(style.color)
       const bg = parseRgbLocal(effectiveBg(el))
       if (!fg || !bg) continue
       const fontSize = parseFloat(style.fontSize) || 16
       const fontWeight = parseInt(style.fontWeight, 10) || 400
+      const requirement =
+        probe.requirement === 'large' || fontSize >= 24 || (fontSize >= 18.66 && fontWeight >= 700)
+          ? 'large'
+          : probe.requirement
       samples.push({
-        label,
+        label: probe.label,
         ratio: ratio(fg, bg),
-        requirement: largeText(fontSize, fontWeight) ? 'large' : 'normal',
+        requirement,
         foreground: style.color,
         background: effectiveBg(el),
       })
     }
     return samples
-  })
+  }, CONTRAST_PROBES)
+}
+
+export async function sampleKeyContrastPairs(page: Page): Promise<ContrastSample[]> {
+  const collected: ContrastSample[] = []
+  for (const route of N03_CONTRAST_ROUTES) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' })
+    const onPage = await sampleContrastPairsOnPage(page)
+    for (const sample of onPage) {
+      collected.push({ ...sample, label: `${route} · ${sample.label}` })
+    }
+  }
+  return collected
+}
+
+export async function measureContrastForSelector(
+  page: Page,
+  selector: string,
+  label: string,
+): Promise<ContrastSample | null> {
+  const samples = await page.evaluate(
+    ({ sel, sampleLabel }) => {
+      const el = document.querySelector(sel)
+      if (!el) return null
+      const style = getComputedStyle(el)
+      const parts = style.color.match(/\d+(?:\.\d+)?/g)
+      if (!parts || parts.length < 3) return null
+      const fg = { r: +parts[0], g: +parts[1], b: +parts[2] }
+      let node: Element | null = el
+      let bgCss = getComputedStyle(document.body).backgroundColor
+      while (node) {
+        const bg = getComputedStyle(node).backgroundColor
+        if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
+          bgCss = bg
+          break
+        }
+        node = node.parentElement
+      }
+      const bgParts = bgCss.match(/\d+(?:\.\d+)?/g)
+      if (!bgParts || bgParts.length < 3) return null
+      const bg = { r: +bgParts[0], g: +bgParts[1], b: +bgParts[2] }
+      const lin = (c: number) => {
+        const v = c / 255
+        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+      }
+      const l1 = 0.2126 * lin(fg.r) + 0.7152 * lin(fg.g) + 0.0722 * lin(fg.b)
+      const l2 = 0.2126 * lin(bg.r) + 0.7152 * lin(bg.g) + 0.0722 * lin(bg.b)
+      const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)
+      return {
+        label: sampleLabel,
+        ratio,
+        requirement: 'normal' as const,
+        foreground: style.color,
+        background: bgCss,
+      }
+    },
+    { sel: selector, sampleLabel: label },
+  )
+  return samples
 }
 
 export async function assertContrastSamples(samples: ContrastSample[]) {
+  expect(samples.length, 'Brak próbek kontrastu').toBeGreaterThan(0)
   for (const sample of samples) {
     const fg = parseRgb(sample.foreground)
     const bg = parseRgb(sample.background)
@@ -159,24 +270,25 @@ export async function assertContrastSamples(samples: ContrastSample[]) {
   }
 }
 
-export async function measureIconControlSizes(page: Page) {
-  const names = [
-    'Włącz tryb ciemny',
-    'Włącz tryb jasny',
-    'Otwórz menu',
-    'Otwórz wyszukiwarkę',
-    'Zamknij menu',
-  ]
+export async function measureIconControlSizes(page: Page, viewport: 'mobile' | 'desktop') {
+  const candidates =
+    viewport === 'mobile'
+      ? ['Otwórz menu', 'Otwórz wyszukiwarkę', 'Włącz tryb ciemny', 'Włącz tryb jasny']
+      : ['Otwórz wyszukiwarkę', 'Włącz tryb ciemny', 'Włącz tryb jasny']
   const sizes: Array<{ name: string; width: number; height: number }> = []
-  for (const name of names) {
-    const button = page.getByRole('button', { name })
-    if ((await button.count()) === 0) continue
-    const box = await button.first().boundingBox()
-    expect(box).not.toBeNull()
+  for (const name of candidates) {
+    const locator = page.getByRole('button', { name })
+    if ((await locator.count()) === 0) continue
+    const button = locator.first()
+    if (!(await button.isVisible())) continue
+    const box = await button.boundingBox()
+    expect(box, name).not.toBeNull()
     sizes.push({ name, width: box!.width, height: box!.height })
     expect(box!.width, name).toBeGreaterThanOrEqual(44)
     expect(box!.height, name).toBeGreaterThanOrEqual(44)
   }
+  const minimum = viewport === 'mobile' ? 3 : 2
+  expect(sizes.length, `Za mało kontrolek ≥44px przy ${viewport}`).toBeGreaterThanOrEqual(minimum)
   return sizes
 }
 
@@ -190,10 +302,7 @@ export async function assertLandmarks(page: Page) {
 export async function assertFocusVisibleOutline(page: Page) {
   const link = page.getByRole('link', { name: 'Przejdź do treści' })
   await link.focus()
-  const outlineWidth = await link.evaluate((el) => {
-    const style = getComputedStyle(el)
-    return style.outlineWidth
-  })
+  const outlineWidth = await link.evaluate((el) => getComputedStyle(el).outlineWidth)
   expect(outlineWidth).not.toBe('0px')
 }
 
@@ -218,27 +327,94 @@ export async function countArchiveGridColumns(page: Page) {
   return { maxCols, cssColumns, rows: columnCounts }
 }
 
-export async function assertNoHorizontalOverflow(page: Page) {
-  const overflow = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    clientWidth: document.documentElement.clientWidth,
-  }))
-  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth + 1)
+export async function countLabGridColumns(page: Page) {
+  const labGrid = page.locator('.z-lab')
+  await expect(labGrid, 'Brak siatki .z-lab na Laboratorium').toHaveCount(1)
+  return labGrid.evaluate((grid) => {
+    const cards = grid.querySelectorAll('[data-testid="article-card"]')
+    const xs = new Set<number>()
+    cards.forEach((card) => xs.add(Math.round(card.getBoundingClientRect().x)))
+    return xs.size
+  })
 }
 
-export async function measureContainerAndReadingWidths(page: Page) {
-  return page.evaluate(() => {
-    const headerInner = document.querySelector('header')?.firstElementChild as HTMLElement | null
-    const readingCol = document.querySelector(
-      '[data-testid="article-reading"] .header',
-    ) as HTMLElement | null
-    const mainEl = document.querySelector('main') as HTMLElement | null
+export async function assertDocumentNoHorizontalOverflow(page: Page) {
+  const metrics = await page.evaluate(() => {
+    const inner = window.innerWidth
+    const doc = document.documentElement.scrollWidth
+    const bar = document.querySelector('[data-testid="site-header-bar"]')
+    const selects = [
+      ...document.querySelectorAll(
+        '[data-testid="archive-category-select"], [data-testid="archive-format-select"]',
+      ),
+    ]
+    const boxes = selects.map((el) => {
+      const rect = el.getBoundingClientRect()
+      return { right: rect.right, id: (el as HTMLElement).dataset.testid ?? 'select' }
+    })
+    const barRight = bar ? bar.getBoundingClientRect().right : 0
+    return { inner, doc, barRight, boxes }
+  })
+  expect(
+    metrics.doc,
+    `document scrollWidth=${metrics.doc} > innerWidth=${metrics.inner}`,
+  ).toBeLessThanOrEqual(metrics.inner + 1)
+  if (metrics.barRight > 0) {
+    expect(metrics.barRight).toBeLessThanOrEqual(metrics.inner + 1)
+  }
+  for (const box of metrics.boxes) {
+    expect(box.right, `${box.id} wychodzi poza viewport`).toBeLessThanOrEqual(metrics.inner + 1)
+  }
+}
+
+export async function assertLayoutWidths(
+  page: Page,
+  options?: { expectNearMaxContainer?: boolean },
+) {
+  const widths = await page.evaluate(() => {
+    const bar = document.querySelector('[data-testid="site-header-bar"]')
+    const main = document.querySelector('main#tresc')
+    const readingHeader = document.querySelector('[data-testid="article-reading-header"]')
+    const readingBody = document.querySelector('[data-testid="article-reading-body"]')
+    if (!bar) return { kind: 'missing' as const, field: 'site-header-bar' }
+    if (!main) return { kind: 'missing' as const, field: 'main#tresc' }
+    const headerBarWidth = bar.getBoundingClientRect().width
+    const mainWidth = main.getBoundingClientRect().width
+    let readingWidth = 0
+    if (readingHeader) readingWidth = readingHeader.getBoundingClientRect().width
+    else if (readingBody) readingWidth = readingBody.getBoundingClientRect().width
     return {
-      headerWidth: headerInner ? headerInner.getBoundingClientRect().width : 0,
-      mainWidth: mainEl ? mainEl.getBoundingClientRect().width : 0,
-      readingWidth: readingCol ? readingCol.getBoundingClientRect().width : 0,
+      kind: 'ok' as const,
+      headerBarWidth,
+      mainWidth,
+      readingWidth,
+      hasArticle: Boolean(readingHeader || readingBody),
     }
   })
+
+  if (widths.kind === 'missing') {
+    throw new Error(`Brak elementu do pomiaru szerokości: ${widths.field}`)
+  }
+
+  expect(widths.headerBarWidth).toBeGreaterThan(0)
+  expect(widths.headerBarWidth).toBeLessThanOrEqual(1216 + 1)
+  expect(widths.mainWidth).toBeGreaterThan(0)
+  expect(widths.mainWidth).toBeLessThanOrEqual(1216 + 1)
+
+  if (options?.expectNearMaxContainer) {
+    expect(widths.headerBarWidth).toBeGreaterThan(1100)
+    expect(widths.mainWidth).toBeGreaterThan(1100)
+  }
+
+  if (widths.hasArticle) {
+    expect(widths.readingWidth).toBeGreaterThan(0)
+    expect(widths.readingWidth).toBeLessThanOrEqual(720 + 1)
+  }
+}
+
+/** @deprecated użyj assertDocumentNoHorizontalOverflow */
+export async function assertNoHorizontalOverflow(page: Page) {
+  await assertDocumentNoHorizontalOverflow(page)
 }
 
 export async function assertTypographyFonts(page: Page) {
@@ -252,6 +428,37 @@ export async function assertTypographyFonts(page: Page) {
   })
   expect(fonts.heading).toContain('playfair')
   expect(fonts.body).toContain('lora')
+}
+
+/** Naciska Tab startując z elementu w pułapce; trapped=true gdy fokus nie trafi w element po pułapce. */
+export async function probeTabTrapBlocksExit(
+  page: Page,
+  options: {
+    trapFocusSelector: string
+    outsideAfterSelector: string
+    tabPresses?: number
+  },
+): Promise<FocusTrapProbeResult> {
+  await page.locator(options.trapFocusSelector).focus()
+  const outsideId = await page.locator(options.outsideAfterSelector).evaluate((el) => el.id)
+  const visitedFocusIds: string[] = []
+  let reachedOutside = false
+  const presses = options.tabPresses ?? 20
+  for (let step = 0; step < presses; step += 1) {
+    await page.keyboard.press('Tab')
+    const activeId = await page.evaluate(() => document.activeElement?.id ?? '(brak-id)')
+    visitedFocusIds.push(activeId)
+    if (activeId === outsideId) reachedOutside = true
+  }
+  return {
+    trapped: !reachedOutside,
+    visitedFocusIds,
+  }
+}
+
+export function assertFocusTrapProbe(result: FocusTrapProbeResult, expectTrapped: boolean) {
+  const gate = gateFromFocusTrapProbe(result)
+  expect(gate.ok).toBe(!expectTrapped)
 }
 
 export function isLargeTextFromCss(fontSizePx: number, fontWeight: number): boolean {

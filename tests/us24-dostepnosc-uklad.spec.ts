@@ -3,26 +3,35 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test'
 import {
   gateFromAxeViolations,
   gateFromContrastSamples,
-  gateFromFocusTrapMarkup,
   us24PositiveSignOff,
 } from '../src/features/accessibility/audit-gate.ts'
-import { prepareCatalogServer } from './helpers/catalog-isolated-server.ts'
+import { gateFromFocusTrapProbe } from '../src/features/accessibility/focus-trap-audit.ts'
+import {
+  prepareCatalogServerFromSpecs,
+  prepareUs24LayoutCatalog,
+  us24ArchivePairCatalogSpecs,
+} from './helpers/catalog-isolated-server.ts'
 import {
   assertContrastSamples,
+  assertDocumentNoHorizontalOverflow,
   assertFocusVisibleOutline,
+  assertFocusTrapProbe,
   assertLandmarks,
-  assertNoHorizontalOverflow,
+  assertLayoutWidths,
   assertTypographyFonts,
   countArchiveGridColumns,
+  countLabGridColumns,
   formatAxeFailures,
-  measureContainerAndReadingWidths,
+  measureContrastForSelector,
   measureIconControlSizes,
+  probeTabTrapBlocksExit,
   readPageTheme,
   runWcagAxeAudit,
   sampleKeyContrastPairs,
   themeInitScript,
   US24_BOUNDARY_WIDTHS,
   US24_PUBLIC_ROUTES,
+  WCAG_1412_STYLES,
   type ThemeMode,
 } from './helpers/us24-accessibility.ts'
 
@@ -201,38 +210,68 @@ test.describe('US24 · Dostępność i układ', () => {
 
   test.describe('AC24-P · N03 kontrast i cele 44×44', () => {
     for (const theme of THEMES) {
-      test(`pomiary kontrastu i kontrolek · ${theme}`, async ({ page }) => {
+      test(`kontrast wielu tras · ${theme}`, async ({ page }) => {
+        await themeInitScript(page, theme)
+        await page.setViewportSize({ width: 1200, height: 900 })
+        await page.goto('/')
+        await expect.poll(() => readPageTheme(page)).toBe(theme)
+        const samples = await sampleKeyContrastPairs(page)
+        expect(samples.length).toBeGreaterThan(8)
+        await assertContrastSamples(samples)
+      })
+
+      test(`cele 44×44 desktop · ${theme}`, async ({ page }) => {
         await themeInitScript(page, theme)
         await page.setViewportSize({ width: 1200, height: 900 })
         await page.goto('/artykuly/publikacja-alfa')
-        const samples = await sampleKeyContrastPairs(page)
-        expect(samples.length).toBeGreaterThan(3)
-        await assertContrastSamples(samples)
-        await measureIconControlSizes(page)
+        await measureIconControlSizes(page, 'desktop')
+      })
+
+      test(`cele 44×44 mobile menu · ${theme}`, async ({ page }) => {
+        await themeInitScript(page, theme)
+        await page.setViewportSize({ width: 390, height: 900 })
+        await page.goto('/artykuly/publikacja-alfa')
+        await measureIconControlSizes(page, 'mobile')
       })
     }
   })
 
   test.describe('AC24-P · N07 typografia i hero', () => {
-    for (const width of [320, 1024] as const) {
-      test(`fonty i hasło hero przy ${width}px`, async ({ page }) => {
-        await page.setViewportSize({ width, height: 900 })
-        await page.goto('/')
-        await assertTypographyFonts(page)
-        const heading = page.getByRole('heading', { level: 1, name: TAGLINE })
-        await expect(heading).toBeVisible()
-        const taglineBox = await heading.boundingBox()
-        const portraitBox = await page.getByTestId('hero-portrait').boundingBox()
-        expect(taglineBox).not.toBeNull()
-        if (portraitBox && taglineBox) {
-          const overlaps =
-            taglineBox.x < portraitBox.x + portraitBox.width &&
-            taglineBox.x + taglineBox.width > portraitBox.x &&
-            taglineBox.y < portraitBox.y + portraitBox.height &&
-            taglineBox.y + taglineBox.height > portraitBox.y
-          expect(overlaps, 'Hasło hero nie nachodzi na portret').toBe(false)
-        }
-      })
+    for (const theme of THEMES) {
+      for (const width of [320, 1024] as const) {
+        test(`fonty i hero · ${theme} · ${width}px`, async ({ page }) => {
+          await themeInitScript(page, theme)
+          await page.setViewportSize({ width, height: 900 })
+          await page.goto('/')
+          await expect.poll(() => readPageTheme(page)).toBe(theme)
+          await assertTypographyFonts(page)
+          const heading = page.getByRole('heading', { level: 1, name: TAGLINE })
+          await expect(heading).toBeVisible()
+          const taglineBox = await heading.boundingBox()
+          const portraitBox = await page.getByTestId('hero-portrait').boundingBox()
+          expect(taglineBox).not.toBeNull()
+          if (portraitBox && taglineBox) {
+            const overlaps =
+              taglineBox.x < portraitBox.x + portraitBox.width &&
+              taglineBox.x + taglineBox.width > portraitBox.x &&
+              taglineBox.y < portraitBox.y + portraitBox.height &&
+              taglineBox.y + taglineBox.height > portraitBox.y
+            expect(overlaps, 'Hasło hero nie nachodzi na portret').toBe(false)
+          }
+        })
+
+        test(`długie tytuły i etykiety · ${theme} · ${width}px`, async ({ page }) => {
+          await themeInitScript(page, theme)
+          await page.setViewportSize({ width, height: 900 })
+          await page.goto('/artykuly/publikacja-alfa')
+          await assertTypographyFonts(page)
+          const title = page.getByTestId('article-reading').getByRole('heading', { level: 1 })
+          await expect(title).toBeVisible()
+          const titleBox = await title.boundingBox()
+          expect(titleBox).not.toBeNull()
+          expect(titleBox!.width).toBeLessThanOrEqual(width + 1)
+        })
+      }
     }
   })
 
@@ -259,27 +298,52 @@ test.describe('US24 · Dostępność i układ', () => {
     test('injected kontrast i pułapka blokują odbiór', async ({ page }) => {
       await page.setContent(`
         <html lang="pl"><body>
-          <p style="color:#cccccc;background:#ffffff;font-size:14px">Tekst kontrolny</p>
-          <div role="dialog" aria-modal="true" tabindex="0"><button>Uwięziony</button></div>
+          <button id="before">Przed</button>
+          <div id="trap">
+            <button id="trap-a">W pułapce A</button>
+            <button id="trap-b">W pułapce B</button>
+          </div>
+          <button id="after">Po pułapce</button>
+          <p id="low-contrast" style="color:#cccccc;background:#ffffff;font-size:14px">Tekst kontrolny</p>
+          <script>
+            const trap = document.getElementById('trap');
+            trap.addEventListener('keydown', (event) => {
+              if (event.key !== 'Tab') return;
+              event.preventDefault();
+              const buttons = trap.querySelectorAll('button');
+              const active = document.activeElement;
+              let index = Array.prototype.indexOf.call(buttons, active);
+              if (index < 0) index = 0;
+              const next = event.shiftKey
+                ? (index <= 0 ? buttons.length - 1 : index - 1)
+                : (index + 1) % buttons.length;
+              buttons[next].focus();
+            });
+          </script>
         </body></html>
       `)
       const axe = await new AxeBuilder({ page }).withTags(['wcag2aa', 'wcag22aa']).analyze()
       const axeGate = gateFromAxeViolations(axe.violations)
       expect(axeGate.ok).toBe(false)
 
-      const contrastGate = gateFromContrastSamples([
-        {
-          label: 'control',
-          ratio: 1.6,
-          requirement: 'normal',
-          foreground: 'rgb(204,204,204)',
-          background: 'rgb(255,255,255)',
-        },
-      ])
+      const measured = await measureContrastForSelector(
+        page,
+        '#low-contrast',
+        'fixture-low-contrast',
+      )
+      expect(measured).not.toBeNull()
+      expect(measured!.ratio).toBeLessThan(4.5)
+      const contrastGate = gateFromContrastSamples([measured!])
       expect(contrastGate.ok).toBe(false)
 
-      const trapGate = gateFromFocusTrapMarkup(await page.content())
+      const trapProbe = await probeTabTrapBlocksExit(page, {
+        trapFocusSelector: '#trap-a',
+        outsideAfterSelector: '#after',
+      })
+      expect(trapProbe.trapped).toBe(true)
+      const trapGate = gateFromFocusTrapProbe(trapProbe)
       expect(trapGate.ok).toBe(false)
+      assertFocusTrapProbe(trapProbe, true)
 
       const signOff = us24PositiveSignOff([axeGate, contrastGate, trapGate])
       expect(signOff.ok).toBe(false)
@@ -287,9 +351,9 @@ test.describe('US24 · Dostępność i układ', () => {
   })
 
   test.describe('AC24-B · N05 układ Q02', () => {
-    test('kolumny archiwum i szerokości kontenera', async ({ page }) => {
-      test.setTimeout(240_000)
-      const server = await prepareCatalogServer(8)
+    test('kolumny archiwum, pary, laboratorium i szerokości', async ({ page }) => {
+      test.setTimeout(360_000)
+      const server = await prepareUs24LayoutCatalog()
       try {
         const expectations: Array<{ width: number; cols: number }> = [
           { width: 320, cols: 1 },
@@ -308,25 +372,37 @@ test.describe('US24 · Dostępność i układ', () => {
           const { maxCols, cssColumns } = await countArchiveGridColumns(page)
           expect(Number(cssColumns), `width=${width} --z-columns`).toBe(cols)
           expect(maxCols, `width=${width} rendered columns`).toBe(cols)
+          await assertLayoutWidths(
+            page,
+            width === 3440 ? { expectNearMaxContainer: true } : undefined,
+          )
+
+          await page.goto(`${server.baseURL}/laboratorium`, { waitUntil: 'networkidle' })
+          const labColCount = await countLabGridColumns(page)
+          expect(labColCount, `Laboratorium width=${width}`).toBeLessThanOrEqual(2)
         }
 
         await page.setViewportSize({ width: 3440, height: 900 })
-        await page.goto(`${server.baseURL}/artykuly/${server.slugs[0]}`)
-        const widths = await measureContainerAndReadingWidths(page)
-        expect(widths.headerWidth).toBeLessThanOrEqual(1216 + 2)
-        expect(widths.readingWidth).toBeLessThanOrEqual(720 + 2)
+        const articleSlug =
+          server.slugs.find((slug) => slug.startsWith('us24-arch-')) ?? server.slugs[0]
+        await page.goto(`${server.baseURL}/artykuly/${articleSlug}`)
+        await assertLayoutWidths(page, { expectNearMaxContainer: true })
+      } finally {
+        await server.cleanup()
+      }
+    })
 
-        await page.setViewportSize({ width: 1024, height: 900 })
-        await page.goto(`${server.baseURL}/laboratorium`)
-        const labGrid = page.locator('.z-lab')
-        if ((await labGrid.count()) > 0) {
-          const labColCount = await labGrid.evaluate((grid) => {
-            const cards = grid.querySelectorAll('[data-testid="article-card"]')
-            const xs = new Set<number>()
-            cards.forEach((card) => xs.add(Math.round(card.getBoundingClientRect().x)))
-            return xs.size
-          })
-          expect(labColCount).toBeLessThanOrEqual(2)
+    test('para kart archiwum — max 2 kolumny (data-count=2)', async ({ page }) => {
+      test.setTimeout(240_000)
+      const server = await prepareCatalogServerFromSpecs(us24ArchivePairCatalogSpecs())
+      try {
+        for (const width of [761, 1024, 1200, 1440] as const) {
+          await page.setViewportSize({ width, height: 900 })
+          await page.goto(`${server.baseURL}/artykuly`, { waitUntil: 'networkidle' })
+          const grid = page.getByTestId('article-card-list')
+          await expect(grid).toHaveAttribute('data-count', '2')
+          const { maxCols } = await countArchiveGridColumns(page)
+          expect(maxCols, `para przy ${width}px`).toBeLessThanOrEqual(2)
         }
       } finally {
         await server.cleanup()
@@ -336,43 +412,31 @@ test.describe('US24 · Dostępność i układ', () => {
     test('brak poziomego przewijania przy 320px', async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 800 })
       await page.goto('/artykuly/publikacja-alfa')
-      await assertNoHorizontalOverflow(page)
+      await assertDocumentNoHorizontalOverflow(page)
     })
   })
 
   test.describe('AC24-B · N04 powiększenie, odstępy i ruch', () => {
-    test('tekst 200% i odstępy 1.4.12 bez poziomego overflow', async ({ page }) => {
+    test('tekst 200% i odstępy 1.4.12 bez overflow dokumentu', async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 800 })
-      await page.goto('/artykuly/publikacja-alfa')
-      await page.addStyleTag({
-        content: `
-          html { font-size: 200% !important; }
-          * {
-            line-height: 1.5 !important;
-            letter-spacing: 0.12em !important;
-            word-spacing: 0.16em !important;
-          }
-          p { margin-bottom: 2em !important; }
-        `,
-      })
-      const mainOverflow = await page.evaluate(() => {
-        const main = document.querySelector('main')
-        return {
-          scrollWidth: main?.scrollWidth ?? 0,
-          clientWidth: main?.clientWidth ?? 0,
-        }
-      })
-      expect(mainOverflow.scrollWidth).toBeLessThanOrEqual(mainOverflow.clientWidth + 2)
-      await expect(page.locator('main')).toBeVisible()
+      for (const route of ['/artykuly', '/artykuly/publikacja-alfa'] as const) {
+        await page.goto(route)
+        await page.addStyleTag({ content: WCAG_1412_STYLES })
+        await assertDocumentNoHorizontalOverflow(page)
+        await expect(page.locator('main')).toBeVisible()
+      }
     })
 
-    test('prefers-reduced-motion: menu i Spotlight działają', async ({ page }) => {
+    test('prefers-reduced-motion: menu, filtry i Spotlight', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.setViewportSize({ width: 390, height: 820 })
       await page.goto('/artykuly')
       await page.getByRole('button', { name: 'Otwórz menu' }).click()
       await expect(page.getByRole('navigation', { name: 'Menu główne' })).toBeVisible()
       await page.keyboard.press('Escape')
+
+      await page.getByTestId('archive-category-select').selectOption('ai')
+      await expect(page.getByTestId('archive-category-select')).toHaveValue('ai')
 
       await page.setViewportSize({ width: 1200, height: 820 })
       const search = page.getByRole('button', { name: 'Otwórz wyszukiwarkę' })
@@ -403,13 +467,40 @@ test.describe('US24 · Dostępność i układ', () => {
       await page.keyboard.press('Escape')
       await expect(page.getByRole('button', { name: 'Otwórz wyszukiwarkę' })).toBeFocused()
     })
+
+    test('Spotlight: fraza i scroll artykułu przy zmianie orientacji', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto('/artykuly/publikacja-alfa')
+      await page.evaluate(() => window.scrollTo(0, 420))
+      const articleScrollPortrait = await page.evaluate(() => window.scrollY)
+      expect(articleScrollPortrait).toBeGreaterThan(100)
+
+      const search = page.getByRole('button', { name: 'Otwórz wyszukiwarkę' })
+      await search.click()
+      const phrase = 'publikacja'
+      await page.getByTestId('spotlight-input').fill(phrase)
+      await page.keyboard.press('Escape')
+      await expect(search).toBeFocused()
+
+      await page.setViewportSize({ width: 844, height: 390 })
+      await search.click()
+      await expect(page.getByTestId('spotlight-input')).toHaveValue(phrase)
+      await page.keyboard.press('Escape')
+
+      const scrollLandscape = await page.evaluate(() => window.scrollY)
+      expect(scrollLandscape).toBeGreaterThan(50)
+
+      await page.setViewportSize({ width: 390, height: 844 })
+      const scrollBack = await page.evaluate(() => window.scrollY)
+      expect(scrollBack).toBeGreaterThan(50)
+    })
   })
 
-  test('macierz szerokości granicznych — brak overflow', async ({ page }) => {
+  test('macierz szerokości granicznych — brak overflow dokumentu', async ({ page }) => {
     for (const width of US24_BOUNDARY_WIDTHS) {
       await page.setViewportSize({ width, height: 900 })
       await page.goto('/')
-      await assertNoHorizontalOverflow(page)
+      await assertDocumentNoHorizontalOverflow(page)
     }
   })
 })

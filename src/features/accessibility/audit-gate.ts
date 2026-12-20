@@ -45,32 +45,6 @@ export function gateFromContrastSamples(
   }
 }
 
-/** Wykrywa prostą pułapkę fokusu: element z tabindex bez możliwego wyjścia Tab. */
-export function detectFocusTrapMarkup(html: string): boolean {
-  const hasTrapContainer =
-    /tabindex\s*=\s*["']?0["']?/i.test(html) &&
-    /aria-modal\s*=\s*["']?true["']?/i.test(html) &&
-    !/data-focus-trap-exit/i.test(html)
-  const hasInertBackground = /inert/i.test(html) && /role\s*=\s*["']?dialog["']?/i.test(html)
-  return hasTrapContainer && !hasInertBackground
-}
-
-export function gateFromFocusTrapMarkup(html: string): AuditGateResult {
-  const trapped = detectFocusTrapMarkup(html)
-  return trapped
-    ? {
-        ok: false,
-        violations: [
-          {
-            source: 'focus-trap',
-            id: 'keyboard-trap',
-            detail: 'Wykryto dialog bez wyjścia z pułapki fokusu (próba kontrolna).',
-          },
-        ],
-      }
-    : { ok: true, violations: [] }
-}
-
 export function mergeAuditGates(...gates: AuditGateResult[]): AuditGateResult {
   const violations = gates.flatMap((gate) => gate.violations)
   return { ok: violations.length === 0, violations }
