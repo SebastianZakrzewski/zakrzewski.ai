@@ -110,10 +110,6 @@
   display: none;
 }
 
-:global(html:not(.js)) .panel {
-  display: none;
-}
-
 .panel {
   display: grid;
   flex: 1 0 100%;

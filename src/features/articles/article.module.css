@@ -118,7 +118,13 @@
   margin: var(--z-space-8) 0 var(--z-space-4);
   font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
   color: var(--z-heading);
-  scroll-margin-top: calc(var(--header-height, 84px) + 1rem);
+  scroll-margin-top: 15rem;
+}
+
+@media (min-width: 1024px) {
+  .body :where(h2, h3) {
+    scroll-margin-top: 6rem;
+  }
 }
 
 .article .body p,

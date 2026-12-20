@@ -1,11 +1,8 @@
 import { notFound } from 'next/navigation'
 import type { ComponentType } from 'react'
 import type { TocEntry } from './extract-mdx-headings.ts'
-import {
-  publicPosts,
-  readingMinutesBySlug,
-  tableOfContentsBySlug,
-} from './generated/content-build.ts'
+import * as contentBuild from './generated/content-build.ts'
+import { publicPosts, readingMinutesBySlug } from './generated/content-build.ts'
 import { publicMdxBySlug } from './generated/public-mdx.ts'
 import { relatedPosts } from './related-posts.ts'
 import { toCard, type PostCard } from './to-card.ts'
@@ -28,8 +25,14 @@ export function listPublicPostCards(): PostCard[] {
   return publicPosts.map((post) => toCard(post, publicReadingMinutes(post.slug)))
 }
 
+function tableOfContentsBySlug(): Record<string, TocEntry[]> {
+  if (!('tableOfContentsBySlug' in contentBuild)) return {}
+  return (contentBuild as { tableOfContentsBySlug: Record<string, TocEntry[]> })
+    .tableOfContentsBySlug
+}
+
 export function getTableOfContents(slug: string): TocEntry[] {
-  return tableOfContentsBySlug[slug] ?? []
+  return tableOfContentsBySlug()[slug] ?? []
 }
 
 export function listRelatedPostCards(slug: string, limit = 2): PostCard[] {
