@@ -13,7 +13,7 @@ export function ThemeToggle() {
   }, [])
 
   function toggleTheme() {
-    const next: ThemePreference = theme === 'dark' ? 'light' : 'dark'
+    const next: ThemePreference = readDocumentTheme() === 'dark' ? 'light' : 'dark'
     setThemeState(next)
     setTheme(next)
   }

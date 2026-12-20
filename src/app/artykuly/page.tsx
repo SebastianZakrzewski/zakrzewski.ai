@@ -7,13 +7,6 @@ export default function ArticlesPage() {
       <h1>Artykuły</h1>
       <ArchiveFilters />
       <p>Archiwum publikacji pojawi się w kolejnych historiach.</p>
-      <p>
-        Ten akapit zostaje w widoku, aby podczas zmiany motywu sprawdzić zachowanie przewijania oraz
-        parametrów adresu listy z aktywnymi filtrami.
-      </p>
-      <p style={{ marginTop: '120vh' }} data-testid="archive-scroll-anchor">
-        Punkt kontrolny przewijania archiwum.
-      </p>
     </main>
   )
 }

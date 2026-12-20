@@ -1,15 +1,14 @@
-import { z } from 'zod'
-
 export const THEME_STORAGE_KEY = 'zakrzewski-theme'
 
-const themePreferenceSchema = z.enum(['light', 'dark'])
+export type ThemePreference = 'light' | 'dark'
 
-export type ThemePreference = z.infer<typeof themePreferenceSchema>
+export function isThemePreference(value: string): value is ThemePreference {
+  return value === 'light' || value === 'dark'
+}
 
 export function parseThemePreference(value: string | null): ThemePreference | null {
   if (value === null) return null
-  const parsed = themePreferenceSchema.safeParse(value)
-  return parsed.success ? parsed.data : null
+  return isThemePreference(value) ? value : null
 }
 
 export function applyTheme(preference: ThemePreference): void {
