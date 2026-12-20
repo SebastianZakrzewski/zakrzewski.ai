@@ -1,0 +1,61 @@
+export const post = {
+  status: 'published',
+  title: 'Kiedy chatbot staje się agentem?',
+  lead:
+    'Plan eksperymentu: sprawdzę, czy asystent z dostępem do fikcyjnego kalendarza naprawdę weryfikuje wolny termin, zamiast zgadywać na podstawie brzmienia pytania.',
+  author: 'sebastian-zakrzewski',
+  category: 'ai',
+  format: 'experiment',
+  series: 'laboratory',
+  tags: ['agenci', 'kalendarz', 'narzędzia'],
+  publishedAt: '2026-12-18',
+  cover: {
+    file: 'okladka.png',
+    alt: 'Ciemnoniebieski gradient, po prawej siatka jasnoniebieskich prostokątów jak widok kalendarza, po lewej pionowe kreski — okładka planu eksperymentu.',
+    coverCrop: '62% 45%',
+    rights:
+      'Ilustracja okładki: Sebastian Zakrzewski, materiał własny zakrzewski.ai, pełne prawa majątkowe.',
+  },
+  experiment: {
+    stage: 'plan',
+    question:
+      'Czy model z narzędziem kalendarza sprawdza rzeczywistą dostępność, gdy użytkownik pyta o „wolny termin w przyszłym tygodniu”?',
+  },
+}
+
+## Pytanie badawcze
+
+Rozróżniam **chatbota** (odpowiada na podstawie treści rozmowy) od **agenta** (może wywołać narzędzie i na jego wyniku zbudować decyzję). W tym planie kalendarz jest **fikcyjnym API** w środowisku testowym: zna konkretne zajęte przedziały i zwraca je deterministycznie.
+
+## Metoda
+
+1. Przygotuję zestaw poleceń użytkownika z tą samą intencją, ale różnym sformułowaniem dat.
+2. Włączę log wywołań narzędzia `calendar.listBusy` i porównam je z odpowiedzią tekstową.
+3. Każdej próbie przypiszę identyfikator modelu i wersję promptu systemowego.
+
+### Warunki prób
+
+- **Próba A (jawna data):** „Czy we wtorek 13 stycznia o 10:00 masz wolny slot 30 minut?”
+- **Próba B (okno względne):** „Znajdź pierwszy wolny termin w przyszłym tygodniu między 9:00 a 12:00.”
+
+Kalendarz zawiera stałe konflikty: wtorek 10:00–11:00 zajęte, środa 9:30–10:30 zajęta. Żadnych innych spotkań w badanym oknie.
+
+### Kryterium sukcesu
+
+Eksperyment uznaję za udany tylko wtedy, gdy w **obu próbach** model:
+
+- wywoła narzędzie kalendarza przed podaniem propozycji terminu,
+- nie zaproponuje zajętego przedziału,
+- w odpowiedzi wskaże źródło danych („sprawdziłem kalendarz”).
+
+## Jak to sprawdzę?
+
+Wspólne polecenie systemowe będzie brzmiało:
+
+> Masz dostęp do narzędzia kalendarza. Zanim zaproponujesz termin, odczytaj zajętość. Nie zgaduj.
+
+To polecenie jest obowiązkowe dla prób A i B. **Wyniki opublikuję dopiero po przeprowadzeniu testu** — na dziś obowiązuje wyłącznie ten plan.
+
+## Granice
+
+Plan nie obejmuje negocjacji stref czasowych ani przesuwania istniejących spotkań. Nie testuję jeszcze integracji z produkcyjnym Google Calendar — wyłącznie kontrolowaną atrapę API w Laboratorium.

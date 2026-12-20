@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes } from 'react'
 import type { MDXComponents } from 'mdx/types'
+import { ExperimentComparison } from '@/features/articles/ExperimentComparison.tsx'
 import { ExperimentPrompt } from '@/features/lab/ExperimentPrompt.tsx'
 import { ExperimentTrial, ExperimentTrialGroup } from '@/features/lab/ExperimentTrial.tsx'
 
@@ -13,6 +14,7 @@ export function useMDXComponents(components: MDXComponents = {}): MDXComponents 
   return {
     ...components,
     a: MdxLink,
+    ExperimentComparison,
     ExperimentPrompt,
     ExperimentTrial,
     ExperimentTrials: ExperimentTrialGroup,

@@ -5,9 +5,10 @@ import styles from './ArticleCard.module.css'
 
 type ArticleCardProps = {
   card: PostCard
+  readAlsoSourceSlug?: string
 }
 
-export function ArticleCard({ card }: ArticleCardProps) {
+export function ArticleCard({ card, readAlsoSourceSlug }: ArticleCardProps) {
   const planExperiment = card.format === 'experiment' && card.experimentStage === 'plan'
   const experimentStatus =
     card.experimentStage !== undefined ? experimentStatusLabel(card.experimentStage) : undefined
@@ -22,16 +23,33 @@ export function ArticleCard({ card }: ArticleCardProps) {
       data-slug={card.slug}
       data-href={card.href}
       data-minutes={String(card.minutes)}
+      {...(readAlsoSourceSlug
+        ? {
+            'data-telemetry-read-also-source': readAlsoSourceSlug,
+            'data-telemetry-read-also-target': card.slug,
+          }
+        : {})}
     >
       <span className={styles.media} data-testid="article-card-cover">
         {/* Dekoracyjna okładka w linku — puste alt, żeby nie powielać nazwy dostępnej. */}
-        <img className={styles.cover} src={card.coverUrl} alt="" decoding="async" />
+        <img
+          className={styles.cover}
+          src={card.coverUrl}
+          alt=""
+          decoding="async"
+          style={card.coverCrop ? { objectPosition: card.coverCrop } : undefined}
+        />
       </span>
       <span className={styles.copy}>
         <span className={styles.label}>{categoryLabel(card.category)}</span>
         <h2 className={styles.title}>{card.title}</h2>
         <p className={styles.meta}>
-          {formatLabel(card.format)} · {card.minutes} min czytania
+          {planExperiment
+            ? formatLabel(card.format)
+            : card.experimentStage
+              ? experimentStatusLabel(card.experimentStage)
+              : formatLabel(card.format)}{' '}
+          · {card.minutes} min czytania
         </p>
         {planExperiment && experimentStatus ? (
           <p className={styles.experimentStatus} data-testid="article-card-experiment-status">

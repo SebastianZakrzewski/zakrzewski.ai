@@ -40,11 +40,22 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     id: 'sekcja-5',
     title: 'Wyszukiwarka lokalna',
     paragraphs: [
-      'Wyszukiwarka Spotlight pobiera do przeglądarki indeks opublikowanych materiałów i przeszukuje go lokalnie. Treść wpisywanej frazy nie jest wysyłana do zewnętrznej analityki w wersji MVP.',
+      'Wyszukiwarka Spotlight pobiera do przeglądarki indeks opublikowanych materiałów i przeszukuje go lokalnie. Treść wpisywanej frazy ani pojedyncze naciśnięcia klawiszy nie są zapisywane w pomiarach ani logach serwisu.',
+      'Wysłane jest wyłącznie zbiorcze zdarzenie search_outcome z informacją, czy wybrano wynik lub czy nie było trafień, bez treści zapytania.',
     ],
   },
   {
     id: 'sekcja-6',
+    title: 'Pomiary bez plików cookie',
+    paragraphs: [
+      'Serwis korzysta z pierwszoplanowego beacona (POST /api/telemetry). Każde zaakceptowane zdarzenie trafia do strukturalnego logu serwera (JSON w stdout hostingu) w postaci zbiorczej, bez plików cookie i bez identyfikatorów pozwalających śledzić osobę między wizytami. Identyfikator wydania (releaseId) jest dołączany wyłącznie po stronie serwera z konfiguracji środowiska.',
+      'Tymczasowo, wyłącznie w danej karcie przeglądarki i w sessionStorage, zapisywany jest krótkotrwały (ok. 15 s) kontekst przejścia z sekcji „Czytaj także”, aby rozróżnić potwierdzoną nawigację od samego kliknięcia. Te dane nie trafiają do plików cookie ani do profilowania.',
+      'Rejestrowane nazwy zdarzeń to m.in.: view_post, related_open (co najwyżej jedno potwierdzone przejście na odsłonę z rekomendacjami), author_open, contact_click (zamiar e-mail — bez potwierdzenia wysłania wiadomości), search_outcome (bez treści frazy) oraz web_vital (LCP, CLS, INP po interakcji) z pageType i deviceType (mobile lub desktop).',
+      'Zdarzenia nie zawierają pełnych adresów URL z parametrami zapytania, surowych fraz wyszukiwania, treści wiadomości ani danych pozwalających bezpośrednio zidentyfikować czytelnika. Logi hostingu przechowujemy zbiorczo przez 12 miesięcy, po czym są usuwane lub dalej agregowane.',
+    ],
+  },
+  {
+    id: 'sekcja-7',
     title: 'Prawa i kontakt',
     paragraphs: [
       'Masz prawo poprosić o informację o przetwarzaniu danych, sprostowanie, usunięcie lub ograniczenie przetwarzania, jeśli dotyczy to przetwarzania Twoich danych osobowych. Możesz złożyć sprzeciw wobec przetwarzania oraz skorzystać ze skargi do Prezesa UODO.',

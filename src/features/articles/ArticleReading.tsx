@@ -14,6 +14,8 @@ import { ArticleSources } from './ArticleSources.tsx'
 import { experimentStatusLabel } from '@/features/lab/experiment-labels.ts'
 import { ArticleTableOfContents } from './ArticleTableOfContents.tsx'
 import { articleTopicLabel } from './article-topic-label.ts'
+import { ArticleExperimentNarrative } from './ArticleExperimentNarrative.tsx'
+import { ArticleExperimentSummary } from './ArticleExperimentSummary.tsx'
 import { createArticleMdxComponents } from './create-article-mdx-components.tsx'
 import { formatPostDate } from './format-post-date.ts'
 import styles from './article.module.css'
@@ -68,6 +70,7 @@ export function ArticleReading({
             {minutes} min czytania
           </span>
         </p>
+        {post.experiment ? <ArticleExperimentSummary experiment={post.experiment} /> : null}
         <h1 className={styles.title}>{post.title}</h1>
         {post.experiment?.question ? (
           <p className={styles.researchQuestion} data-testid="article-research-question">
@@ -82,7 +85,7 @@ export function ArticleReading({
         ) : null}
         <div className={styles.byline} data-testid="article-byline">
           <div className={styles.bylineMain}>
-            <Link className={styles.authorLink} href="/o-mnie">
+            <Link className={styles.authorLink} href="/o-mnie" data-telemetry-author="from-article">
               <AuthorPortrait
                 testId="article-author-portrait"
                 className={styles.authorPortrait}
@@ -113,7 +116,13 @@ export function ArticleReading({
         </div>
       </header>
 
-      <ArticleCover slug={slug} file={post.cover.file} alt={post.cover.alt} src={coverSrc} />
+      <ArticleCover
+        slug={slug}
+        file={post.cover.file}
+        alt={post.cover.alt}
+        src={coverSrc}
+        coverCrop={post.cover.coverCrop}
+      />
 
       <ArticleTableOfContents entries={toc} />
 
@@ -121,9 +130,13 @@ export function ArticleReading({
         <Content components={mdxComponents} />
       </div>
 
+      {post.experiment?.stage === 'results' ? (
+        <ArticleExperimentNarrative experiment={post.experiment} />
+      ) : null}
+
       <ArticleSources sources={post.sources} />
 
-      <ArticleReadAlso cards={readAlso} />
+      <ArticleReadAlso sourceSlug={slug} cards={readAlso} />
     </article>
   )
 }

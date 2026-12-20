@@ -29,7 +29,11 @@ export function ContactEmail({ email }: ContactEmailProps) {
 
   return (
     <p className={styles.contactRow} data-testid="about-contact-email">
-      <a className={styles.contactMailto} href={authorMailtoHref(email)}>
+      <a
+        className={styles.contactMailto}
+        href={authorMailtoHref(email)}
+        data-telemetry-contact="email"
+      >
         {email}
       </a>
       <button

@@ -1,5 +1,13 @@
 {
-  "publicSlugs": [],
-  "assetHashes": {},
-  "searchIndexHash": "5072e8bcd131"
+  "publicSlugs": [
+    "ile-kosztuje-jedna-odpowiedz-ai",
+    "kiedy-chatbot-staje-sie-agentem",
+    "czy-maszyna-wie-co-mowi"
+  ],
+  "assetHashes": {
+    "ile-kosztuje-jedna-odpowiedz-ai": "b062d0444672",
+    "kiedy-chatbot-staje-sie-agentem": "5130ede660ea",
+    "czy-maszyna-wie-co-mowi": "64008e95acb6"
+  },
+  "searchIndexHash": "358abc05fec7"
 }
