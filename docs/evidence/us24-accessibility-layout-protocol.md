@@ -1,6 +1,6 @@
 # US24 · Dostępność i układ — protokół N01–N08
 
-**Identyfikator:** SEL-250 · **Sprint:** S4 · **Data protokołu:** 2026-12-20 · **Gałąź:** `cursor/us24-accessibility-layout-7f7a` · **Commit:** `39ee04f`
+**Identyfikator:** SEL-250 · **Sprint:** S4 · **Data protokołu:** 2026-12-20 · **Gałąź:** `cursor/us24-accessibility-layout-7f7a` · **Commit:** `3f64020`
 
 ## Zakres i środowisko
 
