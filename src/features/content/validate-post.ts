@@ -45,6 +45,8 @@ function ruleFromZodIssue(issue: { code: string; path: PropertyKey[]; message: s
   if (field === 'category') return 'kategoria musi być jedną z wartości ai, technology, business'
   if (field === 'format') return 'format musi być jednym z dozwolonych formatów publikacji'
   if (field === 'series') return 'seria może przyjąć wyłącznie wartość laboratory'
+  if (field === 'experiment.question') return 'eksperyment wymaga pytania badawczego'
+  if (field === 'experiment.stage') return 'eksperyment wymaga etapu plan lub results'
   if (field === 'publishedAt' || field === 'updatedAt')
     return 'data musi być kalendarzowa w formacie YYYY-MM-DD'
   if (field === 'cover.file') return 'okładka wymaga nazwy pliku w katalogu wpisu'
@@ -224,17 +226,29 @@ export function validatePost(options: ValidatePostOptions): {
       issues.push(
         contentIssue(file, 'experiment', 'eksperyment wymaga pytania i etapu plan lub results'),
       )
-    } else if (metadata.experiment.stage === 'results' && metadata.publishedAt) {
-      issues.push(
-        ...validateExperimentResultsDates(
-          file,
-          metadata.publishedAt,
-          metadata.updatedAt,
-          metadata.experiment.resultsDate,
-          today,
-        ),
-      )
-      issues.push(...validateExperimentResultsBody(source, file))
+    } else {
+      if (!metadata.experiment.question?.trim()) {
+        issues.push(
+          contentIssue(file, 'experiment.question', 'eksperyment wymaga pytania badawczego'),
+        )
+      }
+      if (!metadata.experiment.stage) {
+        issues.push(
+          contentIssue(file, 'experiment.stage', 'eksperyment wymaga etapu plan lub results'),
+        )
+      }
+      if (metadata.experiment.stage === 'results' && metadata.publishedAt) {
+        issues.push(
+          ...validateExperimentResultsDates(
+            file,
+            metadata.publishedAt,
+            metadata.updatedAt,
+            metadata.experiment.resultsDate,
+            today,
+          ),
+        )
+        issues.push(...validateExperimentResultsBody(source, file))
+      }
     }
   } else if (metadata.experiment) {
     issues.push(
