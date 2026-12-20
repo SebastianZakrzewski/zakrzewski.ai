@@ -1,9 +1,13 @@
 {
   "publicSlugs": [
-    "plan-eksperymentu-us19"
+    "ile-kosztuje-jedna-odpowiedz-ai",
+    "kiedy-chatbot-staje-sie-agentem",
+    "czy-maszyna-wie-co-mowi"
   ],
   "assetHashes": {
-    "plan-eksperymentu-us19": "fcc76637ab99"
+    "ile-kosztuje-jedna-odpowiedz-ai": "b062d0444672",
+    "kiedy-chatbot-staje-sie-agentem": "5130ede660ea",
+    "czy-maszyna-wie-co-mowi": "64008e95acb6"
   },
-  "searchIndexHash": "f879f6730054"
+  "searchIndexHash": "358abc05fec7"
 }
