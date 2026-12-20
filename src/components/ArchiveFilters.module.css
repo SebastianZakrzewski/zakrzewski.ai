@@ -1,0 +1,43 @@
+.filters {
+  display: grid;
+  gap: var(--z-space-4);
+  margin-block-end: var(--z-space-8);
+}
+
+.filters label {
+  display: grid;
+  gap: var(--z-space-2);
+  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  color: var(--z-heading);
+}
+
+.select {
+  min-height: var(--z-control-height);
+  padding: var(--z-space-2) var(--z-space-4);
+  border: var(--z-line-width) solid var(--z-border);
+  background: var(--z-field);
+  color: var(--z-text);
+  font: var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+}
+
+.status {
+  color: var(--z-muted);
+  font-size: var(--z-size-meta);
+}
+
+.fallback {
+  color: var(--z-link);
+  font-weight: var(--z-weight-bold);
+}
+
+.fallback:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
