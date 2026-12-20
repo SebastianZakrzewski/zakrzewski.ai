@@ -31,7 +31,11 @@ export function ArchiveListing({
   const moreHref = buildArchiveHref(category, format, nextVisibleGridCount(visibleCount, gridTotal))
 
   return (
-    <div className={styles.archive} data-testid="archive-listing">
+    <div
+      className={styles.archive}
+      data-testid="archive-listing"
+      data-archive-visible-grid={String(visibleCount)}
+    >
       {sections.featured ? (
         <div className={styles.featured} data-testid="archive-featured">
           <ArticleCard card={sections.featured} />
