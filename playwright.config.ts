@@ -6,24 +6,48 @@ const previewToken = process.env.PREVIEW_ACCESS_TOKEN ?? 'playwright-preview-tok
 const processEnvWithoutAppEnv = { ...process.env }
 delete processEnvWithoutAppEnv.APP_ENV
 
+const sharedUse = {
+  javaScriptEnabled: false,
+  launchOptions: { executablePath: process.env.CHROMIUM_PATH },
+} as const
+
+const contentEnv = {
+  CONTENT_TODAY: '2026-12-20',
+  PREVIEW_ACCESS_TOKEN: previewToken,
+}
+
 export default defineConfig({
   testDir: 'tests',
   testMatch: '**/*.spec.ts',
   workers: 1,
-  use: {
-    baseURL,
-    javaScriptEnabled: false,
-    launchOptions: { executablePath: process.env.CHROMIUM_PATH },
-  },
-  webServer: {
-    command: 'npm run start -- --hostname 127.0.0.1 --port 3199',
-    url: baseURL,
-    env: {
-      ...processEnvWithoutAppEnv,
-      SITE_URL: baseURL,
-      CONTENT_TODAY: '2026-12-20',
-      CONTENT_POSTS_DIR: 'tests/fixtures/t05-posts',
-      PREVIEW_ACCESS_TOKEN: previewToken,
+  projects: [
+    {
+      name: 'release',
+      testIgnore: '**/us18-*.spec.ts',
+      use: {
+        ...sharedUse,
+        baseURL,
+      },
+      webServer: {
+        command: 'npm run start -- --hostname 127.0.0.1 --port 3199',
+        url: baseURL,
+        reuseExistingServer: false,
+        env: {
+          ...processEnvWithoutAppEnv,
+          ...contentEnv,
+          SITE_URL: baseURL,
+          CONTENT_POSTS_DIR: 'tests/fixtures/t05-posts',
+        },
+      },
     },
-  },
+    {
+      name: 'us18',
+      dependencies: ['release'],
+      testMatch: '**/us18-*.spec.ts',
+      use: {
+        ...sharedUse,
+        baseURL: 'http://127.0.0.1:3201',
+      },
+    },
+  ],
 })
