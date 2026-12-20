@@ -1,0 +1,147 @@
+{
+  "calibratedAt": "2026-12-20T06:09:11.041Z",
+  "note": "Zaktualizowano flagą --update-baseline / US25_UPDATE_BASELINE=1",
+  "coldSummary": [
+    {
+      "profile": "mobile",
+      "route": "/",
+      "medianLcpMs": 268,
+      "medianCls": 0.0011770013486505073,
+      "medianTransferKiB": 272.908203125
+    },
+    {
+      "profile": "mobile",
+      "route": "/artykuly",
+      "medianLcpMs": 280,
+      "medianCls": 0.12415754028574603,
+      "medianTransferKiB": 296.533203125
+    },
+    {
+      "profile": "mobile",
+      "route": "/artykuly/publikacja-alfa",
+      "medianLcpMs": 284,
+      "medianCls": 0.039159034140615875,
+      "medianTransferKiB": 274.9091796875
+    },
+    {
+      "profile": "mobile",
+      "route": "/laboratorium",
+      "medianLcpMs": 260,
+      "medianCls": 0.016664561931196115,
+      "medianTransferKiB": 266.78515625
+    },
+    {
+      "profile": "desktop",
+      "route": "/",
+      "medianLcpMs": 64,
+      "medianCls": 0.0014987559317129631,
+      "medianTransferKiB": 304.625
+    },
+    {
+      "profile": "desktop",
+      "route": "/artykuly",
+      "medianLcpMs": 68,
+      "medianCls": 0.0015613853925540125,
+      "medianTransferKiB": 308.3349609375
+    },
+    {
+      "profile": "desktop",
+      "route": "/artykuly/publikacja-alfa",
+      "medianLcpMs": 64,
+      "medianCls": 0.0014979875819830248,
+      "medianTransferKiB": 308.1328125
+    },
+    {
+      "profile": "desktop",
+      "route": "/laboratorium",
+      "medianLcpMs": 68,
+      "medianCls": 0.0013861973138503088,
+      "medianTransferKiB": 304.5791015625
+    }
+  ],
+  "scaleRows": [
+    {
+      "publicPostCount": 3,
+      "uniquePublicSlugs": 3,
+      "indexSlugCount": 3,
+      "sitemapArticleSlugCount": 3,
+      "slugsConsistent": true,
+      "sampleHref": "/artykuly/publikacja-gamma",
+      "contentBuildMs": 33,
+      "searchIndexSizeKiB": 1.36,
+      "spotlightFetchMs": 21.979,
+      "spotlightParseMs": 0.017,
+      "spotlightQueryToHitsMs": 0.322,
+      "spotlightTimeToResultsMs": 22.317,
+      "searchHitCount": 2,
+      "searchIndexHash": "1cd790659551",
+      "searchIndexPublicPath": "/search/index.1cd790659551.json"
+    },
+    {
+      "publicPostCount": 50,
+      "uniquePublicSlugs": 50,
+      "indexSlugCount": 50,
+      "sitemapArticleSlugCount": 50,
+      "slugsConsistent": true,
+      "sampleHref": "/artykuly/skala-0028",
+      "contentBuildMs": 112,
+      "searchIndexSizeKiB": 34.03,
+      "spotlightFetchMs": 9.093,
+      "spotlightParseMs": 0.1,
+      "spotlightQueryToHitsMs": 0.322,
+      "spotlightTimeToResultsMs": 9.515,
+      "searchHitCount": 50,
+      "searchIndexHash": "da464464b9f1",
+      "searchIndexPublicPath": "/search/index.da464464b9f1.json"
+    },
+    {
+      "publicPostCount": 500,
+      "uniquePublicSlugs": 500,
+      "indexSlugCount": 500,
+      "sitemapArticleSlugCount": 500,
+      "slugsConsistent": true,
+      "sampleHref": "/artykuly/skala-0028",
+      "contentBuildMs": 797,
+      "searchIndexSizeKiB": 342.71,
+      "spotlightFetchMs": 6.068,
+      "spotlightParseMs": 0.438,
+      "spotlightQueryToHitsMs": 1.439,
+      "spotlightTimeToResultsMs": 7.945,
+      "searchHitCount": 500,
+      "searchIndexHash": "13263fafe918",
+      "searchIndexPublicPath": "/search/index.13263fafe918.json"
+    }
+  ],
+  "measurementProfiles": [
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "cpuThrottleRate": 4,
+      "network": {
+        "id": "mobile-slow-4g",
+        "label": "mobilny · ~1,5 Mb/s down, 40 ms RTT",
+        "downloadThroughput": 196608,
+        "uploadThroughput": 96000,
+        "latency": 40
+      }
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1200,
+        "height": 900
+      },
+      "cpuThrottleRate": 1,
+      "network": {
+        "id": "desktop-broadband",
+        "label": "desktop · 20 Mb/s down, 5 ms RTT",
+        "downloadThroughput": 2621440,
+        "uploadThroughput": 1310720,
+        "latency": 5
+      }
+    }
+  ]
+}

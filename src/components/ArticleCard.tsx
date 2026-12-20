@@ -1,5 +1,6 @@
 import { categoryLabel, formatLabel } from '@/features/content/post-labels.ts'
 import type { PostCard } from '@/features/content/to-card.ts'
+import { experimentLinkLabel, experimentStatusLabel } from '@/features/lab/experiment-labels.ts'
 import styles from './ArticleCard.module.css'
 
 type ArticleCardProps = {
@@ -7,6 +8,12 @@ type ArticleCardProps = {
 }
 
 export function ArticleCard({ card }: ArticleCardProps) {
+  const planExperiment = card.format === 'experiment' && card.experimentStage === 'plan'
+  const experimentStatus =
+    card.experimentStage !== undefined ? experimentStatusLabel(card.experimentStage) : undefined
+  const experimentCta =
+    card.experimentStage !== undefined ? experimentLinkLabel(card.experimentStage) : undefined
+
   return (
     <a
       className={styles.card}
@@ -32,7 +39,22 @@ export function ArticleCard({ card }: ArticleCardProps) {
         <p className={styles.meta}>
           {formatLabel(card.format)} · {card.minutes} min czytania
         </p>
+        {planExperiment && experimentStatus ? (
+          <p className={styles.experimentStatus} data-testid="article-card-experiment-status">
+            {experimentStatus}
+          </p>
+        ) : null}
+        {card.experimentQuestion ? (
+          <p className={styles.experimentQuestion} data-testid="article-card-research-question">
+            {card.experimentQuestion}
+          </p>
+        ) : null}
         <p className={styles.lead}>{card.lead}</p>
+        {planExperiment && experimentCta ? (
+          <p className={styles.experimentCta} data-testid="article-card-experiment-cta">
+            {experimentCta}
+          </p>
+        ) : null}
       </span>
     </a>
   )

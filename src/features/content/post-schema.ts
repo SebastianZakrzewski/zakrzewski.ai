@@ -34,8 +34,8 @@ const sourceSchema = z
 
 const experimentSchema = z
   .object({
-    stage: z.enum(EXPERIMENT_STAGES),
-    question: nonEmpty,
+    stage: z.enum(EXPERIMENT_STAGES).optional(),
+    question: z.string().trim().optional(),
   })
   .strict()
 

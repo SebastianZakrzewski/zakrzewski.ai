@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-12-20T06:09:10.962Z",
+  "rows": [
+    {
+      "publicPostCount": 3,
+      "uniquePublicSlugs": 3,
+      "indexSlugCount": 3,
+      "sitemapArticleSlugCount": 3,
+      "slugsConsistent": true,
+      "sampleHref": "/artykuly/publikacja-gamma",
+      "contentBuildMs": 33,
+      "searchIndexSizeKiB": 1.36,
+      "spotlightFetchMs": 21.979,
+      "spotlightParseMs": 0.017,
+      "spotlightQueryToHitsMs": 0.322,
+      "spotlightTimeToResultsMs": 22.317,
+      "searchHitCount": 2,
+      "searchIndexHash": "1cd790659551",
+      "searchIndexPublicPath": "/search/index.1cd790659551.json"
+    },
+    {
+      "publicPostCount": 50,
+      "uniquePublicSlugs": 50,
+      "indexSlugCount": 50,
+      "sitemapArticleSlugCount": 50,
+      "slugsConsistent": true,
+      "sampleHref": "/artykuly/skala-0028",
+      "contentBuildMs": 112,
+      "searchIndexSizeKiB": 34.03,
+      "spotlightFetchMs": 9.093,
+      "spotlightParseMs": 0.1,
+      "spotlightQueryToHitsMs": 0.322,
+      "spotlightTimeToResultsMs": 9.515,
+      "searchHitCount": 50,
+      "searchIndexHash": "da464464b9f1",
+      "searchIndexPublicPath": "/search/index.da464464b9f1.json"
+    },
+    {
+      "publicPostCount": 500,
+      "uniquePublicSlugs": 500,
+      "indexSlugCount": 500,
+      "sitemapArticleSlugCount": 500,
+      "slugsConsistent": true,
+      "sampleHref": "/artykuly/skala-0028",
+      "contentBuildMs": 797,
+      "searchIndexSizeKiB": 342.71,
+      "spotlightFetchMs": 6.068,
+      "spotlightParseMs": 0.438,
+      "spotlightQueryToHitsMs": 1.439,
+      "spotlightTimeToResultsMs": 7.945,
+      "searchHitCount": 500,
+      "searchIndexHash": "13263fafe918",
+      "searchIndexPublicPath": "/search/index.13263fafe918.json"
+    }
+  ]
+}
