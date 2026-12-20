@@ -15,6 +15,7 @@ playwright-report/
 tests/fixtures/us25-perf-posts/*
 !tests/fixtures/us25-perf-posts/.gitkeep
 ops/us30-drill-journal.json
+ops/us29-*-drill-report*.json
 .DS_Store
 *.pem
 *.key
