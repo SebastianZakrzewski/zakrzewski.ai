@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { searchIndexPublicPath } from '../features/content/generated/content-build.ts'
+import { listPublicPostSlugs } from '../features/content/public-posts.server.ts'
 import { SiteNav } from './SiteNav'
 import styles from './SiteHeader.module.css'
 
@@ -12,7 +14,7 @@ export function SiteHeader() {
         <Link className={styles.logo} href="/">
           zakrzewski<span>.ai</span>
         </Link>
-        <SiteNav />
+        <SiteNav searchIndexPath={searchIndexPublicPath} catalogOrder={listPublicPostSlugs()} />
       </div>
     </header>
   )

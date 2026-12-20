@@ -24,7 +24,7 @@ const CARD_FIXTURES = [
   },
   {
     slug: 'publikacja-alfa',
-    title: 'Pierwsza publikacja testowa',
+    title: 'Pierwsza publikacja wyjatekxspotlight8731',
     category: 'ai' as const,
     format: 'explainer' as const,
   },

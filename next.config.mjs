@@ -1,18 +1,17 @@
 import createMDX from '@next/mdx'
+import { buildSecurityHeaders } from './scripts/security-headers.mjs'
 
 const withMDX = createMDX({})
+
 export default withMDX({
   poweredByHeader: false,
   devIndicators: false,
   async headers() {
+    const securityHeaders = buildSecurityHeaders()
     return [
       {
         source: '/:path*',
-        headers: [
-          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
-          { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-        ],
+        headers: securityHeaders,
       },
     ]
   },
