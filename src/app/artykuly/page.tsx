@@ -1,4 +1,3 @@
-import { Suspense } from 'react'
 import { filterPostCards } from '@/features/content/filter-post-cards.ts'
 import { listPublicPostCards } from '@/features/content/public-posts.server.ts'
 import { ArchiveListing } from '@/features/archive/ArchiveListing.tsx'
@@ -33,13 +32,12 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
       ) : filtered.length === 0 ? (
         <p className={archiveStyles.empty}>Brak publikacji dla tych filtrów.</p>
       ) : (
-        <Suspense fallback={<p className={archiveStyles.empty}>Ładowanie listy…</p>}>
-          <ArchiveListing
-            cards={filtered}
-            categoryParam={categoryParam}
-            formatParam={formatParam}
-          />
-        </Suspense>
+        <ArchiveListing
+          key={`${categoryParam}|${formatParam}`}
+          cards={filtered}
+          categoryParam={categoryParam}
+          formatParam={formatParam}
+        />
       )}
     </main>
   )

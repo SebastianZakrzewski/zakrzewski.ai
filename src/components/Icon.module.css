@@ -3,3 +3,9 @@
   height: var(--z-icon-size);
   flex: none;
 }
+
+.iconSmall {
+  width: var(--z-icon-small);
+  height: var(--z-icon-small);
+  flex: none;
+}

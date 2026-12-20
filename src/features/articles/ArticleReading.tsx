@@ -1,13 +1,18 @@
 import type { ComponentType } from 'react'
 import Link from 'next/link'
 import { AuthorPortrait } from '@/components/AuthorPortrait.tsx'
+import type { TocEntry } from '@/features/content/extract-mdx-headings.ts'
 import { publicCoverUrl } from '@/features/content/public-cover-url.ts'
 import { postHref } from '@/features/content/post-href.ts'
 import type { ValidatedPublishedPost } from '@/features/content/post-schema.ts'
+import type { PostCard } from '@/features/content/to-card.ts'
 import { ArticleCover } from './ArticleCover.tsx'
+import { ArticleReadAlso } from './ArticleReadAlso.tsx'
 import { ArticleSources } from './ArticleSources.tsx'
 import { experimentStatusLabel } from '@/features/lab/experiment-labels.ts'
+import { ArticleTableOfContents } from './ArticleTableOfContents.tsx'
 import { articleTopicLabel } from './article-topic-label.ts'
+import { createArticleMdxComponents } from './create-article-mdx-components.tsx'
 import { formatPostDate } from './format-post-date.ts'
 import styles from './article.module.css'
 
@@ -17,10 +22,21 @@ type ArticleReadingProps = {
   slug: string
   post: ValidatedPublishedPost
   minutes: number
-  Content: ComponentType
+  toc: TocEntry[]
+  readAlso: PostCard[]
+  // MDX default export przyjmuje mapowanie komponentów nagłówków.
+  Content: ComponentType<{ components?: Record<string, unknown> }>
 }
 
-export function ArticleReading({ slug, post, minutes, Content }: ArticleReadingProps) {
+export function ArticleReading({
+  slug,
+  post,
+  minutes,
+  toc,
+  readAlso,
+  Content,
+}: ArticleReadingProps) {
+  const mdxComponents = createArticleMdxComponents(toc)
   const coverSrc = publicCoverUrl(slug, post.cover.file)
   const publishedLabel = formatPostDate(post.publishedAt)
   const updatedLabel = post.updatedAt ? formatPostDate(post.updatedAt) : undefined
@@ -93,11 +109,15 @@ export function ArticleReading({ slug, post, minutes, Content }: ArticleReadingP
 
       <ArticleCover slug={slug} file={post.cover.file} alt={post.cover.alt} src={coverSrc} />
 
+      <ArticleTableOfContents entries={toc} />
+
       <div className={styles.body}>
-        <Content />
+        <Content components={mdxComponents} />
       </div>
 
       <ArticleSources sources={post.sources} />
+
+      <ArticleReadAlso cards={readAlso} />
     </article>
   )
 }

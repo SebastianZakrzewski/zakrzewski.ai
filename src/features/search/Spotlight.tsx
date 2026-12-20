@@ -7,7 +7,9 @@ import { postHref } from '../content/post-href.ts'
 import type { SearchIndexPayload } from '../content/search-index.ts'
 import { fetchSearchIndex } from './fetch-search-index.ts'
 import { handleSpotlightTabKey } from './spotlight-focus-trap.ts'
+import { shouldApplySpotlightIndexResponse, spotlightIndexPhase } from './spotlight-index-phase.ts'
 import { spotlightOptionId } from './spotlight-option-id.ts'
+import { spotlightStatusText } from './spotlight-status-text.ts'
 import { searchIndexRecords, type SearchIndexHit } from './query-search-index.ts'
 import styles from './Spotlight.module.css'
 
@@ -19,6 +21,8 @@ const FORMAT_LABELS: Record<string, string> = {
   essay: 'Esej',
 }
 
+const SKELETON_ROW_COUNT = 4
+
 export type SpotlightProps = {
   open: boolean
   onClose: () => void
@@ -26,8 +30,6 @@ export type SpotlightProps = {
   catalogOrder: string[]
   triggerRef: RefObject<HTMLButtonElement | null>
 }
-
-type LoadState = 'idle' | 'loading' | 'ready' | 'error'
 
 export function Spotlight({
   open,
@@ -41,13 +43,23 @@ export function Spotlight({
   const listboxId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
+  const openRef = useRef(open)
+  const queryRef = useRef('')
   const [query, setQuery] = useState('')
-  const [loadState, setLoadState] = useState<LoadState>('idle')
+  const [fetching, setFetching] = useState(false)
+  const [indexError, setIndexError] = useState(false)
   const [payload, setPayload] = useState<SearchIndexPayload | null>(null)
   const [hits, setHits] = useState<SearchIndexHit[]>([])
   const [activeIndex, setActiveIndex] = useState(0)
   const scrollSnapshot = useRef({ x: 0, y: 0 })
   const loadRequestId = useRef(0)
+
+  const phase = spotlightIndexPhase({
+    open,
+    fetching,
+    hasPayload: payload !== null,
+    hasError: indexError,
+  })
 
   const applyQuery = useCallback(
     (indexPayload: SearchIndexPayload, phrase: string) => {
@@ -59,23 +71,47 @@ export function Spotlight({
 
   const loadIndex = useCallback(async (): Promise<SearchIndexPayload | null> => {
     const requestId = ++loadRequestId.current
-    setLoadState('loading')
+    setIndexError(false)
+    setFetching(true)
     try {
       const nextPayload = await fetchSearchIndex(searchIndexPath)
-      if (requestId !== loadRequestId.current) return null
+      if (
+        !shouldApplySpotlightIndexResponse({
+          requestId,
+          activeRequestId: loadRequestId.current,
+          panelOpen: openRef.current,
+        })
+      ) {
+        return null
+      }
       setPayload(nextPayload)
-      setLoadState('ready')
+      setIndexError(false)
+      setFetching(false)
       return nextPayload
     } catch {
-      if (requestId !== loadRequestId.current) return null
-      setLoadState('error')
-      setPayload(null)
-      setHits([])
+      if (
+        !shouldApplySpotlightIndexResponse({
+          requestId,
+          activeRequestId: loadRequestId.current,
+          panelOpen: openRef.current,
+        })
+      ) {
+        return null
+      }
+      setIndexError(true)
+      setFetching(false)
+      setPayload((current) => {
+        if (current === null) {
+          setHits([])
+        }
+        return current
+      })
       return null
     }
   }, [searchIndexPath])
 
   const handleClose = useCallback(() => {
+    loadRequestId.current += 1
     onClose()
     window.scrollTo(scrollSnapshot.current.x, scrollSnapshot.current.y)
     const trigger = triggerRef.current
@@ -84,6 +120,19 @@ export function Spotlight({
     }
   }, [onClose, triggerRef])
 
+  const clearQuery = useCallback(() => {
+    setQuery('')
+    queueMicrotask(() => inputRef.current?.focus())
+  }, [])
+
+  const handleIndexRetry = useCallback(() => {
+    void loadIndex().then((loaded) => {
+      if (!loaded) return
+      applyQuery(loaded, queryRef.current)
+      queueMicrotask(() => inputRef.current?.focus())
+    })
+  }, [applyQuery, loadIndex])
+
   const navigateToActiveHit = useCallback(() => {
     const hit = hits[activeIndex]
     if (!hit) return
@@ -91,9 +140,12 @@ export function Spotlight({
     void router.push(postHref(hit.slug))
   }, [activeIndex, hits, onClose, router])
 
+  openRef.current = open
+  queryRef.current = query
+
   useEffect(() => {
     if (!open) {
-      setLoadState('idle')
+      setFetching(false)
       return
     }
     scrollSnapshot.current = { x: window.scrollX, y: window.scrollY }
@@ -102,9 +154,16 @@ export function Spotlight({
   }, [loadIndex, open])
 
   useEffect(() => {
-    if (!open || loadState !== 'ready' || !payload) return
+    if (!open || phase !== 'ready' || !payload) return
     applyQuery(payload, query)
-  }, [applyQuery, loadState, open, payload, query])
+  }, [applyQuery, open, payload, phase, query])
+
+  useEffect(() => {
+    setActiveIndex((index) => {
+      if (hits.length === 0) return 0
+      return Math.min(Math.max(index, 0), hits.length - 1)
+    })
+  }, [hits])
 
   useEffect(() => {
     if (!open || hits.length === 0) return
@@ -160,23 +219,24 @@ export function Spotlight({
   if (!open) return null
 
   const trimmed = query.trim()
-  const showSuggestions = loadState === 'ready' && !trimmed
-  const statusText =
-    loadState === 'loading'
-      ? 'Ładowanie publikacji…'
-      : loadState === 'error'
-        ? ''
-        : showSuggestions
-          ? 'Proponowane lektury'
-          : trimmed
-            ? `${hits.length} wyników`
-            : ''
+  const showSuggestions = phase === 'ready' && !trimmed
+  const showInitialSkeleton = phase === 'initialLoad'
+  const showRefreshing = phase === 'refreshing'
+  const showIndexError = indexError
+  const statusText = spotlightStatusText({
+    phase,
+    trimmedQuery: trimmed,
+    hitCount: hits.length,
+    showSuggestions,
+  })
 
   const activeHit = hits[activeIndex]
   const activeDescendantId =
-    activeHit && loadState === 'ready' && hits.length > 0
+    activeHit && phase === 'ready' && hits.length > 0
       ? spotlightOptionId(listboxId, activeHit.slug)
       : undefined
+
+  const resultsBusy = phase === 'initialLoad' || phase === 'refreshing'
 
   return (
     <div className={styles.backdrop} onClick={handleClose}>
@@ -187,6 +247,7 @@ export function Spotlight({
         aria-modal="true"
         aria-labelledby={titleId}
         data-testid="spotlight-dialog"
+        data-phase={phase}
         onClick={(event) => event.stopPropagation()}
       >
         <div className={styles.headerRow}>
@@ -224,22 +285,25 @@ export function Spotlight({
           {statusText}
         </div>
 
-        {loadState === 'error' ? (
+        {showIndexError ? (
           <div className={styles.alert} role="alert" data-testid="spotlight-error">
             <p>Nie udało się pobrać publikacji.</p>
             <div className={styles.alertActions}>
               <button
                 className={styles.linkButton}
                 type="button"
-                onClick={() => {
-                  void loadIndex().then((loaded) => {
-                    if (loaded) applyQuery(loaded, query)
-                  })
-                }}
+                data-testid="spotlight-retry"
+                disabled={fetching}
+                onClick={handleIndexRetry}
               >
                 Spróbuj ponownie
               </button>
-              <Link className={styles.linkButton} href="/artykuly" onClick={handleClose}>
+              <Link
+                className={styles.linkButton}
+                href="/artykuly"
+                data-testid="spotlight-archive-link"
+                onClick={handleClose}
+              >
                 Przejdź do archiwum
               </Link>
             </div>
@@ -252,52 +316,87 @@ export function Spotlight({
           data-testid="spotlight-results"
           role="listbox"
           aria-label="Wyniki wyszukiwania"
-          aria-busy={loadState === 'loading' ? 'true' : undefined}
+          aria-busy={resultsBusy ? 'true' : undefined}
         >
           {showSuggestions ? (
             <li role="presentation">
               <p className={styles.sectionTitle}>Proponowane lektury</p>
             </li>
           ) : null}
-          {loadState === 'ready' && trimmed && hits.length === 0 ? (
-            <li role="presentation">
-              <p>Brak wyników. Spróbuj innego hasła lub sprawdź pisownię.</p>
+
+          {showInitialSkeleton ? (
+            <li role="presentation" aria-hidden="true" data-testid="spotlight-skeleton">
+              {Array.from({ length: SKELETON_ROW_COUNT }, (_, index) => (
+                <div key={index} className={styles.skeletonRow}>
+                  <span className={styles.skeletonThumb} />
+                  <span className={styles.skeletonTextBlock}>
+                    <span className={styles.skeletonLine} />
+                    <span className={styles.skeletonLineShort} />
+                  </span>
+                </div>
+              ))}
             </li>
           ) : null}
-          {hits.map((hit, index) => {
-            const optionId = spotlightOptionId(listboxId, hit.slug)
-            return (
-              <li
-                key={hit.slug}
-                id={optionId}
-                role="option"
-                aria-selected={index === activeIndex}
-                className={styles.resultRow}
-                data-slug={hit.slug}
-                data-active={index === activeIndex ? 'true' : undefined}
-              >
-                <Link
-                  className={styles.resultLink}
-                  href={postHref(hit.slug)}
-                  tabIndex={-1}
-                  onClick={() => onClose()}
+
+          {phase === 'ready' && trimmed && hits.length === 0 ? (
+            <li role="presentation" data-testid="spotlight-empty">
+              <p>Brak wyników. Spróbuj innego hasła lub sprawdź pisownię.</p>
+              <div className={styles.emptyActions}>
+                <button
+                  className={styles.linkButton}
+                  type="button"
+                  data-testid="spotlight-clear-query"
+                  onClick={clearQuery}
                 >
-                  {hit.cover ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img className={styles.resultThumb} src={hit.cover} alt="" />
-                  ) : (
-                    <span className={styles.resultThumb} aria-hidden="true" />
-                  )}
-                  <span>
-                    <span>{hit.title}</span>
-                    <span className={styles.resultMeta}>
-                      {formatLabel(hit.label)} · {hit.minutes} min
-                    </span>
-                  </span>
+                  Wyczyść frazę
+                </button>
+                <Link
+                  className={styles.linkButton}
+                  href="/artykuly"
+                  data-testid="spotlight-empty-archive-link"
+                  onClick={handleClose}
+                >
+                  Przejdź do archiwum
                 </Link>
-              </li>
-            )
-          })}
+              </div>
+            </li>
+          ) : null}
+
+          {(showRefreshing || phase === 'ready') &&
+            hits.map((hit, index) => {
+              const optionId = spotlightOptionId(listboxId, hit.slug)
+              return (
+                <li
+                  key={hit.slug}
+                  id={optionId}
+                  role="option"
+                  aria-selected={index === activeIndex ? 'true' : 'false'}
+                  className={styles.resultRow}
+                  data-slug={hit.slug}
+                  data-active={index === activeIndex ? 'true' : undefined}
+                >
+                  <Link
+                    className={styles.resultLink}
+                    href={postHref(hit.slug)}
+                    tabIndex={-1}
+                    onClick={() => onClose()}
+                  >
+                    {hit.cover ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img className={styles.resultThumb} src={hit.cover} alt="" />
+                    ) : (
+                      <span className={styles.resultThumb} aria-hidden="true" />
+                    )}
+                    <span>
+                      <span>{hit.title}</span>
+                      <span className={styles.resultMeta}>
+                        {formatLabel(hit.label)} · {hit.minutes} min
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
         </ul>
       </div>
     </div>
