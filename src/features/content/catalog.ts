@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { join, relative, resolve } from 'node:path'
+import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
+import { isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { ContentValidationError, contentIssue, type ContentIssue } from './content-error.ts'
 import type { ValidatedPublishedPost, ValidatedPost } from './post-schema.ts'
 import { validatePost } from './validate-post.ts'
@@ -27,6 +27,16 @@ function displayPath(cwd: string, absolutePath: string): string {
   return relativePath && !relativePath.startsWith('..') ? relativePath : absolutePath
 }
 
+function isInside(parent: string, child: string): boolean {
+  const pathFromParent = relative(parent, child)
+  return (
+    pathFromParent === '' ||
+    (!pathFromParent.startsWith(`..${sep}`) &&
+      pathFromParent !== '..' &&
+      !isAbsolute(pathFromParent))
+  )
+}
+
 export function assertUniqueSlugs(entries: Array<{ slug: string; file: string }>): ContentIssue[] {
   const seen = new Map<string, string>()
   const issues: ContentIssue[] = []
@@ -49,6 +59,15 @@ export function loadContentCatalog(options: CatalogOptions = {}): ContentCatalog
   const issues: ContentIssue[] = []
   const posts: ValidatedPost[] = []
 
+  let realPostsDir: string
+  try {
+    realPostsDir = realpathSync(postsDir)
+  } catch {
+    throw new ContentValidationError([
+      contentIssue(displayPath(cwd, postsDir), 'posts', 'katalog wpisów musi być dostępny'),
+    ])
+  }
+
   let names: string[] = []
   try {
     names = readdirSync(postsDir)
@@ -63,6 +82,25 @@ export function loadContentCatalog(options: CatalogOptions = {}): ContentCatalog
   for (const name of names) {
     if (name === '.gitkeep' || name.startsWith('.')) continue
     const postDir = join(postsDir, name)
+    let realPostDir: string
+    try {
+      realPostDir = realpathSync(postDir)
+    } catch {
+      issues.push(
+        contentIssue(displayPath(cwd, postDir), 'slug', 'katalog wpisu musi być dostępny'),
+      )
+      continue
+    }
+    if (!isInside(realPostsDir, realPostDir)) {
+      issues.push(
+        contentIssue(
+          displayPath(cwd, postDir),
+          'slug',
+          'katalog wpisu musi pozostać wewnątrz content/posts',
+        ),
+      )
+      continue
+    }
     if (!statSync(postDir).isDirectory()) {
       issues.push(
         contentIssue(

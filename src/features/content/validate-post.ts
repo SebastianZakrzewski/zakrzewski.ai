@@ -9,7 +9,7 @@ import {
   postMetadataSchema,
   type ValidatedPost,
 } from './post-schema.ts'
-import { scanMdxImports } from './scan-mdx-imports.ts'
+import { foreignImportIssue, isLocalModuleSpecifier, scanMdxImports } from './scan-mdx-imports.ts'
 
 export type ValidatePostOptions = {
   slug: string
@@ -87,8 +87,8 @@ function checkCoverFile(postDir: string, coverFile: string, file: string): Conte
 }
 
 function checkImportSpecifier(postDir: string, specifier: string, file: string): ContentIssue[] {
-  if (!specifier.startsWith('./') && !specifier.startsWith('../')) {
-    return [contentIssue(file, 'import', 'dozwolone są wyłącznie lokalne importy z katalogu wpisu')]
+  if (!isLocalModuleSpecifier(specifier)) {
+    return [foreignImportIssue(file)]
   }
   const resolved = resolve(postDir, specifier)
   if (!isInside(postDir, resolved)) {
@@ -137,7 +137,7 @@ export function validatePost(options: ValidatePostOptions): {
   const parsed = parsePostDeclaration(source, file)
   if ('issues' in parsed) return { issues: [...issues, ...parsed.issues] }
 
-  if ('status' in parsed.data && parsed.data.status !== undefined) {
+  if (Object.hasOwn(parsed.data, 'status') && parsed.data.status !== undefined) {
     if (
       typeof parsed.data.status !== 'string' ||
       !POST_STATUSES.includes(parsed.data.status as 'draft' | 'published')
@@ -156,7 +156,7 @@ export function validatePost(options: ValidatePostOptions): {
   }
 
   const metadata = schemaResult.data
-  const status = metadata.status ?? 'draft'
+  const status = Object.hasOwn(metadata, 'status') ? (metadata.status ?? 'draft') : 'draft'
 
   if (metadata.tags && !uniqueStrings(metadata.tags)) {
     issues.push(contentIssue(file, 'tags', 'tagi muszą być unikalne'))

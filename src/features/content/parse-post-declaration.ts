@@ -164,10 +164,16 @@ function extractInitializer(source: string, valueStart: number): string | undefi
   return source.slice(start, state.i)
 }
 
+const FORBIDDEN_METADATA_KEYS = new Set(['__proto__', 'prototype', 'constructor'])
+
 function propertyName(name: ts.PropertyName): string | undefined {
   if (ts.isIdentifier(name) || ts.isStringLiteral(name) || ts.isNumericLiteral(name))
     return name.text
   return undefined
+}
+
+function assertAllowedMetadataKey(key: string): void {
+  if (FORBIDDEN_METADATA_KEYS.has(key)) throw new Error('forbidden-key')
 }
 
 function literalFromNode(node: ts.Expression): unknown {
@@ -190,11 +196,12 @@ function literalFromNode(node: ts.Expression): unknown {
     })
   }
   if (ts.isObjectLiteralExpression(node)) {
-    const result: Record<string, unknown> = {}
+    const result = Object.create(null) as Record<string, unknown>
     for (const property of node.properties) {
       if (!ts.isPropertyAssignment(property)) throw new Error('literal')
       const key = propertyName(property.name)
       if (!key) throw new Error('literal')
+      assertAllowedMetadataKey(key)
       result[key] = literalFromNode(property.initializer)
     }
     return result
@@ -241,7 +248,18 @@ export function parsePostDeclaration(
       return { issues: [contentIssue(file, 'post', 'metadane muszą być literałem obiektu')] }
     }
     return { data: data as Record<string, unknown> }
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message === 'forbidden-key') {
+      return {
+        issues: [
+          contentIssue(
+            file,
+            'post',
+            'metadane nie mogą zawierać kluczy __proto__, prototype ani constructor',
+          ),
+        ],
+      }
+    }
     return {
       issues: [
         contentIssue(

@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { ContentValidationError } from '../src/features/content/content-error.ts'
 import {
   assertUniqueSlugs,
@@ -12,6 +12,19 @@ import {
 
 const TODAY = '2026-12-20'
 const SECRET = 'TAJNY-SZKIC-ZNACZNIK-US01'
+const tempDirs: string[] = []
+
+afterEach(() => {
+  for (const dir of tempDirs) {
+    rmSync(dir, { recursive: true, force: true })
+  }
+  tempDirs.length = 0
+})
+
+function trackTempDir(dir: string): string {
+  tempDirs.push(dir)
+  return dir
+}
 
 function publishedSource(overrides: Record<string, string> = {}): string {
   const fields = {
@@ -47,7 +60,15 @@ function writePost(
 }
 
 function tempPosts(): string {
-  return mkdtempSync(join(tmpdir(), 'us01-posts-'))
+  return trackTempDir(mkdtempSync(join(tmpdir(), 'us01-posts-')))
+}
+
+function withImportPreamble(preamble: string): string {
+  return `${preamble}\n${publishedSource()}`
+}
+
+function withModuleSnippetBeforeMarkdown(snippet: string): string {
+  return publishedSource().replace('\n\n## Treść', `\n${snippet}\n\n## Treść`)
 }
 
 function issueText(error: unknown): string {
@@ -163,6 +184,33 @@ describe('US01 walidacja wpisu', () => {
     }
   })
 
+  it('odrzuca __proto__ w metadanych i nie publikuje wpisu przez dziedziczenie statusu', () => {
+    const postsDir = tempPosts()
+    writePost(
+      postsDir,
+      'proto-pollution',
+      `export const post = {
+  "__proto__": { status: "published" },
+  title: "Bez własnego statusu",
+}
+
+## Treść
+
+${SECRET}
+`,
+      false,
+    )
+    try {
+      loadContentCatalog({ postsDir, today: TODAY, cwd: postsDir })
+      throw new Error('oczekiwano błędu')
+    } catch (error) {
+      const text = issueText(error)
+      expect(text).toContain('proto-pollution/index.mdx')
+      expect(text).toContain('__proto__, prototype ani constructor')
+      expect(text).not.toContain(SECRET)
+    }
+  })
+
   it('odrzuca wyliczane metadane i nie wykonuje MDX', () => {
     const postsDir = tempPosts()
     writePost(
@@ -177,6 +225,63 @@ describe('US01 walidacja wpisu', () => {
       const text = issueText(error)
       expect(text).toContain('pole post')
       expect(text).toContain('literały danych')
+      expect(text).not.toContain(SECRET)
+    }
+  })
+})
+
+describe('US01 skan importów MDX (regresja bezpieczeństwa)', () => {
+  it.each([
+    ['import wieloliniowy', 'import {\n  readFileSync\n} from "node:fs"'],
+    ['komentarz na końcu importu', 'import fs from "node:fs" // foreign'],
+    ['brak spacji po from', 'import fs from"node:fs"'],
+    ['nowa linia po import', 'import\nfs from "node:fs"'],
+    ['export from zewnętrznego modułu', 'export { readFileSync } from "node:fs"'],
+  ])('%s', (_label, preamble) => {
+    const postsDir = tempPosts()
+    writePost(postsDir, 'obcy-import-ast', withImportPreamble(preamble))
+    try {
+      loadContentCatalog({ postsDir, today: TODAY, cwd: postsDir })
+      throw new Error('oczekiwano błędu')
+    } catch (error) {
+      const text = issueText(error)
+      expect(text).toContain('obcy-import-ast/index.mdx')
+      expect(text).toContain('pole import')
+      expect(text).not.toContain(SECRET)
+    }
+  })
+
+  it.each([
+    ['dynamiczny import()', 'void import("node:fs")'],
+    ['require()', 'const fs = require("node:fs")'],
+  ])('odrzuca %s', (_label, snippet) => {
+    const postsDir = tempPosts()
+    writePost(postsDir, 'zakazany-import', withModuleSnippetBeforeMarkdown(snippet))
+    try {
+      loadContentCatalog({ postsDir, today: TODAY, cwd: postsDir })
+      throw new Error('oczekiwano błędu')
+    } catch (error) {
+      const text = issueText(error)
+      expect(text).toContain('zakazany-import/index.mdx')
+      expect(text).toContain('pole import')
+      expect(text).not.toContain(SECRET)
+    }
+  })
+})
+
+describe('US01 catalog hardening', () => {
+  it('odrzuca katalog wpisu wskazujący poza content/posts przez symlink', () => {
+    const postsDir = tempPosts()
+    const outsideDir = trackTempDir(mkdtempSync(join(tmpdir(), 'us01-outside-')))
+    writePost(outsideDir, 'ukryty', publishedSource())
+    symlinkSync(join(outsideDir, 'ukryty'), join(postsDir, 'ukryty'))
+    try {
+      loadContentCatalog({ postsDir, today: TODAY, cwd: postsDir })
+      throw new Error('oczekiwano błędu')
+    } catch (error) {
+      const text = issueText(error)
+      expect(text).toContain('ukryty')
+      expect(text).toContain('content/posts')
       expect(text).not.toContain(SECRET)
     }
   })
