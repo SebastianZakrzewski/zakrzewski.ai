@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from './Icon'
 import { isNavActive, NAV_ITEMS } from './nav-items'
-import { Spotlight } from './Spotlight'
+import { Spotlight } from '../features/search/Spotlight'
 import { ThemeToggle } from './ThemeToggle'
 import styles from './SiteHeader.module.css'
 

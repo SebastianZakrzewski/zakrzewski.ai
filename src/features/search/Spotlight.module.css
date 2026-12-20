@@ -23,6 +23,7 @@
 }
 
 .headerRow {
+  flex: none;
   display: flex;
   align-items: center;
   gap: var(--z-space-3);
@@ -70,12 +71,14 @@
 }
 
 .statusRegion {
+  flex: none;
   min-height: 1.4em;
   font: var(--z-weight-regular) var(--z-control-size) / 1.4 var(--z-font-body);
   color: var(--z-muted, var(--z-heading));
 }
 
 .alert {
+  flex: none;
   padding: var(--z-space-3);
   border: var(--z-line-width) solid var(--z-rule);
   border-radius: var(--z-radius-md, 6px);
@@ -103,10 +106,12 @@
 
 .resultsPanel {
   flex: 1;
+  min-height: 0;
   overflow: auto;
   margin: 0;
   padding: 0;
   list-style: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 .sectionTitle {
