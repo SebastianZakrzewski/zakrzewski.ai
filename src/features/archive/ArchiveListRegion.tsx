@@ -7,7 +7,11 @@ import { ArchiveActiveFilters } from './ArchiveActiveFilters.tsx'
 import { ArchiveListing } from './ArchiveListing.tsx'
 import { ArchiveReturnCoordinator } from './ArchiveReturnCoordinator.tsx'
 import { ArchiveSkeleton } from './ArchiveSkeleton.tsx'
-import { archiveListPhase, shouldApplyArchiveListResponse } from './archive-list-phase.ts'
+import {
+  archiveListPhase,
+  isArchiveServerPayloadSettled,
+  shouldApplyArchiveListResponse,
+} from './archive-list-phase.ts'
 import { archiveStatusText } from './archive-status-text.ts'
 import { parseVisibleGridParam, splitArchiveSections } from './archive-layout.ts'
 import { parseArchiveFilterParams } from './parse-archive-filters.ts'
@@ -43,6 +47,7 @@ function ArchiveListRegionPanel({
   )
   const filterKey = archiveListFilterKey(categoryParam, formatParam)
   const serverFilterKey = archiveListFilterKey(serverCategoryParam, serverFormatParam)
+  const serverPayloadSettled = isArchiveServerPayloadSettled(serverFilterKey, filterKey)
 
   const [displayCards, setDisplayCards] = useState(() =>
     initialArchiveDisplayCards(filterKey, serverCards),
@@ -51,17 +56,13 @@ function ArchiveListRegionPanel({
   const [fetching, setFetching] = useState(false)
   const [fetchError, setFetchError] = useState(false)
   const [announceSuccess, setAnnounceSuccess] = useState(false)
-  const [hasClientPayload, setHasClientPayload] = useState(
-    serverFilterKey === filterKey && serverCards.length > 0,
-  )
+  const [hasClientPayload, setHasClientPayload] = useState(serverPayloadSettled)
 
   const requestId = useRef(0)
   const abortRef = useRef<AbortController | null>(null)
   const displayCountRef = useRef(displayCards.length)
-  const settledFilterKey = useRef(
-    serverFilterKey === filterKey && serverCards.length > 0 ? filterKey : '',
-  )
-  const skipMountFetch = useRef(serverFilterKey === filterKey && serverCards.length > 0)
+  const settledFilterKey = useRef(serverPayloadSettled ? filterKey : '')
+  const skipMountFetch = useRef(serverPayloadSettled)
   const pendingErrorRetry = useRef(false)
   const [retryGeneration, setRetryGeneration] = useState(0)
 

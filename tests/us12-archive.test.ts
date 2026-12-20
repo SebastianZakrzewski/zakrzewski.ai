@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   archiveListPhase,
+  isArchiveServerPayloadSettled,
   shouldApplyArchiveListResponse,
 } from '../src/features/archive/archive-list-phase.ts'
 import { archiveStatusText } from '../src/features/archive/archive-status-text.ts'
@@ -46,6 +47,11 @@ describe('US12 · Pusta lista i odświeżanie', () => {
         awaitingFirstPayload: true,
       }),
     ).toBe('error')
+  })
+
+  it('SSR: isArchiveServerPayloadSettled obejmuje pustą listę przy zgodnych filtrach', () => {
+    expect(isArchiveServerPayloadSettled('business|experiment', 'business|experiment')).toBe(true)
+    expect(isArchiveServerPayloadSettled('ai|', 'business|experiment')).toBe(false)
   })
 
   it('AC12-B: shouldApplyArchiveListResponse odrzuca starszą odpowiedź i inny filtr', () => {

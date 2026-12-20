@@ -16,6 +16,14 @@ export function archiveListPhase(input: {
   return 'idle'
 }
 
+/** SSR przekazał listę dla bieżących parametrów URL (również pustą). */
+export function isArchiveServerPayloadSettled(
+  serverFilterKey: string,
+  clientFilterKey: string,
+): boolean {
+  return serverFilterKey === clientFilterKey
+}
+
 /** Odrzuć odpowiedź po nowszym żądaniu lub zmianie filtrów (AC12-B). */
 export function shouldApplyArchiveListResponse(input: {
   requestId: number

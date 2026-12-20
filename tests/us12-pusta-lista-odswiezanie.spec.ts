@@ -289,6 +289,27 @@ function ac12BorderSpecs(): PostSpec[] {
 }
 
 test.describe('US12 · Pusta lista i odświeżanie', () => {
+  test('SSR: pusty filtr zawiera komunikat bez JavaScript', async ({ browser }) => {
+    test.setTimeout(180_000)
+    const server = await prepareServer(ac12PositiveSpecs())
+    try {
+      const context = await browser.newContext({
+        javaScriptEnabled: false,
+        viewport: desktop,
+      })
+      const page = await context.newPage()
+      await page.goto(`${server.baseURL}/artykuly?kategoria=business&format=experiment`, {
+        waitUntil: 'domcontentloaded',
+      })
+      const html = await page.content()
+      expect(html).toContain('Brak publikacji dla tych filtrów.')
+      expect(html).toContain('data-testid="archive-filtered-empty"')
+      await context.close()
+    } finally {
+      await server.cleanup()
+    }
+  })
+
   test('AC12-P: brak wspólnych wyników — wyczyść filtry przywraca wyróżnienie i liczbę', async ({
     page,
   }) => {
@@ -380,14 +401,10 @@ test.describe('US12 · Pusta lista i odświeżanie', () => {
       await waitForArchiveReady(page)
 
       const region = page.getByTestId('archive-list-region')
-      await expect(region).toHaveAttribute('data-phase', 'initialLoad')
-      await expect(page.getByTestId('archive-skeleton')).toBeVisible()
-
-      const businessGate = gates.get('business|experiment')?.[0]
-      businessGate?.release()
       await expect(region).toHaveAttribute('data-phase', 'ready')
       await expect(page.getByTestId('archive-filtered-empty')).toBeVisible()
       await expect(page.getByTestId('archive-skeleton')).toHaveCount(0)
+      expect(gates.get('business|experiment') ?? []).toHaveLength(0)
 
       await page.unroute('**/api/archive/list**')
       await page.route('**/api/archive/list**', async (route) => {
