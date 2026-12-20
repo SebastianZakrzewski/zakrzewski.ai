@@ -56,7 +56,7 @@ export function ArticleReading({
       data-href={postHref(slug)}
       data-testid="article-reading"
     >
-      <header className={styles.header}>
+      <header className={styles.header} data-testid="article-reading-header">
         <p className={styles.eyebrow}>
           <span className={styles.topic}>{articleTopicLabel(post)}</span>
           {experimentStageLabel ? (
@@ -126,7 +126,7 @@ export function ArticleReading({
 
       <ArticleTableOfContents entries={toc} />
 
-      <div className={styles.body}>
+      <div className={styles.body} data-testid="article-reading-body">
         <Content components={mdxComponents} />
       </div>
 

@@ -2,22 +2,34 @@
   display: grid;
   gap: var(--z-space-4);
   margin-block-end: var(--z-space-8);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .controls {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   gap: var(--z-space-4);
+  width: 100%;
+  min-width: 0;
 }
 
 .filters label {
   display: grid;
   gap: var(--z-space-2);
+  min-width: 0;
+  max-width: 100%;
   font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
   color: var(--z-heading);
 }
 
 .select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: var(--z-control-height);
   padding: var(--z-space-2) var(--z-space-4);
   border: var(--z-line-width) solid var(--z-border);

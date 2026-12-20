@@ -24,7 +24,7 @@
 }
 
 .bar {
-  width: min(var(--z-width), var(--z-container-max));
+  width: min(var(--z-width), var(--z-container-max), 100%);
   margin-inline: auto;
   display: flex;
   flex-wrap: wrap;
@@ -32,15 +32,18 @@
   justify-content: space-between;
   gap: var(--z-space-2) var(--z-space-4);
   min-height: calc(var(--z-icon-target) + var(--z-space-4));
+  min-width: 0;
   padding-block: var(--z-space-2);
 }
 
 .logo {
-  flex: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
   font: var(--z-weight-bold) var(--z-size-logo) / var(--z-leading-logo) var(--z-font-display);
   color: var(--z-heading);
   text-decoration: none;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .logo span {

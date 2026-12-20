@@ -10,7 +10,7 @@ export function SiteHeader() {
       <a className={styles.skip} href="#tresc">
         Przejdź do treści
       </a>
-      <div className={styles.bar}>
+      <div className={styles.bar} data-testid="site-header-bar">
         <Link className={styles.logo} href="/">
           zakrzewski<span>.ai</span>
         </Link>
