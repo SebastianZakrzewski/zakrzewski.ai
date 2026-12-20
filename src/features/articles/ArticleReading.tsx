@@ -11,6 +11,7 @@ import { ArticleShare } from './ArticleShare.tsx'
 import { ArticleCover } from './ArticleCover.tsx'
 import { ArticleReadAlso } from './ArticleReadAlso.tsx'
 import { ArticleSources } from './ArticleSources.tsx'
+import { experimentStatusLabel } from '@/features/lab/experiment-labels.ts'
 import { ArticleTableOfContents } from './ArticleTableOfContents.tsx'
 import { articleTopicLabel } from './article-topic-label.ts'
 import { createArticleMdxComponents } from './create-article-mdx-components.tsx'
@@ -42,6 +43,9 @@ export function ArticleReading({
   const shareUrl = absoluteUrl(postHref(slug))
   const publishedLabel = formatPostDate(post.publishedAt)
   const updatedLabel = post.updatedAt ? formatPostDate(post.updatedAt) : undefined
+  const experimentPlan = post.format === 'experiment' && post.experiment?.stage === 'plan'
+  const experimentStageLabel =
+    post.experiment?.stage !== undefined ? experimentStatusLabel(post.experiment.stage) : undefined
 
   return (
     <article
@@ -53,17 +57,37 @@ export function ArticleReading({
       <header className={styles.header}>
         <p className={styles.eyebrow}>
           <span className={styles.topic}>{articleTopicLabel(post)}</span>
+          {experimentStageLabel ? (
+            <>
+              <span aria-hidden="true"> · </span>
+              <span data-testid="article-experiment-status">{experimentStageLabel}</span>
+            </>
+          ) : null}
           <span aria-hidden="true"> · </span>
           <span data-testid="article-reading-minutes" data-minutes={String(minutes)}>
             {minutes} min czytania
           </span>
         </p>
         <h1 className={styles.title}>{post.title}</h1>
+        {post.experiment?.question ? (
+          <p className={styles.researchQuestion} data-testid="article-research-question">
+            {post.experiment.question}
+          </p>
+        ) : null}
         <p className={styles.lead}>{post.lead}</p>
+        {experimentPlan ? (
+          <p className={styles.planNote} data-testid="article-plan-note">
+            Ten opis to plan badania — wyniki powstaną dopiero po przeprowadzeniu prób.
+          </p>
+        ) : null}
         <div className={styles.byline} data-testid="article-byline">
           <div className={styles.bylineMain}>
             <Link className={styles.authorLink} href="/o-mnie">
-              <AuthorPortrait testId="article-author-portrait" className={styles.authorPortrait} />
+              <AuthorPortrait
+                testId="article-author-portrait"
+                className={styles.authorPortrait}
+                displaySizePx={56}
+              />
               <span className={styles.authorName}>{AUTHOR_NAME}</span>
             </Link>
             <p className={styles.dates}>
