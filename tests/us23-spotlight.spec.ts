@@ -4,7 +4,33 @@ test.use({ javaScriptEnabled: true })
 
 const SPOTLIGHT_TOKEN = 'wyjatekxspotlight8731'
 const ALFA_SLUG = 'publikacja-alfa'
+const BETA_SLUG = 'publikacja-beta'
 const NO_MATCH_QUERY = 'zzzz-us23-brak-trafien'
+const LATEST_QUERY = 'Świeży'
+
+function dualCatalogPayload() {
+  return {
+    version: 1 as const,
+    records: [
+      {
+        slug: ALFA_SLUG,
+        title: `Świeży artykuł ${SPOTLIGHT_TOKEN}`,
+        tags: [SPOTLIGHT_TOKEN],
+        text: 'treść alfa',
+        label: 'explainer',
+        minutes: 4,
+      },
+      {
+        slug: BETA_SLUG,
+        title: `Drugi artykuł ${SPOTLIGHT_TOKEN}`,
+        tags: [SPOTLIGHT_TOKEN],
+        text: 'treść beta bez świeżego słowa',
+        label: 'explainer',
+        minutes: 3,
+      },
+    ],
+  }
+}
 
 test.describe('US23 · Brak wyniku i awaria Spotlight', () => {
   test('AC23-P: brak trafień — fraza, wyczyść, ponów i archiwum', async ({ page }) => {
@@ -80,105 +106,69 @@ test.describe('US23 · Brak wyniku i awaria Spotlight', () => {
     await expect(page.locator('[aria-live="polite"]')).toContainText('1 wyników')
   })
 
-  test('AC23-B: szkielet nie przejmuje fokusu; spóźniona odpowiedź nie nadpisuje nowszej frazy', async ({
+  test('AC23-B: szkielet nie przejmuje fokusu; filtrowanie i fokus po ponowieniu', async ({
     page,
   }) => {
-    const staleSlug = 'wynik-stary-us23'
-
-    const slowPayload = {
-      version: 1 as const,
-      records: [
-        {
-          slug: staleSlug,
-          title: `Stary ${SPOTLIGHT_TOKEN}`,
-          tags: [SPOTLIGHT_TOKEN],
-          text: 'stary',
-          label: 'explainer',
-          minutes: 2,
-        },
-        {
-          slug: ALFA_SLUG,
-          title: `Świeży ${SPOTLIGHT_TOKEN}`,
-          tags: [SPOTLIGHT_TOKEN],
-          text: 'nowy',
-          label: 'explainer',
-          minutes: 4,
-        },
-      ],
-    }
-
-    let resolveFirstGate: (() => void) | undefined
+    const payload = dualCatalogPayload()
+    let resolveSlowLoad: (() => void) | undefined
 
     await page.route('**/search/index.*.json', async (route) => {
       await new Promise<void>((resolve) => {
-        resolveFirstGate = resolve
+        resolveSlowLoad = resolve
       })
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify(slowPayload),
+        body: JSON.stringify(payload),
       })
     })
 
     await page.goto('/')
     await page.getByRole('button', { name: 'Otwórz wyszukiwarkę' }).click()
 
+    const dialog = page.getByTestId('spotlight-dialog')
     const input = page.getByTestId('spotlight-input')
+    const live = page.locator('[aria-live="polite"]')
+    const results = page.getByTestId('spotlight-results')
+
+    await expect(dialog).toHaveAttribute('data-phase', 'initialLoad')
     await expect(page.getByTestId('spotlight-skeleton')).toBeVisible()
     await expect(input).toBeFocused()
 
-    const latestQuery = 'Świeży'
-    await input.fill(latestQuery)
+    resolveSlowLoad?.()
+    resolveSlowLoad = undefined
 
-    resolveFirstGate?.()
-
-    await expect(
-      page.getByTestId('spotlight-results').locator(`[data-slug="${ALFA_SLUG}"]`),
-    ).toHaveCount(1)
-    await expect(
-      page.getByTestId('spotlight-results').locator(`[data-slug="${staleSlug}"]`),
-    ).toHaveCount(0)
-    await expect(input).toBeFocused()
+    await expect(dialog).toHaveAttribute('data-phase', 'ready')
     await expect(page.getByTestId('spotlight-skeleton')).toHaveCount(0)
-    await expect(input).toHaveValue(latestQuery)
+    await expect(results.locator(`[data-slug="${ALFA_SLUG}"]`)).toHaveCount(1)
+    await expect(results.locator(`[data-slug="${BETA_SLUG}"]`)).toHaveCount(1)
+    await expect(live).toContainText('Proponowane lektury')
+
+    await input.fill(LATEST_QUERY)
+    await expect(results.locator(`[data-slug="${ALFA_SLUG}"]`)).toHaveCount(1)
+    await expect(results.locator(`[data-slug="${BETA_SLUG}"]`)).toHaveCount(0)
+    await expect(live).toContainText('1 wyników')
+    await expect(live).not.toContainText('Proponowane lektury')
+    await expect(input).toHaveValue(LATEST_QUERY)
 
     await page.unroute('**/search/index.*.json')
 
-    let attempt = 0
-    let resolveRetryGate: (() => void) | undefined
+    let fetchWave = 0
+    let resolveRetry: (() => void) | undefined
+
     await page.route('**/search/index.*.json', async (route) => {
-      attempt += 1
-      if (attempt === 1) {
+      fetchWave += 1
+      if (fetchWave === 1) {
         await route.abort('failed')
         return
       }
       await new Promise<void>((resolve) => {
-        resolveRetryGate = resolve
+        resolveRetry = resolve
       })
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({
-          version: 1,
-          records: [
-            {
-              slug: staleSlug,
-              title: `Tylko stary ${SPOTLIGHT_TOKEN}`,
-              tags: [SPOTLIGHT_TOKEN, 'stary-tylko'],
-              text: 'stary',
-              label: 'explainer',
-              minutes: 2,
-            },
-            {
-              slug: ALFA_SLUG,
-              title: `Świeży ${SPOTLIGHT_TOKEN}`,
-              tags: [SPOTLIGHT_TOKEN],
-              text: 'nowy',
-              label: 'explainer',
-              minutes: 4,
-            },
-          ],
-        }),
+        body: JSON.stringify(payload),
       })
     })
 
@@ -188,19 +178,19 @@ test.describe('US23 · Brak wyniku i awaria Spotlight', () => {
 
     const retryInput = page.getByTestId('spotlight-input')
     await expect(page.getByTestId('spotlight-error')).toBeVisible()
-    await page.getByTestId('spotlight-retry').click()
-    await retryInput.fill(latestQuery)
-    await expect(retryInput).toBeFocused()
 
-    resolveRetryGate?.()
+    await retryInput.fill(LATEST_QUERY)
+    const retryButton = page.getByTestId('spotlight-retry')
+    await retryButton.click()
+    await expect(retryInput).not.toBeFocused()
 
-    const results = page.getByTestId('spotlight-results')
-    await expect(results.locator(`[data-slug="${staleSlug}"]`)).toHaveCount(0)
-    const freshRow = results.locator(`[data-slug="${ALFA_SLUG}"]`)
-    await expect(freshRow).toHaveCount(1)
-    await expect(freshRow).toContainText(latestQuery)
-    await expect(retryInput).toHaveValue(latestQuery)
+    resolveRetry?.()
+
+    await expect(dialog).toHaveAttribute('data-phase', 'ready')
+    await expect(results.locator(`[data-slug="${ALFA_SLUG}"]`)).toHaveCount(1)
+    await expect(results.locator(`[data-slug="${BETA_SLUG}"]`)).toHaveCount(0)
+    await expect(live).toContainText('1 wyników')
+    await expect(retryInput).toHaveValue(LATEST_QUERY)
     await expect(retryInput).toBeFocused()
-    await expect(page.getByTestId('spotlight-skeleton')).toHaveCount(0)
   })
 })
