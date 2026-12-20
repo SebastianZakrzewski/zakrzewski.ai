@@ -9,6 +9,7 @@ import {
   publicReadingMinutes,
   requirePublicPost,
 } from '@/features/content/public-posts.server.ts'
+import { ArticleTelemetry } from '@/features/telemetry/ArticleTelemetry.tsx'
 import { articleJsonLd } from '@/features/seo/article-json-ld.ts'
 import { JsonLd } from '@/features/seo/json-ld.tsx'
 import { absoluteOpenGraphImage, twitterCardFromOpenGraph } from '@/features/seo/share-metadata.ts'
@@ -56,15 +57,17 @@ export default async function PublicArticlePage({ params }: PageProps) {
   const { slug } = await params
   const entry = requirePublicPost(slug)
   const minutes = publicReadingMinutes(slug)
+  const readAlso = listRelatedPostCards(slug)
   return (
     <main id="tresc" tabIndex={-1} className={styles.page}>
+      <ArticleTelemetry slug={slug} readAlsoCount={readAlso.length} />
       <JsonLd data={articleJsonLd(slug, entry.post)} />
       <ArticleReading
         slug={slug}
         post={entry.post}
         minutes={minutes}
         toc={getTableOfContents(slug)}
-        readAlso={listRelatedPostCards(slug)}
+        readAlso={readAlso}
         Content={entry.Component}
       />
     </main>

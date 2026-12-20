@@ -3,10 +3,11 @@ import type { PostCard } from '@/features/content/to-card.ts'
 import styles from './article.module.css'
 
 type ArticleReadAlsoProps = {
+  sourceSlug: string
   cards: PostCard[]
 }
 
-export function ArticleReadAlso({ cards }: ArticleReadAlsoProps) {
+export function ArticleReadAlso({ sourceSlug, cards }: ArticleReadAlsoProps) {
   if (cards.length === 0) return null
 
   return (
@@ -20,7 +21,7 @@ export function ArticleReadAlso({ cards }: ArticleReadAlsoProps) {
       </h2>
       <div className={styles.readAlsoList} data-testid="article-read-also-list">
         {cards.map((card) => (
-          <ArticleCard key={card.slug} card={card} />
+          <ArticleCard key={card.slug} card={card} readAlsoSourceSlug={sourceSlug} />
         ))}
       </div>
     </section>

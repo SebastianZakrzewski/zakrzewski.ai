@@ -42,6 +42,8 @@ export default defineConfig({
           ...contentEnv,
           SITE_URL: baseURL,
           CONTENT_POSTS_DIR: 'tests/fixtures/t05-posts',
+          TELEMETRY_CAPTURE: '1',
+          TELEMETRY_TEST_CAPTURE: '1',
         },
       },
     },
