@@ -21,6 +21,7 @@ describe('US16 · author profile', () => {
 
   it('AC16-N: isConfirmedSocialHref odrzuca ścieżki protokołu-względne i błędne URL', () => {
     expect(isConfirmedSocialHref('//example.com/user')).toBe(false)
+    expect(isConfirmedSocialHref('/\\evil.com')).toBe(false)
     expect(isConfirmedSocialHref('http://insecure.example')).toBe(false)
     expect(isConfirmedSocialHref('https://valid.example/profile')).toBe(true)
   })

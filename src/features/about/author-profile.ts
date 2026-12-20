@@ -79,6 +79,7 @@ export function isConfirmedSocialHref(href: string | undefined): href is string 
   const trimmed = href.trim()
   if (trimmed.length === 0 || trimmed === '#') return false
   if (trimmed.startsWith('//')) return false
+  if (trimmed.includes('\\')) return false
   if (trimmed.startsWith('/')) return trimmed.length > 1
   return httpsUrlSchema.safeParse(trimmed).success
 }
