@@ -25,6 +25,6 @@ Wykonuje właściciel repozytorium przed akceptacją PR:
 
 ## Nagłówki i izolacja (AC28-B / N19)
 
-Konfiguracja w `scripts/security-headers.mjs` i `next.config.mjs`: CSP (`script-src 'self'` bez inline), HSTS na produkcji/Vercel, `Permissions-Policy`, `X-Frame-Options`, `noindex` poza produkcją. Testy: `tests/security-headers.spec.ts`, `tests/change-control.test.ts`.
+Konfiguracja w `scripts/security-headers.mjs` i `next.config.mjs`: CSP (`script-src 'self' 'unsafe-inline'` dla flight Next.js i bootstrapu motywu; bez `unsafe-eval` i zewnętrznych originów skryptów), `upgrade-insecure-requests` na produkcji, HSTS na produkcji/Vercel, `Permissions-Policy`, `X-Frame-Options`, `noindex` poza produkcją. Testy: `tests/security-headers.spec.ts` (w tym hydracja bez naruszeń CSP), `tests/change-control.test.ts`.
 
 Powiązania: F14, Q07, Q08, N18, N19, N22, T05.
