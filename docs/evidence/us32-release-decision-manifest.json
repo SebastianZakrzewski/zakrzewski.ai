@@ -9,7 +9,8 @@
   "dependencies": [
     {
       "storyId": "US24",
-      "satisfied": true,
+      "satisfied": false,
+      "blockerNotes": "N02/N06 na urządzeniach fizycznych — docs/evidence/us24-accessibility-layout-protocol.md (sekcja czytnik i obrót)",
       "evidencePaths": ["docs/evidence/us24-accessibility-layout-protocol.md"]
     },
     {
@@ -40,7 +41,8 @@
     },
     {
       "storyId": "US31",
-      "satisfied": true,
+      "satisfied": false,
+      "blockerNotes": "AC31-P oczekuje podpisu autora — docs/evidence/us31-premiere-readiness-protocol.md",
       "evidencePaths": ["docs/evidence/us31-premiere-readiness-protocol.md"]
     }
   ],
@@ -63,8 +65,12 @@
       "trackId": "T03",
       "status": "pass",
       "commitSha": "7cb84ee51d56867f382e726afac59210202882f0",
-      "summary": "Spotlight, źródła, kolejna lektura",
-      "evidencePaths": ["tests/us22-spotlight.spec.ts", "tests/us14-nawigacja-w-tekscie.spec.ts"]
+      "summary": "Zapytanie „mowi” → „Czy maszyna wie, co mówi?”",
+      "evidencePaths": [
+        "tests/us32-t03-premiere-query.test.ts",
+        "tests/us22-spotlight.spec.ts",
+        "tests/us14-nawigacja-w-tekscie.spec.ts"
+      ]
     },
     {
       "trackId": "T04",
@@ -148,21 +154,29 @@
     {
       "id": "N18-change-control",
       "requirementIds": ["N18"],
-      "status": "verified",
+      "status": "pending-external",
+      "notes": "MFA GitHub, ochrona gałęzi i dowód zatwierdzenia autora — poza automatyzacją repo.",
       "evidencePaths": ["tests/change-control.test.ts"]
     },
     {
       "id": "N19-https-security-headers",
-      "requirementIds": ["N19", "N22"],
-      "status": "verified",
-      "evidencePaths": ["tests/security-headers.spec.ts", "tests/change-control.test.ts"]
-    },
-    {
-      "id": "https-redirects-vercel",
       "requirementIds": ["N19"],
       "status": "verified",
-      "notes": "Nagłówki HSTS i CSP na produkcji w next.config + scripts/security-headers.mjs",
       "evidencePaths": ["tests/security-headers.spec.ts"]
+    },
+    {
+      "id": "N22-ci-release-gate",
+      "requirementIds": ["N22"],
+      "status": "pending-external",
+      "notes": "Pełna ścieżka CI→Vercel na produkcji wymaga udokumentowanego wdrożenia poza tym repozytorium.",
+      "evidencePaths": ["tests/change-control.test.ts"]
+    },
+    {
+      "id": "https-redirects",
+      "requirementIds": ["N19"],
+      "status": "pending-external",
+      "notes": "HTTP→HTTPS na żywym hoście Vercel — sonda po pierwszym Production Deploy.",
+      "evidencePaths": ["docs/evidence/us32-release-decision-protocol.md"]
     },
     {
       "id": "robots-sitemap-production-config",
@@ -174,14 +188,14 @@
       "id": "custom-domain-dns",
       "requirementIds": ["Q06", "Q08"],
       "status": "pending-external",
-      "notes": "zakrzewski.ai: NXDOMAIN (2026-12-20). Wdrożenie Vercel na *.vercel.app gotowe; cutover DNS u właściciela.",
+      "notes": "zakrzewski.ai: NXDOMAIN (2026-12-20). Cutover DNS u właściciela.",
       "evidencePaths": ["docs/evidence/us32-release-decision-protocol.md"]
     },
     {
       "id": "physical-device-n02-n06",
       "requirementIds": ["N02", "N06"],
       "status": "pending-external",
-      "notes": "NVDA/VoiceOver i fizyczna klawiatura mobilna — pełne pokrycie CI; potwierdzenie na urządzeniach Sebastiana przed ruchem na domenie własnej.",
+      "notes": "Potwierdzenie na urządzeniach fizycznych Sebastiana.",
       "evidencePaths": ["docs/evidence/us24-accessibility-layout-protocol.md"]
     }
   ],
@@ -205,13 +219,13 @@
     }
   },
   "ownerDecision": {
-    "status": "authorized",
+    "status": "pending",
     "decidedBy": "Sebastian Zakrzewski",
-    "decidedAt": "2026-12-20T12:00:00.000Z",
-    "scope": "mvp-production-deploy-vercel",
-    "notes": "Autoryzacja wdrożenia kandydata MVP na produkcję Vercel po pozytywnej bramce US32. Ruch na zakrzewski.ai i włączenie cutover DNS dopiero po wskazaniu rekordów na Vercel. Indeksowanie (robots/sitemap) w konfiguracji produkcyjnej możliwe po tej decyzji; przegląd danych N14/N27 zaplanowany na 2027-01-20.",
+    "decidedAt": "2026-12-20T11:30:00.000Z",
+    "scope": "mvp-premiere-awaiting-owner-sign-off",
+    "notes": "Kandydat kodu i CI na commit 7cb84ee jest gotowy do wdrożenia na Vercel po pozytywnej bramce US32. Finalna zgoda na ruch premierowy (DNS zakrzewski.ai, urządzenia fizyczne N02/N06, podpis AC31-P) pozostaje pending do potwierdzenia przez Sebastiana.",
     "trafficOnCustomDomain": "pending-external",
-    "productionDeployAuthorized": true,
-    "indexingEnabledAfterSignOff": true
+    "productionDeployAuthorized": false,
+    "indexingEnabledAfterSignOff": false
   }
 }

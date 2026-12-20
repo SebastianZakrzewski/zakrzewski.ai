@@ -15,24 +15,49 @@ export const REQUIRED_ACCEPTANCE_TRACKS = [
   'T08',
 ] as const
 
+/** Wymagane kontrole wydania US32 (brak którejkolwiek odrzuca manifest). */
+export const REQUIRED_RELEASE_CHECK_IDS = [
+  'N20-privacy-telemetry',
+  'N15-html-without-js',
+  'N16-indexing-rss-sitemap',
+  'N17-draft-isolation',
+  'N18-change-control',
+  'N19-https-security-headers',
+  'N22-ci-release-gate',
+  'https-redirects',
+  'robots-sitemap-production-config',
+  'custom-domain-dns',
+] as const
+
 export type DependencyStoryId = (typeof REQUIRED_DEPENDENCY_STORIES)[number]
 export type AcceptanceTrackId = (typeof REQUIRED_ACCEPTANCE_TRACKS)[number]
+export type RequiredReleaseCheckId = (typeof REQUIRED_RELEASE_CHECK_IDS)[number]
 
 export type ReleaseCheckStatus =
   'verified' | 'verified-controlled' | 'pending-external' | 'scheduled-post-launch' | 'failed'
 
 export type OwnerDecisionStatus = 'authorized' | 'rejected' | 'pending'
 
+export const COMMIT_SHA_PATTERN = /^[0-9a-f]{40}$/
+
+const commitShaSchema = z
+  .string()
+  .transform((value) => value.trim().toLowerCase())
+  .refine((value) => COMMIT_SHA_PATTERN.test(value), {
+    message: 'Commit SHA musi mieć dokładnie 40 znaków hex (lowercase).',
+  })
+
 const dependencySchema = z.object({
   storyId: z.enum(REQUIRED_DEPENDENCY_STORIES),
-  satisfied: z.literal(true),
+  satisfied: z.boolean(),
   evidencePaths: z.array(z.string().min(1)).min(1),
+  blockerNotes: z.string().min(1).optional(),
 })
 
 const acceptanceTrackSchema = z.object({
   trackId: z.enum(REQUIRED_ACCEPTANCE_TRACKS),
   status: z.literal('pass'),
-  commitSha: z.string().min(7),
+  commitSha: commitShaSchema,
   evidencePaths: z.array(z.string().min(1)).min(1),
   summary: z.string().min(1).optional(),
 })
@@ -79,11 +104,11 @@ const ownerDecisionSchema = z.object({
   indexingEnabledAfterSignOff: z.boolean(),
 })
 
-export const releaseDecisionManifestSchema = z.object({
+const manifestObjectSchema = z.object({
   manifestVersion: z.literal(1),
   storyId: z.literal('US32'),
   linearIssue: z.string().optional(),
-  evaluatedCommitSha: z.string().min(7),
+  evaluatedCommitSha: commitShaSchema,
   evaluatedAt: z.string().datetime(),
   postLaunchReviewDate: z.string().date(),
   dependencies: z.array(dependencySchema).length(REQUIRED_DEPENDENCY_STORIES.length),
@@ -94,7 +119,36 @@ export const releaseDecisionManifestSchema = z.object({
   protocolPath: z.string().min(1),
 })
 
-export type ReleaseDecisionManifest = z.infer<typeof releaseDecisionManifestSchema>
+export const releaseDecisionManifestSchema = manifestObjectSchema.superRefine((data, ctx) => {
+  const trackIds = data.acceptanceTracks.map((track) => track.trackId)
+  const seenTracks = new Set<string>()
+  for (const id of trackIds) {
+    if (seenTracks.has(id)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `Duplikat trackId w acceptanceTracks: ${id}`,
+      })
+    }
+    seenTracks.add(id)
+  }
+  for (const required of REQUIRED_ACCEPTANCE_TRACKS) {
+    if (!seenTracks.has(required)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `Brak wymaganego trackId: ${required}`,
+      })
+    }
+  }
+
+  if (data.telemetryGates.N13.evidencePaths.length === 0) {
+    ctx.addIssue({
+      code: 'custom',
+      message: 'telemetryGates.N13.evidencePaths nie może być puste.',
+    })
+  }
+})
+
+export type ReleaseDecisionManifest = z.infer<typeof manifestObjectSchema>
 
 export type ReleaseDecisionEvaluation = {
   status: 'open' | 'closed'
@@ -105,8 +159,8 @@ export type ReleaseDecisionEvaluation = {
 
 export type ReleaseDecisionContext = {
   repoRoot: string
-  /** Bieżący commit kompilacji — wymagany do zamknięcia odbioru (AC32-N). */
-  currentBuildCommitSha?: string
+  /** Bieżący commit kompilacji — wymagany (AC32-N). */
+  currentBuildCommitSha: string
   fileExists?: (absolutePath: string) => boolean
   now?: Date
 }
@@ -123,15 +177,16 @@ function resolveEvidencePath(repoRoot: string, relativePath: string): string {
   return resolve(repoRoot, trimmed)
 }
 
-function normalizeSha(sha: string): string {
+export function normalizeCommitSha(sha: string): string {
   return sha.trim().toLowerCase()
 }
 
-function shaMatches(expected: string, actual: string): boolean {
-  const e = normalizeSha(expected)
-  const a = normalizeSha(actual)
-  if (e === a) return true
-  return e.startsWith(a) || a.startsWith(e)
+export function isValidCommitSha(sha: string): boolean {
+  return COMMIT_SHA_PATTERN.test(normalizeCommitSha(sha))
+}
+
+export function shaMatchesExact(expected: string, actual: string): boolean {
+  return normalizeCommitSha(expected) === normalizeCommitSha(actual)
 }
 
 function parseManifestJson(raw: unknown): ReleaseDecisionManifest {
@@ -167,16 +222,46 @@ function collectMissingPaths(
   }
 }
 
-function isPostLaunchReviewValid(reviewDate: string, evaluatedAt: string, now: Date): boolean {
-  const review = new Date(`${reviewDate}T00:00:00.000Z`)
-  const evaluated = new Date(evaluatedAt)
-  if (Number.isNaN(review.getTime()) || Number.isNaN(evaluated.getTime())) {
+export function isPostLaunchReviewValid(
+  reviewDate: string,
+  evaluatedAt: string,
+  now: Date,
+): boolean {
+  const reviewMs = new Date(`${reviewDate}T00:00:00.000Z`).getTime()
+  const evaluatedAtMs = new Date(evaluatedAt).getTime()
+  const nowMs = now.getTime()
+  if (Number.isNaN(reviewMs) || Number.isNaN(evaluatedAtMs) || Number.isNaN(nowMs)) {
     return false
   }
-  if (review.getTime() <= evaluated.getTime()) {
-    return false
+  return reviewMs > evaluatedAtMs && reviewMs > nowMs
+}
+
+function validateCurrentBuildSha(currentBuildCommitSha: string, blockers: string[]): void {
+  const normalized = normalizeCommitSha(currentBuildCommitSha)
+  if (!normalized || !COMMIT_SHA_PATTERN.test(normalized)) {
+    blockers.push(
+      'AC32-N: currentBuildCommitSha jest wymagany i musi mieć dokładnie 40 znaków hex (np. pełny git rev-parse HEAD).',
+    )
   }
-  return review.getTime() > now.getTime() || review.getTime() >= evaluated.getTime()
+}
+
+function assertUniqueTrackIds(manifest: ReleaseDecisionManifest, blockers: string[]): void {
+  const seen = new Set<string>()
+  for (const track of manifest.acceptanceTracks) {
+    if (seen.has(track.trackId)) {
+      blockers.push(`Duplikat trackId w manifeście: ${track.trackId}`)
+    }
+    seen.add(track.trackId)
+  }
+}
+
+function assertRequiredReleaseChecks(manifest: ReleaseDecisionManifest, blockers: string[]): void {
+  const byId = new Map(manifest.releaseChecks.map((check) => [check.id, check]))
+  for (const requiredId of REQUIRED_RELEASE_CHECK_IDS) {
+    if (!byId.has(requiredId)) {
+      blockers.push(`Brak wymaganej kontroli wydania: ${requiredId}`)
+    }
+  }
 }
 
 /**
@@ -192,6 +277,25 @@ export function evaluateReleaseDecision(
   const repoRoot = context.repoRoot
   const now = context.now ?? new Date()
 
+  if (!isValidCommitSha(manifest.evaluatedCommitSha)) {
+    blockers.push('evaluatedCommitSha musi mieć dokładnie 40 znaków hex.')
+  }
+
+  validateCurrentBuildSha(context.currentBuildCommitSha, blockers)
+  if (
+    blockers.length === 0 &&
+    isValidCommitSha(manifest.evaluatedCommitSha) &&
+    isValidCommitSha(context.currentBuildCommitSha) &&
+    !shaMatchesExact(manifest.evaluatedCommitSha, context.currentBuildCommitSha)
+  ) {
+    blockers.push(
+      `AC32-N: bieżąca kompilacja (${context.currentBuildCommitSha}) różni się od ocenianego commita ${manifest.evaluatedCommitSha}; ponów dotknięte próby i zaktualizuj dowody.`,
+    )
+  }
+
+  assertUniqueTrackIds(manifest, blockers)
+  assertRequiredReleaseChecks(manifest, blockers)
+
   const dependencyIds = new Set(manifest.dependencies.map((d) => d.storyId))
   for (const required of REQUIRED_DEPENDENCY_STORIES) {
     if (!dependencyIds.has(required)) {
@@ -201,7 +305,8 @@ export function evaluateReleaseDecision(
 
   for (const dep of manifest.dependencies) {
     if (!dep.satisfied) {
-      blockers.push(`Zależność ${dep.storyId} nie jest oznaczona jako spełniona.`)
+      const note = dep.blockerNotes ? ` (${dep.blockerNotes})` : ''
+      blockers.push(`Zależność ${dep.storyId} nie jest spełniona${note}.`)
     }
     collectMissingPaths(repoRoot, dep.evidencePaths, fileExists, dep.storyId, blockers)
   }
@@ -220,7 +325,9 @@ export function evaluateReleaseDecision(
     if (track.evidencePaths.length === 0) {
       blockers.push(`Próba ${track.trackId}: pusta lista dowodów.`)
     }
-    if (!shaMatches(manifest.evaluatedCommitSha, track.commitSha)) {
+    if (!isValidCommitSha(track.commitSha)) {
+      blockers.push(`Próba ${track.trackId}: nieprawidłowy commitSha.`)
+    } else if (!shaMatchesExact(manifest.evaluatedCommitSha, track.commitSha)) {
       blockers.push(
         `Próba ${track.trackId}: commit dowodu (${track.commitSha}) nie zgadza się z ocenianym ${manifest.evaluatedCommitSha}.`,
       )
@@ -228,25 +335,49 @@ export function evaluateReleaseDecision(
     collectMissingPaths(repoRoot, track.evidencePaths, fileExists, track.trackId, blockers)
   }
 
-  if (context.currentBuildCommitSha !== undefined) {
-    if (!shaMatches(manifest.evaluatedCommitSha, context.currentBuildCommitSha)) {
+  const checksById = new Map(manifest.releaseChecks.map((check) => [check.id, check]))
+  for (const requiredId of REQUIRED_RELEASE_CHECK_IDS) {
+    const check = checksById.get(requiredId)
+    if (!check) continue
+
+    if (check.status === 'failed') {
+      blockers.push(`Kontrola wydania ${check.id}: status failed.`)
+    }
+    if (check.status === 'pending-external') {
       blockers.push(
-        `AC32-N: bieżąca kompilacja (${context.currentBuildCommitSha}) różni się od ocenianego commita ${manifest.evaluatedCommitSha}; ponów dotknięte próby i zaktualizuj dowody.`,
+        `Kontrola wydania ${check.id}: status pending-external — odbiór otwarty do weryfikacji zewnętrznej.`,
       )
+    }
+    if (check.status === 'verified' || check.status === 'verified-controlled') {
+      const paths = check.evidencePaths ?? []
+      if (paths.length === 0) {
+        blockers.push(
+          `Kontrola wydania ${check.id}: verified wymaga co najmniej jednego evidencePaths.`,
+        )
+      } else {
+        collectMissingPaths(repoRoot, paths, fileExists, check.id, blockers)
+      }
+    } else if (check.evidencePaths?.length) {
+      collectMissingPaths(repoRoot, check.evidencePaths, fileExists, check.id, blockers)
     }
   }
 
   for (const check of manifest.releaseChecks) {
-    if (check.status === 'failed') {
-      blockers.push(`Kontrola wydania ${check.id}: status failed.`)
-    }
-    if (check.evidencePaths?.length) {
-      collectMissingPaths(repoRoot, check.evidencePaths, fileExists, check.id, blockers)
+    if (!REQUIRED_RELEASE_CHECK_IDS.includes(check.id as RequiredReleaseCheckId)) {
+      if (check.status === 'failed') {
+        blockers.push(`Kontrola wydania ${check.id}: status failed.`)
+      }
+      if (check.evidencePaths?.length) {
+        collectMissingPaths(repoRoot, check.evidencePaths, fileExists, check.id, blockers)
+      }
     }
   }
 
   if (manifest.telemetryGates.N13.status !== 'verified-controlled') {
     blockers.push('N13 musi mieć status verified-controlled przed premierą.')
+  }
+  if (manifest.telemetryGates.N13.evidencePaths.length === 0) {
+    blockers.push('N13: pusta lista dowodów (telemetryGates.N13.evidencePaths).')
   }
   collectMissingPaths(
     repoRoot,
@@ -269,7 +400,7 @@ export function evaluateReleaseDecision(
 
   if (!isPostLaunchReviewValid(manifest.postLaunchReviewDate, manifest.evaluatedAt, now)) {
     blockers.push(
-      `AC32-B: postLaunchReviewDate (${manifest.postLaunchReviewDate}) musi być poprawną datą ISO ściśle po evaluatedAt (${manifest.evaluatedAt}).`,
+      `AC32-B: postLaunchReviewDate (${manifest.postLaunchReviewDate}) musi być ściśle po evaluatedAt (${manifest.evaluatedAt}) oraz po bieżącym czasie oceny.`,
     )
   }
 
@@ -287,16 +418,14 @@ export function evaluateReleaseDecision(
 
   if (
     manifest.ownerDecision.trafficOnCustomDomain === 'enabled' &&
-    manifest.releaseChecks.some(
-      (c) => c.id === 'custom-domain-dns' && c.status === 'pending-external',
-    )
+    checksById.get('custom-domain-dns')?.status === 'pending-external'
   ) {
     blockers.push(
       'Niespójność: ruch na domenie własnej oznaczony jako enabled, podczas gdy DNS ma status pending-external.',
     )
   }
 
-  const dnsPending = manifest.releaseChecks.find((c) => c.id === 'custom-domain-dns')
+  const dnsPending = checksById.get('custom-domain-dns')
   if (dnsPending?.status === 'pending-external') {
     warnings.push(
       'Domena zakrzewski.ai: DNS NXDOMAIN — ruch na własnej domenie po konfiguracji rekordów u dostawcy.',
@@ -316,6 +445,5 @@ export function assertReleaseDecisionApproved(
   manifest: ReleaseDecisionManifest,
   context: ReleaseDecisionContext,
 ): ReleaseDecisionEvaluation {
-  const result = evaluateReleaseDecision(manifest, context)
-  return result
+  return evaluateReleaseDecision(manifest, context)
 }
