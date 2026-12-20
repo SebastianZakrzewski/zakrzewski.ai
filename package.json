@@ -1,0 +1,40 @@
+{
+  "name": "zakrzewski-ai",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@fontsource/lora": "5.3.1",
+    "@fontsource/playfair-display": "5.3.1",
+    "@mdx-js/loader": "3.1.1",
+    "@mdx-js/react": "3.1.1",
+    "@next/mdx": "16.5.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "16.5.3",
+    "@playwright/test": "1.66.1",
+    "@types/mdx": "2.0.14",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "4.1.12"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "start": "next start",
+    "build": "node scripts/check-content.mjs && next build --webpack",
+    "check": "prettier --check src tests scripts *.ts *.mjs && eslint . && tsc --noEmit && node scripts/check-content.mjs && node src/design/build.mjs --check && node src/design/test.mjs && vitest run tests/reading-time.test.ts",
+    "test:release": "playwright test"
+  },
+  "type": "module"
+}

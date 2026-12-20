@@ -1,0 +1,71 @@
+/* zakrzewski.ai | 02.17.3 | data-theme="dark" na elemencie html */
+:root {
+  color-scheme: light;
+  --z-page: #FFFFFF;
+  --z-heading: #090C23;
+  --z-text: #38383F;
+  --z-accent: #123EB9;
+  --z-rule: #AAAAAA;
+  --z-panel: #F4F6FC;
+  --z-muted: #565F73;
+  --z-border: #727B90;
+  --z-hover: #0C328F;
+  --z-pressed: #08205E;
+  --z-selected: #E4EDFF;
+  --z-button-hover: #222C50;
+  --z-button-pressed: #303D67;
+  --z-disabled-bg: #E8EBF1;
+  --z-disabled: #555E70;
+  --z-info: #123EB9;
+  --z-info-bg: #EDF3FF;
+  --z-success: #126044;
+  --z-success-bg: #E9F8F1;
+  --z-warning: #794500;
+  --z-warning-bg: #FFF4DA;
+  --z-error: #A42332;
+  --z-error-bg: #FFECEF;
+  --z-focus: var(--z-accent);
+  --z-button: var(--z-heading);
+  --z-on-button: var(--z-page);
+  --z-on-selected: var(--z-accent);
+  --z-link: var(--z-accent);
+  --z-field: var(--z-page);
+  --z-field-error: var(--z-error);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --z-page: #000000;
+  --z-heading: #FAFAFA;
+  --z-text: #DDDDDD;
+  --z-accent: #ACCFFF;
+  --z-rule: #888888;
+  --z-panel: #17191F;
+  --z-muted: #B0B9C9;
+  --z-border: #909AAF;
+  --z-hover: #D2E5FF;
+  --z-pressed: #86B9FF;
+  --z-selected: #203657;
+  --z-button-hover: #DCE7FB;
+  --z-button-pressed: #C2D4EF;
+  --z-disabled-bg: #292F39;
+  --z-disabled: #B5BECE;
+  --z-info: #ACCFFF;
+  --z-info-bg: #112340;
+  --z-success: #8DE6BF;
+  --z-success-bg: #0D2B22;
+  --z-warning: #FFD28C;
+  --z-warning-bg: #352407;
+  --z-error: #FFA7B0;
+  --z-error-bg: #39151F;
+  --z-focus: var(--z-accent);
+  --z-button: var(--z-heading);
+  --z-on-button: var(--z-page);
+  --z-on-selected: var(--z-accent);
+  --z-link: var(--z-accent);
+  --z-field: var(--z-page);
+  --z-field-error: var(--z-error);
+}
+
+::selection { color: var(--z-on-selected); background: var(--z-selected); }
+:focus-visible { outline: 2px solid var(--z-focus); outline-offset: 3px; }

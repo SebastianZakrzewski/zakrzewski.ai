@@ -1,0 +1,6 @@
+body {
+  margin: 0;
+  background: var(--z-page);
+  color: var(--z-text);
+  font: var(--z-size-body)/1.6 var(--z-font-body);
+}
