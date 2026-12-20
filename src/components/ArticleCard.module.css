@@ -64,6 +64,26 @@
   color: var(--z-text);
 }
 
+.experimentStatus {
+  margin: 0;
+  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  color: var(--z-accent);
+}
+
+.experimentQuestion {
+  margin: 0;
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  color: var(--z-heading);
+}
+
+.experimentCta {
+  margin: 0;
+  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  color: var(--z-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(var(--z-columns), minmax(0, 1fr));

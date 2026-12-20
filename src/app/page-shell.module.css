@@ -1,7 +1,8 @@
 .page {
-  width: min(var(--z-width), var(--z-container-max));
+  width: min(var(--z-width), var(--z-container-max), 100%);
   margin-inline: auto;
   padding-block: var(--z-space-10);
+  box-sizing: border-box;
 }
 
 .page h1 {
