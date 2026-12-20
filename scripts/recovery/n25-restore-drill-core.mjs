@@ -1,5 +1,13 @@
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { join, relative, resolve } from 'node:path'
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { spawnSync } from 'node:child_process'
 import {
@@ -9,10 +17,11 @@ import {
 } from './asset-manifest.mjs'
 import { probeReleaseSurfaces } from './http-probe.mjs'
 import { articleTitleFromPosts } from './release-snapshot.mjs'
-import { runNpmScript, startNextServer } from './isolated-workspace.mjs'
+import { reserveFreePort, runNpmScript, startNextServer } from './isolated-workspace.mjs'
 
 const T05_FIXTURE = 'tests/fixtures/t05-posts'
 const ARTICLE_SLUG = 'publikacja-alfa'
+const CORRUPT_REL_PATH = 'content/posts/publikacja-alfa/okladka.webp'
 export const RPO_LIMIT_MS = 24 * 60 * 60 * 1000
 export const RTO_LIMIT_MS = 4 * 60 * 60 * 1000
 
@@ -46,10 +55,13 @@ function gitSha() {
 export async function createIndependentBackupBundle(sourceRoot, bundleDir, fixturesPostsDir) {
   const root = resolve(sourceRoot)
   for (const entry of BACKUP_ENTRIES) {
-    const source = join(root, entry)
+    const source = entry === 'content/posts' ? resolve(fixturesPostsDir) : join(root, entry)
+    if (!existsSync(source)) {
+      throw new Error(`Brakuje źródła kopii zapasowej: ${entry}`)
+    }
     const target = join(bundleDir, entry)
     if (entry === 'content/posts') {
-      cpSync(fixturesPostsDir, target, { recursive: true })
+      cpSync(source, target, { recursive: true })
       continue
     }
     cpSync(source, target, { recursive: true })
@@ -61,14 +73,47 @@ export async function createIndependentBackupBundle(sourceRoot, bundleDir, fixtu
   const manifestPath = join(bundleDir, 'ops', 'illustrations-manifest.sha256.json')
   writeAssetManifest(manifest, manifestPath)
   const archivePath = join(bundleDir, '..', 'backup-bundle.tar')
-  await tarDirectory(bundleDir, archivePath)
+  tarDirectory(bundleDir, archivePath)
   return { bundleDir, archivePath, manifestPath, manifest }
 }
 
 /**
- * @param {string} dir
- * @param {string} archivePath
+ * @param {string} cleanArchivePath
+ * @param {string} destArchivePath
+ * @param {'corrupt' | 'missing'} mutation
  */
+export function repackArchiveWithIllustrationFault(cleanArchivePath, destArchivePath, mutation) {
+  const stage = mkdtempSync(join(tmpdir(), 'us29-n25-repack-'))
+  try {
+    extractTar(cleanArchivePath, stage)
+    const target = join(stage, CORRUPT_REL_PATH)
+    if (!existsSync(target)) {
+      throw new Error(`Brakuje pliku w archiwum kopii: ${CORRUPT_REL_PATH}`)
+    }
+    if (mutation === 'corrupt') {
+      const original = readFileSync(target)
+      writeFileSync(target, Buffer.concat([original, Buffer.from([0xff])]))
+    } else {
+      rmSync(target)
+    }
+    tarDirectory(stage, destArchivePath)
+    return destArchivePath
+  } finally {
+    rmSync(stage, { recursive: true, force: true })
+  }
+}
+
+/**
+ * @param {string} archivePath
+ * @param {string} manifestPath
+ * @param {string} extractDir
+ */
+export async function verifyExtractedBackupChecksums(archivePath, manifestPath, extractDir) {
+  mkdirSync(extractDir, { recursive: true })
+  extractTar(archivePath, extractDir)
+  return verifyAssetManifest(manifestPath, extractDir)
+}
+
 function tarDirectory(dir, archivePath) {
   const result = spawnSync('tar', ['-cf', archivePath, '-C', dir, '.'], { encoding: 'utf8' })
   if (result.status !== 0) {
@@ -77,11 +122,8 @@ function tarDirectory(dir, archivePath) {
   return archivePath
 }
 
-/**
- * @param {string} archivePath
- * @param {string} destDir
- */
 function extractTar(archivePath, destDir) {
+  mkdirSync(destDir, { recursive: true })
   const result = spawnSync('tar', ['-xf', archivePath, '-C', destDir], { encoding: 'utf8' })
   if (result.status !== 0) {
     throw new Error(`tar extract nie powiodło się: ${result.stderr}`)
@@ -93,6 +135,7 @@ function extractTar(archivePath, destDir) {
  *   repoRoot?: string,
  *   backupAgeMs?: number,
  *   corruptIllustration?: boolean,
+ *   missingIllustration?: boolean,
  *   includeHttpProbe?: boolean,
  *   keepWork?: boolean,
  *   skipBuild?: boolean,
@@ -115,25 +158,36 @@ export async function runUs29N25RestoreDrill(options = {}) {
   const backup = await createIndependentBackupBundle(repoRoot, bundleDir, fixturesPosts)
   const backupDurationMs = performance.now() - backupStarted
 
-  let corruptTarget = null
+  let archiveForRestore = backup.archivePath
+  let negativeDrill = null
   if (options.corruptIllustration) {
-    corruptTarget = join(bundleDir, 'content', 'posts', ARTICLE_SLUG, 'okladka.webp')
-    const original = readFileSync(corruptTarget)
-    writeFileSync(corruptTarget, Buffer.concat([original, Buffer.from([0xff])]))
+    archiveForRestore = join(tempBase, 'backup-bundle-corrupt.tar')
+    repackArchiveWithIllustrationFault(backup.archivePath, archiveForRestore, 'corrupt')
+    negativeDrill = { kind: 'corrupt', path: CORRUPT_REL_PATH, insideArchive: true }
+  } else if (options.missingIllustration) {
+    archiveForRestore = join(tempBase, 'backup-bundle-missing.tar')
+    repackArchiveWithIllustrationFault(backup.archivePath, archiveForRestore, 'missing')
+    negativeDrill = { kind: 'missing', path: CORRUPT_REL_PATH, insideArchive: true }
   }
 
-  const manifestCheck = await verifyAssetManifest(backup.manifestPath, bundleDir)
+  const verifyDir = join(tempBase, 'verify-extract')
   const restoreStarted = performance.now()
+  const manifestCheck = await verifyExtractedBackupChecksums(
+    archiveForRestore,
+    backup.manifestPath,
+    verifyDir,
+  )
+
   /** @type {Record<string, unknown>} */
   const report = {
     kind: 'us29-n25-restore',
     requirement: 'N25',
-    acceptance: options.corruptIllustration ? 'AC29-N' : 'AC29-B',
+    acceptance: options.corruptIllustration || options.missingIllustration ? 'AC29-N' : 'AC29-B',
     gitSha: gitSha(),
     backup: {
       capturedAt: backupCapturedAt.toISOString(),
-      bundleArchive: backup.archivePath,
-      manifestPath: relative(repoRoot, backup.manifestPath),
+      bundleArchive: archiveForRestore,
+      manifestPath: 'ops/illustrations-manifest.sha256.json',
       manifestFileCount: Object.keys(backup.manifest.files).length,
       createDurationMs: Math.round(backupDurationMs),
     },
@@ -143,22 +197,24 @@ export async function runUs29N25RestoreDrill(options = {}) {
       withinLimit: confirmationAt.getTime() - backupCapturedAt.getTime() <= RPO_LIMIT_MS,
     },
     checksum: manifestCheck,
-    corruptDrill: options.corruptIllustration
-      ? { path: 'content/posts/publikacja-alfa/okladka.webp', altered: true }
-      : null,
+    negativeDrill,
     restore: null,
     httpProbe: null,
     ok: false,
     totalDurationMs: 0,
   }
 
-  if (options.corruptIllustration) {
-    const offending = manifestCheck.mismatches.find((m) => m.kind === 'hash')
-    report.ok =
-      !manifestCheck.ok &&
-      Boolean(offending?.path?.includes('okladka.webp')) &&
-      offending.path.includes(ARTICLE_SLUG)
-    report.restore = { skipped: true, reason: 'checksum_failure_blocks_restore' }
+  if (options.corruptIllustration || options.missingIllustration) {
+    const expectedKind = options.corruptIllustration ? 'hash' : 'missing'
+    const offending = manifestCheck.mismatches.find(
+      (m) => m.path === CORRUPT_REL_PATH && m.kind === expectedKind,
+    )
+    report.ok = !manifestCheck.ok && Boolean(offending)
+    report.restore = {
+      skipped: true,
+      reason: 'checksum_failure_blocks_restore',
+      offendingPath: offending?.path,
+    }
     report.rto = {
       limitHours: 4,
       restoreDurationMs: Math.round(performance.now() - restoreStarted),
@@ -180,8 +236,8 @@ export async function runUs29N25RestoreDrill(options = {}) {
     return report
   }
 
-  mkdirSyncRestore(restoreRoot)
-  extractTar(backup.archivePath, restoreRoot)
+  mkdirSync(restoreRoot, { recursive: true })
+  extractTar(archiveForRestore, restoreRoot)
 
   if (options.skipBuild) {
     const restoreDurationMs = performance.now() - restoreStarted
@@ -217,7 +273,7 @@ export async function runUs29N25RestoreDrill(options = {}) {
   const articleTitle = articleTitleFromPosts(postsDir, ARTICLE_SLUG)
   let httpProbe = null
   if (options.includeHttpProbe !== false) {
-    const port = 3399 + Math.floor(Math.random() * 50)
+    const port = await reserveFreePort()
     const server = await startNextServer(restoreRoot, port, {
       CONTENT_POSTS_DIR: 'content/posts',
       CONTENT_TODAY: '2026-12-20',
@@ -227,6 +283,8 @@ export async function runUs29N25RestoreDrill(options = {}) {
         baseUrl: server.url,
         articlePath: `/artykuly/${ARTICLE_SLUG}`,
         articleTitleFragment: articleTitle,
+        indexSlug: ARTICLE_SLUG,
+        indexTitleFragment: articleTitle,
       })
       const coverPath = `/posts/${ARTICLE_SLUG}/okladka.webp`
       const cover = await fetch(`${server.url}${coverPath}`)
@@ -250,8 +308,10 @@ export async function runUs29N25RestoreDrill(options = {}) {
     withinLimit: restoreDurationMs <= RTO_LIMIT_MS,
   }
   report.rpo.withinLimit = report.rpo.backupAgeMs <= RPO_LIMIT_MS
+  const httpRequired = options.includeHttpProbe !== false
+  const httpOk = !httpRequired || Boolean(httpProbe?.ok)
   report.ok = Boolean(
-    manifestCheck.ok && httpProbe?.ok && report.rpo.withinLimit && report.rto.withinLimit,
+    manifestCheck.ok && httpOk && report.rpo.withinLimit && report.rto.withinLimit,
   )
   if (!report.rpo.withinLimit || !report.rto.withinLimit) {
     report.limitBreach = {
@@ -265,8 +325,4 @@ export async function runUs29N25RestoreDrill(options = {}) {
   else report.workDir = tempBase
 
   return report
-}
-
-function mkdirSyncRestore(path) {
-  mkdirSync(path, { recursive: true })
 }

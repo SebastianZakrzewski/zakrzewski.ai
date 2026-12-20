@@ -1,63 +1,47 @@
 # US29 · Protokół N25 — odtworzenie z niezależnej kopii
 
 **Historia:** US29 · SEL-258 · **NFR:** N25 · **AC:** AC29-B, AC29-N · **Próba:** T08 (restore)  
-**Data wykonania:** 2026-12-20 (środowisko izolowane, agent cloud)  
-**Gałąź / commit:** `feat/US29-cofniecie-i-odtworzenie` · `0117bd4e39effa61d5ef74d681ecb6c30796b53c`
+**Data wykonania (automatyczne ćwiczenie izolowane):** 2026-12-20  
+**Gałąź:** `feat/US29-cofniecie-i-odtworzenie` (commit: `git rev-parse HEAD` w raporcie JSON)
 
-## Cel
+## Wykaz ilustracji (ścieżki względne repozytorium)
 
-Z niezależnej kopii (archiwum `tar` + wykaz SHA-256 ilustracji) odtworzyć repozytorium i źródłowe ilustracje w izolacji, zweryfikować sumy, zbudować serwis od zera i otworzyć wpis z obrazem. Zmierzyć **RPO** (wiek kopii vs 24 h) i **RTO** (czas odtworzenia vs 4 h). Osobno sprawdzić wykrycie uszkodzonej ilustracji (**AC29-N**).
-
-## Wykaz ilustracji (repozytorium)
-
-Plik: `ops/illustrations-manifest.sha256.json` (2 pliki w `public/images/` na `main`; w kopii ćwiczeniowej T05 — 6 plików łącznie z okładkami w `content/posts/`).
-
-Generowanie:
+Plik: `ops/illustrations-manifest.sha256.json` — **bez** pola `root`; wyłącznie mapowanie ścieżka względna → SHA-256.
 
 ```bash
 node scripts/generate-illustrations-manifest.mjs
 ```
 
-## Ćwiczenie AC29-B — odtworzenie poprawnej kopii
+## Ćwiczenie AC29-B — odtworzenie z archiwum `tar`
 
 ```bash
 node scripts/drill-us29-n25-restore.mjs
 ```
 
-| Metryka | Limit NFR | Wynik ćwiczenia | Status |
-|---|---:|---:|---|
-| RPO (wiek kopii) | ≤ 24 h | 2 h (symulacja: `backupAgeMs = 7 200 000`) | w limicie |
-| RTO (od potwierdzenia do gotowego serwisu) | ≤ 4 h | **28 045 ms** (~28 s) | w limicie |
-| Weryfikacja SHA-256 | zgodność | `checksum.ok`: true, 6 plików | OK |
-| Build od zera | `npm ci` + `npm run build` | build **21 876 ms** | OK |
-| HTTP | `/`, `/artykuly/publikacja-alfa`, indeks, `/posts/.../okladka.webp` | wszystkie **200**, `indexPath`: `/search/index.70b90b861808.json` | OK |
+Przebieg: niezależny bundle → manifest → `backup-bundle.tar` → rozpakowanie w izolacji → weryfikacja SHA-256 → `npm ci` + `npm run build` → `next start` → HTTP (`/`, artykuł z ilustracją, indeks JSON, plik okładki).
 
-Data nominalna kopii w raporcie: `2026-12-20T04:02:09.428Z` (wiek 2 h względem momentu ćwiczenia).
+Metryki **RPO** / **RTO** są liczone w skrypcie; domyślna symulacja wieku kopii to 2 h (limit 24 h). Granica 24 h: `backupAgeMs = 24h` przechodzi, `24h + 1 ms` zapisuje naruszenie.
 
-## Ćwiczenie AC29-N — uszkodzona ilustracja
+## Ćwiczenie AC29-N — uszkodzenie w **archiwum**
 
 ```bash
-node scripts/drill-us29-n25-restore.mjs --mode=corrupt
+node scripts/drill-us29-n25-restore.mjs --mode=corrupt   # mutacja bajtu w tar
+node scripts/drill-us29-n25-restore.mjs --mode=missing    # usunięcie pliku w tar
 ```
 
-| Oczekiwane | Wynik |
-|---|---|
-| Porównanie z wykazem wykrywa plik | `content/posts/publikacja-alfa/okladka.webp` (hash mismatch) |
-| Odtworzenie zablokowane do odzyskania poprawnej kopii | `restore.skipped`, `reason`: `checksum_failure_blocks_restore` |
-| Werdykt ćwiczenia negatywnego | **zaliczono** (wykryto uszkodzenie) |
+Uszkodzenie następuje **wewnątrz** ponownie spakowanego `tar` (`repackArchiveWithIllustrationFault`), następnie extract + porównanie z manifestem **przed** `npm ci`. Oczekiwany wynik: `checksum_failure_blocks_restore` i wskazanie `content/posts/publikacja-alfa/okladka.webp`.
 
-## Sposób techniczny (skrót)
+## Raporty lokalne (poza Git)
 
-1. Utworzenie niezależnego bundle w `os.tmpdir()` (źródła + `public/images` + treści T05 jako `content/posts/`).
-2. Wygenerowanie `ops/illustrations-manifest.sha256.json` wewnątrz bundle i archiwum `backup-bundle.tar`.
-3. Rozpakowanie do czystego katalogu, `npm ci`, `npm run build` z `CONTENT_POSTS_DIR=content/posts`.
-4. `next start` i próby HTTP (opcjonalnie wyłączone flagą `--no-http`).
+- `ops/us29-n25-drill-report.json` — AC29-B  
+- `ops/us29-n25-drill-report-corrupt.json` / `-missing.json` — AC29-N  
 
-## Dowody maszynowe (lokalne, poza Git)
+## Czego to nie zastępuje (do US32)
 
-- `ops/us29-n25-drill-report.json` — przebieg AC29-B  
-- `ops/us29-n25-drill-report-corrupt.json` — AC29-N  
+- Odtworzenie z **rzeczywistej** kopii zapasowej (poza VM agenta) i czasu jej wykonania w produkcji.
+- Walidacja polityki retencji / off-site backup u dostawcy.
+- Testy obciążeniowe po awarii na Vercel.
 
-## Werdykt N25
+## Werdykt ćwiczenia izolowanego
 
-**Zaliczono** — poprawne odtworzenie z kopii ≤ 24 h w czasie ≪ 4 h; sumy SHA-256 zweryfikowane; uszkodzenie ilustracji wykryte i blokuje restore do czasu odzyskania poprawnej kopii.
+**Zaliczono**, gdy pełny restore kończy się `report.ok === true`, a tryby `corrupt` / `missing` poprawnie **wykrywają** niezgodność (`report.ok === true` dla scenariusza negatywnego = wykrycie błędu). Szczegóły w raportach JSON z ostatniego uruchomienia.

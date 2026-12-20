@@ -16,8 +16,11 @@ import {
   RPO_LIMIT_MS,
   RTO_LIMIT_MS,
   createIndependentBackupBundle,
+  repackArchiveWithIllustrationFault,
+  verifyExtractedBackupChecksums,
   runUs29N25RestoreDrill,
 } from '../scripts/recovery/n25-restore-drill-core.mjs'
+import { verifySearchIndexRecord } from '../scripts/recovery/http-probe.mjs'
 
 const T05 = join(process.cwd(), 'tests/fixtures/t05-posts')
 
@@ -25,7 +28,13 @@ type ChecksumMismatch = { path: string; kind: string }
 type N24Report = {
   ok: boolean
   rollback: { bWasDifferentBeforeRollback: boolean; fingerprintsMatchReleaseA: boolean }
-  redeployGate: { gitRootCauseFixRequired: boolean; affectedPath: string }
+  redeployGate: {
+    gitRootCauseFixRequired: boolean
+    affectedPath: string
+    ok: boolean
+    blockedWithoutFix: boolean
+    allowedAfterFix: boolean
+  }
   releases: { A: { searchIndexHash: string }; B: { searchIndexHash: string } }
 }
 type N25Report = {
@@ -38,7 +47,7 @@ type N25Report = {
 }
 
 describe('US29 · Cofnięcie i odtworzenie', () => {
-  it('AC29-P / N24: cofnięcie wydania B → A przywraca fingerprint indeksu i katalogu', async () => {
+  it('AC29-P / N24: cofnięcie wydania B → A przywraca fingerprint i bramkę Git', async () => {
     const report = (await runUs29N24RollbackDrill({
       includeHttpProbe: false,
     })) as N24Report
@@ -46,11 +55,13 @@ describe('US29 · Cofnięcie i odtworzenie', () => {
     expect(report.rollback.bWasDifferentBeforeRollback).toBe(true)
     expect(report.rollback.fingerprintsMatchReleaseA).toBe(true)
     expect(report.redeployGate.gitRootCauseFixRequired).toBe(true)
-    expect(report.redeployGate.affectedPath).toContain('publikacja-alfa')
+    expect(report.redeployGate.blockedWithoutFix).toBe(true)
+    expect(report.redeployGate.allowedAfterFix).toBe(true)
+    expect(report.redeployGate.ok).toBe(true)
     expect(report.releases.A.searchIndexHash).not.toBe(report.releases.B.searchIndexHash)
   })
 
-  it('AC29-N: uszkodzona ilustracja w kopii jest wykrywana w wykazie SHA-256', async () => {
+  it('AC29-N: uszkodzona ilustracja w archiwum tar jest wykrywana przed startem aplikacji', async () => {
     const report = (await runUs29N25RestoreDrill({
       corruptIllustration: true,
       includeHttpProbe: false,
@@ -63,6 +74,17 @@ describe('US29 · Cofnięcie i odtworzenie', () => {
       skipped: true,
       reason: 'checksum_failure_blocks_restore',
     })
+  })
+
+  it('AC29-N: brakująca ilustracja w archiwum tar jest wykrywana', async () => {
+    const report = (await runUs29N25RestoreDrill({
+      missingIllustration: true,
+      includeHttpProbe: false,
+    })) as N25Report
+    expect(report.ok).toBe(true)
+    expect(report.checksum.ok).toBe(false)
+    const missing = report.checksum.mismatches.find((m) => m.kind === 'missing')
+    expect(missing?.path).toBe('content/posts/publikacja-alfa/okladka.webp')
   })
 
   it('AC29-B / N25: wykaz kopii, RPO ≤ 24 h i RTO ≤ 4 h (bez pełnej kompilacji w teście)', async () => {
@@ -79,9 +101,19 @@ describe('US29 · Cofnięcie i odtworzenie', () => {
     expect(report.ok).toBe(true)
   })
 
+  it('AC29-B: RPO dokładnie 24 h jest w limicie', async () => {
+    const report = (await runUs29N25RestoreDrill({
+      backupAgeMs: RPO_LIMIT_MS,
+      skipBuild: true,
+      includeHttpProbe: false,
+    })) as N25Report
+    expect(report.rpo.withinLimit).toBe(true)
+    expect(report.ok).toBe(true)
+  })
+
   it('RPO: przekroczenie 24 h jest raportowane', async () => {
     const report = (await runUs29N25RestoreDrill({
-      backupAgeMs: 30 * 60 * 60 * 1000,
+      backupAgeMs: RPO_LIMIT_MS + 1,
       skipBuild: true,
       includeHttpProbe: false,
     })) as N25Report
@@ -90,10 +122,62 @@ describe('US29 · Cofnięcie i odtworzenie', () => {
     expect(report.ok).toBe(false)
   })
 
+  it('repackArchiveWithIllustrationFault mutuje plik wewnątrz tar', async () => {
+    const base = mkdtempSync(join(tmpdir(), 'us29-tar-'))
+    try {
+      const bundleDir = join(base, 'bundle')
+      const { archivePath, manifestPath } = await createIndependentBackupBundle(
+        process.cwd(),
+        bundleDir,
+        T05,
+      )
+      const corruptTar = join(base, 'corrupt.tar')
+      repackArchiveWithIllustrationFault(archivePath, corruptTar, 'corrupt')
+      const extractDir = join(base, 'extract')
+      const failed = await verifyExtractedBackupChecksums(corruptTar, manifestPath, extractDir)
+      expect(failed.ok).toBe(false)
+      expect(failed.mismatches.some((m) => m.path.endsWith('okladka.webp'))).toBe(true)
+    } finally {
+      rmSync(base, { recursive: true, force: true })
+    }
+  })
+
+  it('verifySearchIndexRecord odrzuca tytuł wydania B w indeksie A', () => {
+    const indexBody = JSON.stringify({
+      version: 1,
+      records: [
+        {
+          slug: 'publikacja-alfa',
+          title: 'USZKODZONE-WYDANIE-B-8731',
+          tags: [],
+          text: '',
+          label: 'explainer',
+          minutes: 1,
+        },
+      ],
+    })
+    expect(
+      verifySearchIndexRecord(
+        indexBody,
+        'publikacja-alfa',
+        'Pierwsza publikacja wyjatekxspotlight8731',
+        'USZKODZONE-WYDANIE-B-8731',
+      ),
+    ).toBe(false)
+    expect(
+      verifySearchIndexRecord(
+        indexBody,
+        'publikacja-alfa',
+        'Pierwsza publikacja wyjatekxspotlight8731',
+      ),
+    ).toBe(false)
+  })
+
   it('generateAssetManifest + verifyAssetManifest dla ilustracji repozytorium', async () => {
     const work = mkdtempSync(join(tmpdir(), 'us29-manifest-'))
     try {
       const manifest = await generateAssetManifest(process.cwd())
+      expect(manifest).not.toHaveProperty('root')
       const manifestPath = join(work, 'manifest.json')
       writeAssetManifest(manifest, manifestPath)
       expect(Object.keys(manifest.files).some((p) => p.startsWith('public/images/'))).toBe(true)
@@ -126,23 +210,6 @@ describe('US29 · Cofnięcie i odtworzenie', () => {
       expect(failed.mismatches[0]?.path).toBe('content/posts/publikacja-alfa/okladka.webp')
     } finally {
       rmSync(work, { recursive: true, force: true })
-    }
-  })
-
-  it('createIndependentBackupBundle zawiera wykaz SHA-256', async () => {
-    const base = mkdtempSync(join(tmpdir(), 'us29-bundle-'))
-    const bundleDir = join(base, 'bundle')
-    try {
-      const { manifestPath, manifest } = await createIndependentBackupBundle(
-        process.cwd(),
-        bundleDir,
-        T05,
-      )
-      expect(manifest.files['content/posts/publikacja-alfa/okladka.webp']).toBeTruthy()
-      const verification = await verifyAssetManifest(manifestPath, bundleDir)
-      expect(verification.ok).toBe(true)
-    } finally {
-      rmSync(base, { recursive: true, force: true })
     }
   })
 

@@ -19,10 +19,29 @@ export function extractSearchIndexPath(html) {
 }
 
 /**
+ * @param {string} body
+ * @param {string} slug
+ * @param {string} expectedTitleFragment
+ * @param {string} [forbiddenTitleFragment]
+ */
+export function verifySearchIndexRecord(body, slug, expectedTitleFragment, forbiddenTitleFragment) {
+  const data = JSON.parse(body)
+  if (!Array.isArray(data.records)) return false
+  const record = data.records.find((row) => row.slug === slug)
+  if (!record || typeof record.title !== 'string') return false
+  if (forbiddenTitleFragment && record.title.includes(forbiddenTitleFragment)) return false
+  return record.title.includes(expectedTitleFragment)
+}
+
+/**
  * @param {{
  *   baseUrl: string,
  *   articlePath: string,
  *   articleTitleFragment: string,
+ *   forbiddenArticleFragment?: string,
+ *   indexSlug?: string,
+ *   indexTitleFragment?: string,
+ *   forbiddenIndexTitleFragment?: string,
  *   homeTagline?: string,
  *   fetchImpl?: typeof fetch,
  * }} options
@@ -38,10 +57,28 @@ export async function probeReleaseSurfaces(options) {
     index = await fetchText(options.baseUrl, indexPath, fetchImpl)
   }
 
+  const articleHasTitle =
+    article.status === 200 && article.body.includes(options.articleTitleFragment)
+  const articleLacksForbidden =
+    !options.forbiddenArticleFragment ||
+    (article.status === 200 && !article.body.includes(options.forbiddenArticleFragment))
+
+  let indexOk = false
+  if (index && index.status === 200) {
+    const slug = options.indexSlug ?? options.articlePath.split('/').pop() ?? ''
+    const titleFragment = options.indexTitleFragment ?? options.articleTitleFragment
+    indexOk = verifySearchIndexRecord(
+      index.body,
+      slug,
+      titleFragment,
+      options.forbiddenIndexTitleFragment,
+    )
+  }
+
   const checks = {
     homeOk: home.status === 200 && home.body.includes(homeTagline),
-    articleOk: article.status === 200 && article.body.includes(options.articleTitleFragment),
-    indexOk: Boolean(index && index.status === 200 && index.body.includes('"records"')),
+    articleOk: articleHasTitle && articleLacksForbidden,
+    indexOk,
     indexPath,
   }
 

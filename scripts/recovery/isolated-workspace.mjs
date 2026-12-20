@@ -1,7 +1,26 @@
+import { createServer } from 'node:net'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { spawnSync } from 'node:child_process'
+
+/**
+ * @returns {Promise<number>}
+ */
+export function reserveFreePort() {
+  return new Promise((resolvePromise, reject) => {
+    const probe = createServer()
+    probe.once('error', reject)
+    probe.listen(0, '127.0.0.1', () => {
+      const address = probe.address()
+      const port = typeof address === 'object' && address ? address.port : 0
+      probe.close((error) => {
+        if (error) reject(error)
+        else resolvePromise(port)
+      })
+    })
+  })
+}
 
 const COPY_ENTRIES = [
   'package.json',
@@ -32,7 +51,9 @@ export function createIsolatedWorkspace(repoRoot, parentDir) {
 
   for (const entry of COPY_ENTRIES) {
     const source = join(root, entry)
-    if (!existsSync(source)) continue
+    if (!existsSync(source)) {
+      throw new Error(`Brakuje wymaganego pliku lub katalogu do workspace: ${entry}`)
+    }
     const target = join(workDir, entry)
     cpSync(source, target, { recursive: true })
   }
@@ -51,6 +72,22 @@ export function createIsolatedWorkspace(repoRoot, parentDir) {
  */
 export function seedPostsFromFixtures(workDir, fixturesRelative, destRelative = 'content/posts') {
   const source = join(workDir, fixturesRelative)
+  if (!existsSync(source)) {
+    throw new Error(`Brakuje zestawu wpisów: ${fixturesRelative}`)
+  }
+  return seedPostsFromPath(workDir, source, destRelative)
+}
+
+/**
+ * @param {string} workDir
+ * @param {string} sourcePostsDir absolute or relative path to posts tree
+ * @param {string} [destRelative]
+ */
+export function seedPostsFromPath(workDir, sourcePostsDir, destRelative = 'content/posts') {
+  const source = resolve(workDir, sourcePostsDir)
+  if (!existsSync(source)) {
+    throw new Error(`Brakuje katalogu wpisów: ${sourcePostsDir}`)
+  }
   const dest = join(workDir, destRelative)
   cpSync(source, dest, { recursive: true })
   return dest

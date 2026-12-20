@@ -3,7 +3,7 @@ import { createReadStream } from 'node:fs'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 
-/** @typedef {{ version: 1, generatedAt: string, root: string, files: Record<string, string> }} AssetManifest */
+/** @typedef {{ version: 1, generatedAt: string, files: Record<string, string> }} AssetManifest */
 
 const IMAGE_EXTENSIONS = new Set(['.webp', '.png', '.jpg', '.jpeg', '.gif', '.svg', '.avif'])
 
@@ -30,8 +30,10 @@ function walkIllustrationFiles(dir, root, acc) {
   let entries
   try {
     entries = readdirSync(dir, { withFileTypes: true })
-  } catch {
-    return
+  } catch (error) {
+    throw new Error(
+      `Nie można odczytać katalogu ilustracji ${relative(root, dir)}: ${error instanceof Error ? error.message : error}`,
+    )
   }
   for (const entry of entries) {
     const full = join(dir, entry.name)
@@ -61,15 +63,14 @@ function walkIllustrationFiles(dir, root, acc) {
 }
 
 /**
- * Ścieżki źródłowe ilustracji i mediów statycznych (bez artefaktów budowy w public/posts i public/search).
- *
  * @param {string} repoRoot
  */
 export function listIllustrationPaths(repoRoot) {
   const root = resolve(repoRoot)
   const paths = []
-  walkIllustrationFiles(join(root, 'public'), root, paths)
-  walkIllustrationFiles(join(root, 'content', 'posts'), root, paths)
+  for (const rel of ['public', join('content', 'posts')]) {
+    walkIllustrationFiles(join(root, rel), root, paths)
+  }
   paths.sort((a, b) => a.localeCompare(b))
   return paths
 }
@@ -91,7 +92,6 @@ export async function generateAssetManifest(repoRoot, options = {}) {
   return {
     version: 1,
     generatedAt: options.generatedAt ?? new Date().toISOString(),
-    root: root,
     files,
   }
 }

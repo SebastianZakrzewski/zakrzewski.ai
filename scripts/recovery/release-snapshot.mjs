@@ -92,6 +92,11 @@ export function releaseFingerprintsMatch(a, b) {
  * @param {string} destDir
  * @param {ReturnType<typeof buildReleaseArtifacts>} snapshot
  */
+export function readRestoredFingerprint(contentRoot) {
+  const path = join(contentRoot, 'generated', 'active', 'build-fingerprint.json')
+  return JSON.parse(readFileSync(path, 'utf8'))
+}
+
 export function restoreReleaseArtifactTree(destDir, snapshot) {
   const targetGenerated = join(destDir, 'generated', 'active')
   const targetPosts = join(destDir, 'public', 'posts')
