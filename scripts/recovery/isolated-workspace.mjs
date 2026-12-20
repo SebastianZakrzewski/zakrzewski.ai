@@ -1,0 +1,151 @@
+import { cpSync, existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { tmpdir } from 'node:os'
+import { spawnSync } from 'node:child_process'
+
+const COPY_ENTRIES = [
+  'package.json',
+  'package-lock.json',
+  'tsconfig.json',
+  'next.config.mjs',
+  'eslint.config.mjs',
+  '.prettierrc',
+  '.prettierignore',
+  '.nvmrc',
+  'src',
+  'scripts',
+  'assets',
+  'public/images',
+  'tests/fixtures',
+  'ops',
+]
+
+/**
+ * @param {string} repoRoot
+ * @param {string} [parentDir]
+ */
+export function createIsolatedWorkspace(repoRoot, parentDir) {
+  const root = resolve(repoRoot)
+  const base = parentDir ?? mkdtempSync(join(tmpdir(), 'us29-workspace-'))
+  const workDir = join(base, 'repo')
+  mkdirSync(workDir, { recursive: true })
+
+  for (const entry of COPY_ENTRIES) {
+    const source = join(root, entry)
+    if (!existsSync(source)) continue
+    const target = join(workDir, entry)
+    cpSync(source, target, { recursive: true })
+  }
+
+  const postsDir = join(workDir, 'content', 'posts')
+  mkdirSync(postsDir, { recursive: true })
+  writeFileSync(join(postsDir, '.gitkeep'), '', 'utf8')
+
+  return { workDir, base }
+}
+
+/**
+ * @param {string} workDir
+ * @param {string} fixturesRelative posts dir source inside workDir
+ * @param {string} [destRelative]
+ */
+export function seedPostsFromFixtures(workDir, fixturesRelative, destRelative = 'content/posts') {
+  const source = join(workDir, fixturesRelative)
+  const dest = join(workDir, destRelative)
+  cpSync(source, dest, { recursive: true })
+  return dest
+}
+
+/**
+ * @param {string} workDir
+ * @param {string[]} args
+ * @param {NodeJS.ProcessEnv} [extraEnv]
+ */
+export function runNpmScript(workDir, args, extraEnv = {}) {
+  const result = spawnSync('npm', args, {
+    cwd: workDir,
+    env: { ...process.env, ...extraEnv },
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  })
+  if (result.status !== 0) {
+    throw new Error(
+      `npm ${args.join(' ')} nie powiodło się (${result.status}): ${result.stderr || result.stdout}`,
+    )
+  }
+  return result
+}
+
+/**
+ * @param {string} workDir
+ * @param {number} port
+ * @param {NodeJS.ProcessEnv} extraEnv
+ * @returns {Promise<{ url: string, close: () => Promise<void> }>}
+ */
+export async function startNextServer(workDir, port, extraEnv) {
+  const { spawn } = await import('node:child_process')
+  const child = spawn(
+    'npm',
+    ['run', 'start', '--', '--hostname', '127.0.0.1', '--port', String(port)],
+    {
+      cwd: workDir,
+      env: {
+        ...process.env,
+        ...extraEnv,
+        SITE_URL: `http://127.0.0.1:${port}`,
+      },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    },
+  )
+
+  const url = `http://127.0.0.1:${port}`
+  await waitForHttp(url, child, 120_000)
+
+  return {
+    url,
+    async close() {
+      if (child.exitCode !== null) return
+      try {
+        child.kill('SIGTERM')
+      } catch {
+        // already gone
+      }
+      await new Promise((resolve) => {
+        const timer = setTimeout(() => {
+          try {
+            child.kill('SIGKILL')
+          } catch {
+            // ignore
+          }
+          resolve(undefined)
+        }, 3000)
+        child.once('exit', () => {
+          clearTimeout(timer)
+          resolve(undefined)
+        })
+      })
+    },
+  }
+}
+
+/**
+ * @param {string} url
+ * @param {import('node:child_process').ChildProcess} child
+ * @param {number} timeoutMs
+ */
+async function waitForHttp(url, child, timeoutMs) {
+  const started = Date.now()
+  while (Date.now() - started < timeoutMs) {
+    if (child.exitCode !== null) {
+      throw new Error(`Serwer Next zakończył się przed startem (kod ${child.exitCode})`)
+    }
+    try {
+      const response = await fetch(url)
+      if (response.ok || response.status < 500) return
+    } catch {
+      // retry
+    }
+    await new Promise((r) => setTimeout(r, 500))
+  }
+  throw new Error(`Serwer Next nie odpowiedział w ${timeoutMs} ms na ${url}`)
+}
