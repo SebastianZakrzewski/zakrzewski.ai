@@ -9,5 +9,14 @@ export default defineConfig({
     javaScriptEnabled: false,
     launchOptions: { executablePath: process.env.CHROMIUM_PATH },
   },
-  webServer: { command: 'npm run start -- --hostname 127.0.0.1 --port 3199', url: baseURL },
+  webServer: {
+    command: 'npm run start -- --hostname 127.0.0.1 --port 3199',
+    url: baseURL,
+    env: {
+      ...process.env,
+      APP_ENV: 'local',
+      SITE_URL: baseURL,
+      CONTENT_TODAY: '2026-12-20',
+    },
+  },
 })
