@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 20
     env:
       NEXT_TELEMETRY_DISABLED: '1'
+      CONTENT_TODAY: '2026-12-20'
     steps:
       - uses: actions/checkout@v6
         with:
