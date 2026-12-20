@@ -1,0 +1,84 @@
+.page {
+  width: min(var(--z-width), var(--z-container-max));
+  margin-inline: auto;
+  padding-block: var(--z-space-10);
+}
+
+.layout {
+  display: grid;
+  gap: var(--z-space-8);
+  align-items: center;
+}
+
+.code {
+  margin: 0 0 var(--z-space-2);
+  font: var(--z-weight-bold) clamp(4rem, 12vw, 8rem) / 1 var(--z-font-display);
+  color: var(--z-accent);
+}
+
+.copy h1 {
+  margin: 0 0 var(--z-space-6);
+  font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
+  color: var(--z-heading);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-4);
+  align-items: flex-start;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--z-control-height);
+  padding-inline: var(--z-space-6);
+  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
+  color: var(--z-on-button);
+  background: var(--z-button);
+  text-decoration: none;
+  transition: background var(--z-feedback) linear;
+}
+
+.primaryButton:hover {
+  background: var(--z-button-hover);
+}
+
+.primaryButton:active {
+  background: var(--z-button-pressed);
+}
+
+.secondaryLink {
+  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
+  color: var(--z-link);
+  text-decoration: none;
+}
+
+.secondaryLink:hover {
+  color: var(--z-hover);
+}
+
+.art {
+  max-width: 20rem;
+  margin-inline: auto;
+}
+
+.art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (width < 760px) {
+  .art {
+    order: -1;
+  }
+}
+
+@media (width >= 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 18rem);
+  }
+}
