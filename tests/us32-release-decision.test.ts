@@ -16,6 +16,8 @@ const REPO_ROOT = process.cwd()
 const MANIFEST_REL = 'docs/evidence/us32-release-decision-manifest.json'
 const PROTOCOL_REL = 'docs/evidence/us32-release-decision-protocol.md'
 const HISTORII_CSV = 'docs/zakrzewski-ai-odbior-historii.csv'
+const NFR_CSV = 'docs/zakrzewski-ai-odbior-nfr.csv'
+const US32_NFR_IDS = ['N13', 'N14', 'N15', 'N16', 'N17', 'N18', 'N19', 'N20', 'N22', 'N27']
 const AC32_ALLOWED_STATUSES = new Set(['Niewykonany', 'Zaliczony', 'Niezaliczony', 'Zablokowany'])
 
 /** Pełny 40-znakowy SHA wyłącznie na potrzeby syntetycznego AC32-P w teście. */
@@ -258,6 +260,27 @@ describe('US32 · Decyzja o wydaniu', () => {
       const status = cols[11]
       expect(AC32_ALLOWED_STATUSES.has(status ?? ''), status).toBe(true)
       expect(cols[17]).toBe('docs/evidence/us32-release-decision-protocol.md')
+    }
+  })
+
+  it('wiersze NFR US32 w odbior-nfr.csv mają dokładnie 14 kolumn', () => {
+    const header = readFileSync(join(REPO_ROOT, NFR_CSV), 'utf8').split('\n')[0]
+    expect(header!.split(';').length).toBe(14)
+
+    const byId = new Map<string, string>()
+    for (const line of readFileSync(join(REPO_ROOT, NFR_CSV), 'utf8').split('\n')) {
+      const id = line.split(';')[0]
+      if (US32_NFR_IDS.includes(id)) byId.set(id, line)
+    }
+    expect(byId.size).toBe(US32_NFR_IDS.length)
+
+    for (const id of US32_NFR_IDS) {
+      const row = byId.get(id)
+      expect(row, id).toBeTruthy()
+      const cols = row!.split(';')
+      expect(cols.length, id).toBe(14)
+      expect(cols[0]).toBe(id)
+      expect(cols[13]?.length, `${id} uwagi`).toBeGreaterThan(0)
     }
   })
 })
