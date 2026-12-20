@@ -23,7 +23,7 @@ export default defineConfig({
   projects: [
     {
       name: 'release',
-      testIgnore: ['**/us18-*.spec.ts', '**/us19-*.spec.ts'],
+      testIgnore: ['**/us18-*.spec.ts', '**/us19-*.spec.ts', '**/us25-perf.spec.ts'],
       use: {
         ...sharedUse,
         baseURL,

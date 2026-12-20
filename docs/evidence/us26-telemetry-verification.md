@@ -33,12 +33,12 @@ Bez zmian: 2/4 → 50%; mianownik 0 → `brak danych`; max jedno `related_open` 
 }
 ```
 
-## Kontrole (po poprawkach review)
+## Kontrole (gałąź po scaleniu `origin/main` z US15/US25, 2026-12-20)
 
 | Polecenie | Wynik |
 | --- | --- |
-| `npm run check` | (uruchamiane przed pushem) |
-| `npm run build` | (uruchamiane przed pushem) |
-| `npm run test:release` | (uruchamiane przed pushem) |
-| `npm audit --omit=dev` | (uruchamiane przed pushem) |
+| `npm run check` | OK (24 pliki Vitest, 117 testów; ESLint, TypeScript, tokeny, bezpieczeństwo) |
+| `npm run build` | OK (`next build` po `build-content` z domyślnego katalogu wpisów) |
+| `npm run test:release` | OK (100 testów Playwright, m.in. US26 AC26-P LCP/CLS/INP, AC26-N `preventDefault`, Spotlight `search_outcome`) |
+| `npm audit --omit=dev` | OK (0 podatności) |
 | `git diff origin/main -- src/features/content/generated/` | pusty |

@@ -35,7 +35,8 @@
     "start": "next start",
     "build": "node scripts/build-content.mjs && next build --webpack",
     "check": "prettier --check src tests scripts *.ts *.mjs && eslint . && node scripts/build-content.mjs && tsc --noEmit && node scripts/check-content.mjs && node scripts/check-security.mjs && node src/design/build.mjs --check && node src/design/test.mjs && vitest run tests/*.test.ts",
-    "test:release": "CONTENT_POSTS_DIR=tests/fixtures/t05-posts CONTENT_TODAY=2026-12-20 PREVIEW_ACCESS_TOKEN=playwright-preview-token node scripts/build-content.mjs && next build --webpack && playwright test"
+    "test:release": "CONTENT_POSTS_DIR=tests/fixtures/t05-posts CONTENT_TODAY=2026-12-20 PREVIEW_ACCESS_TOKEN=playwright-preview-token node scripts/build-content.mjs && next build --webpack && playwright test",
+    "test:perf": "node scripts/perf/run-us25.mjs"
   },
   "type": "module"
 }
