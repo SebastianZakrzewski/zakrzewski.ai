@@ -1,16 +1,44 @@
+import { fromMarkdown } from 'mdast-util-from-markdown'
+import { mdxFromMarkdown } from 'mdast-util-mdx'
+import { mdxjs } from 'micromark-extension-mdxjs'
 import ts from 'typescript'
+import { visit } from 'unist-util-visit'
 import { contentIssue, type ContentIssue } from './content-error.ts'
 
 const FORBIDDEN_MODULE_RULE = 'dozwolone są wyłącznie lokalne importy z katalogu wpisu'
 
-function stripFencedCode(source: string): string {
-  return source.replace(/```[\s\S]*?```/g, (block) => block.replace(/[^\n]/g, ' '))
+const MdxJavascriptSnippetNode = new Set([
+  'mdxjsEsm',
+  'mdxFlowExpression',
+  'mdxTextExpression',
+  'mdxJsxAttributeValueExpression',
+])
+
+/** Markdown paragraph lines that imply executable module access outside fenced code. */
+function paragraphImpliesModuleAccess(line: string): boolean {
+  return (
+    /^(?:void\s+)?import\s*\(/.test(line) ||
+    /^require\s*\(/.test(line) ||
+    /^const\s+[\w$]+\s*=\s*require\s*\(/.test(line)
+  )
 }
 
-export function moduleSourceForImportScan(source: string): string {
-  const stripped = stripFencedCode(source)
-  const markdownIndex = stripped.search(/\n#{1,6}\s/)
-  return markdownIndex >= 0 ? stripped.slice(0, markdownIndex) : stripped
+function isParagraphTextNode(
+  node: unknown,
+  parent: unknown,
+): node is { type: 'text'; value: string } {
+  return (
+    typeof node === 'object' &&
+    node !== null &&
+    'type' in node &&
+    (node as { type: string }).type === 'text' &&
+    'value' in node &&
+    typeof (node as { value: unknown }).value === 'string' &&
+    typeof parent === 'object' &&
+    parent !== null &&
+    'type' in parent &&
+    (parent as { type: string }).type === 'paragraph'
+  )
 }
 
 function collectModuleSpecifiers(source: string): {
@@ -24,11 +52,11 @@ function collectModuleSpecifiers(source: string): {
   let hasRequireCall = false
 
   const sourceFile = ts.createSourceFile(
-    'post.mdx',
+    'snippet.mjs',
     source,
     ts.ScriptTarget.ES2022,
     true,
-    ts.ScriptKind.TS,
+    ts.ScriptKind.JS,
   )
 
   const parseDiagnostics = (
@@ -36,7 +64,7 @@ function collectModuleSpecifiers(source: string): {
   ).parseDiagnostics
   const parseFailed = Boolean(parseDiagnostics && parseDiagnostics.length > 0)
 
-  const visit = (node: ts.Node): void => {
+  const visitNode = (node: ts.Node): void => {
     if (ts.isImportDeclaration(node)) {
       if (node.moduleSpecifier && ts.isStringLiteralLike(node.moduleSpecifier)) {
         specifiers.push(node.moduleSpecifier.text)
@@ -71,12 +99,71 @@ function collectModuleSpecifiers(source: string): {
       }
     }
 
-    ts.forEachChild(node, visit)
+    ts.forEachChild(node, visitNode)
   }
 
-  visit(sourceFile)
+  visitNode(sourceFile)
 
   return { specifiers, hasDynamicImport, hasRequireCall, parseFailed }
+}
+
+function mergeScanResults(
+  into: ReturnType<typeof collectModuleSpecifiers>,
+  part: ReturnType<typeof collectModuleSpecifiers>,
+): void {
+  into.specifiers.push(...part.specifiers)
+  into.hasDynamicImport ||= part.hasDynamicImport
+  into.hasRequireCall ||= part.hasRequireCall
+  into.parseFailed ||= part.parseFailed
+}
+
+function scanLiveJavascriptInMdx(source: string): ReturnType<typeof collectModuleSpecifiers> {
+  const merged = {
+    specifiers: [] as string[],
+    hasDynamicImport: false,
+    hasRequireCall: false,
+    parseFailed: false,
+  }
+
+  let tree
+  try {
+    tree = fromMarkdown(source, {
+      extensions: [mdxjs()],
+      mdastExtensions: mdxFromMarkdown(),
+    })
+  } catch {
+    return { ...merged, parseFailed: true }
+  }
+
+  visit(tree, (node, _index, parent) => {
+    if (node.type === 'code') {
+      return
+    }
+
+    if (isParagraphTextNode(node, parent)) {
+      const line = node.value.trim()
+      if (paragraphImpliesModuleAccess(line)) {
+        mergeScanResults(merged, collectModuleSpecifiers(line))
+      }
+      return
+    }
+
+    if (!MdxJavascriptSnippetNode.has(node.type)) {
+      return
+    }
+
+    const snippet =
+      'value' in node && typeof (node as { value: unknown }).value === 'string'
+        ? (node as { value: string }).value
+        : ''
+    if (!snippet.trim()) {
+      return
+    }
+
+    mergeScanResults(merged, collectModuleSpecifiers(snippet))
+  })
+
+  return merged
 }
 
 export function scanMdxImports(
@@ -84,9 +171,8 @@ export function scanMdxImports(
   file: string,
 ): { specifiers: string[]; issues: ContentIssue[] } {
   const issues: ContentIssue[] = []
-  const moduleSource = moduleSourceForImportScan(source)
   const { specifiers, hasDynamicImport, hasRequireCall, parseFailed } =
-    collectModuleSpecifiers(moduleSource)
+    scanLiveJavascriptInMdx(source)
 
   if (parseFailed) {
     issues.push(

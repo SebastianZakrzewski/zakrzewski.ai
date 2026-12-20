@@ -71,6 +71,14 @@ function withModuleSnippetBeforeMarkdown(snippet: string): string {
   return publishedSource().replace('\n\n## Treść', `\n${snippet}\n\n## Treść`)
 }
 
+function withModuleSnippetAfterHeading(snippet: string): string {
+  return publishedSource().replace(`## Treść\n\n${SECRET}`, `## Treść\n\n${snippet}\n\n${SECRET}`)
+}
+
+function withFencedImportAfterHeading(): string {
+  return withModuleSnippetAfterHeading('```ts\nimport fs from "node:fs"\n```')
+}
+
 function issueText(error: unknown): string {
   expect(error).toBeInstanceOf(ContentValidationError)
   return (error as ContentValidationError).message
@@ -252,9 +260,35 @@ describe('US01 skan importów MDX (regresja bezpieczeństwa)', () => {
   })
 
   it.each([
+    ['import po nagłówku', 'import fs from "node:fs"'],
+    ['import wieloliniowy po nagłówku', 'import {\n  readFileSync\n} from "node:fs"'],
+    ['dynamiczny import() po nagłówku', 'void import("node:fs")'],
+    ['require() po nagłówku', 'const fs = require("node:fs")'],
+  ])('odrzuca %s', (_label, snippet) => {
+    const postsDir = tempPosts()
+    writePost(postsDir, 'obcy-import-po-naglowku', withModuleSnippetAfterHeading(snippet))
+    try {
+      loadContentCatalog({ postsDir, today: TODAY, cwd: postsDir })
+      throw new Error('oczekiwano błędu')
+    } catch (error) {
+      const text = issueText(error)
+      expect(text).toContain('obcy-import-po-naglowku/index.mdx')
+      expect(text).toContain('pole import')
+      expect(text).not.toContain(SECRET)
+    }
+  })
+
+  it('dopuszcza import w ogrodzonym bloku kodu po nagłówku', () => {
+    const postsDir = tempPosts()
+    writePost(postsDir, 'przyklad-w-fence', withFencedImportAfterHeading())
+    const posts = loadContentCatalog({ postsDir, today: TODAY, cwd: postsDir }).publicPosts
+    expect(posts.some((post) => post.slug === 'przyklad-w-fence')).toBe(true)
+  })
+
+  it.each([
     ['dynamiczny import()', 'void import("node:fs")'],
     ['require()', 'const fs = require("node:fs")'],
-  ])('odrzuca %s', (_label, snippet) => {
+  ])('odrzuca %s przed nagłówkiem', (_label, snippet) => {
     const postsDir = tempPosts()
     writePost(postsDir, 'zakazany-import', withModuleSnippetBeforeMarkdown(snippet))
     try {
