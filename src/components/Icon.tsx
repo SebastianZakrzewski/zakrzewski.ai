@@ -11,6 +11,8 @@ const icons = {
   rss: 'M4 4A16 16 0 0 1 20 20M4 11A9 9 0 0 1 13 20M6 19a1 1 0 1 1-2 0a1 1 0 1 1 2 0',
   down: 'M5 9L12 16L19 9',
   up: 'M5 15L12 8L19 15',
+  share: 'M12 15V2.5M6.5 8L12 2.5L17.5 8M4 12V21H20V12',
+  copy: 'M8 8H21V21H8ZM4.5 16H3V3H16V4.5',
 } as const
 
 export type IconName = keyof typeof icons
