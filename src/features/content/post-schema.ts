@@ -1,10 +1,13 @@
 import { z } from 'zod'
+import { POST_CATEGORIES, POST_FORMATS } from './post-labels.ts'
+import type { PostCategory, PostFormat } from './post-labels.ts'
+
+export { POST_CATEGORIES, POST_FORMATS } from './post-labels.ts'
+export type { PostCategory, PostFormat } from './post-labels.ts'
 
 export const AUTHOR_ID = 'sebastian-zakrzewski'
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 export const POST_STATUSES = ['draft', 'published'] as const
-export const POST_CATEGORIES = ['ai', 'technology', 'business'] as const
-export const POST_FORMATS = ['explainer', 'experiment', 'analysis', 'guide', 'essay'] as const
 export const POST_SERIES = ['laboratory'] as const
 export const EXPERIMENT_STAGES = ['plan', 'results'] as const
 
@@ -54,8 +57,6 @@ export const postMetadataSchema = z
 
 export type PostMetadataInput = z.infer<typeof postMetadataSchema>
 export type PostStatus = (typeof POST_STATUSES)[number]
-export type PostCategory = (typeof POST_CATEGORIES)[number]
-export type PostFormat = (typeof POST_FORMATS)[number]
 
 export type ValidatedDraft = {
   status: 'draft'

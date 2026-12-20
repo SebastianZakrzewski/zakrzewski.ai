@@ -120,7 +120,9 @@
   color: var(--z-heading);
 }
 
-.body :where(p, ul, ol) {
+.article .body p,
+.article .body ul,
+.article .body ol {
   margin: 0 0 var(--z-space-4);
 }
 

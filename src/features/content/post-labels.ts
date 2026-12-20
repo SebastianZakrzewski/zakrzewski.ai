@@ -1,4 +1,8 @@
-import type { PostCategory, PostFormat } from './post-schema.ts'
+export const POST_CATEGORIES = ['ai', 'technology', 'business'] as const
+export const POST_FORMATS = ['explainer', 'experiment', 'analysis', 'guide', 'essay'] as const
+
+export type PostCategory = (typeof POST_CATEGORIES)[number]
+export type PostFormat = (typeof POST_FORMATS)[number]
 
 export const CATEGORY_LABELS: Record<PostCategory, string> = {
   ai: 'AI',

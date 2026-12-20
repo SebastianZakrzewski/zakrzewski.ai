@@ -41,6 +41,15 @@ test.describe('US13 · Treść w HTML', () => {
     await expect(page.getByTestId('article-updated-date')).toBeVisible()
     const sourceLink = page.getByRole('link', { name: 'Źródło testowe A' })
     await expect(sourceLink).toHaveAttribute('href', 'https://example.com/zrodlo-a')
+
+    const bodyParagraph = page
+      .getByTestId('article-reading')
+      .locator('p', { hasText: 'Publiczny tekst pierwszej publikacji' })
+    const marginBottom = await bodyParagraph.evaluate((node) =>
+      Number.parseFloat(getComputedStyle(node).marginBottom),
+    )
+    expect(marginBottom).toBeGreaterThan(0)
+    await expect(bodyParagraph).toHaveCSS('margin-bottom', '16px')
   })
 
   test('AC13-N: awaria ilustracji zachowuje rezerwację miejsca, treść i link do źródła', async ({

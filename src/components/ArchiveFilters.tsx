@@ -3,8 +3,12 @@
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
-import { CATEGORY_LABELS, FORMAT_LABELS } from '@/features/content/post-labels.ts'
-import { POST_CATEGORIES, POST_FORMATS } from '@/features/content/post-schema.ts'
+import {
+  CATEGORY_LABELS,
+  FORMAT_LABELS,
+  POST_CATEGORIES,
+  POST_FORMATS,
+} from '@/features/content/post-labels.ts'
 import styles from './ArchiveFilters.module.css'
 
 const CATEGORY_OPTIONS = [

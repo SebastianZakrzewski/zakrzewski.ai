@@ -14,7 +14,7 @@ export function ArticleSources({ sources }: ArticleSourcesProps) {
       <ul className={styles.sourcesList}>
         {sources.map((source) => (
           <li key={source.url}>
-            <a className={styles.sourcesLink} href={source.url}>
+            <a className={styles.sourcesLink} href={source.url} rel="noreferrer">
               {source.title}
             </a>
           </li>
