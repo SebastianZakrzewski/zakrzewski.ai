@@ -104,8 +104,18 @@ function buildWorkspace(work: string, postsDir: string, port: number): void {
     CONTENT_POSTS_DIR: postsDir,
     CONTENT_TODAY: TODAY,
   }
+  rmSync(join(work, '.next'), { recursive: true, force: true })
+  rmSync(join(ROOT, 'node_modules', '.cache'), { recursive: true, force: true })
   execSync('node scripts/build-content.mjs', { cwd: work, env, stdio: 'inherit' })
   execSync('npx next build --webpack', { cwd: work, env, stdio: 'inherit' })
+}
+
+async function assertArchiveShowMoreLink(port: number): Promise<void> {
+  const html = await (await fetch(`http://127.0.0.1:${port}/artykuly`)).text()
+  if (!html.includes('data-testid="archive-show-more"')) return
+  if (!/<a[^>]+data-testid="archive-show-more"/.test(html)) {
+    throw new Error(`Izolowany serwer na porcie ${port} nie zwraca linku „Pokaż więcej”.`)
+  }
 }
 
 async function releasePort(port: number): Promise<void> {
@@ -210,6 +220,7 @@ async function prepareCatalogServer(postCount: number): Promise<{
   }
   const child = startServer(work, port)
   await waitForServer(port, child)
+  await assertArchiveShowMoreLink(port)
   const baseURL = `http://127.0.0.1:${port}`
   return {
     baseURL,
@@ -243,6 +254,7 @@ test.describe('US09 · Przeglądanie archiwum', () => {
     try {
       await page.setViewportSize(desktop)
       await page.goto(`${server.baseURL}/artykuly`, { waitUntil: 'networkidle' })
+      await expect(page).toHaveURL(new RegExp(`127\\.0\\.0\\.1:${server.port}/artykuly`))
 
       const cards = page.getByTestId('article-card')
       await expect(cards).toHaveCount(7)
@@ -252,7 +264,10 @@ test.describe('US09 · Przeglądanie archiwum', () => {
       expect(new Set(beforeSlugs).size).toBe(7)
       expect(beforeSlugs[0]).toBe(server.slugs[0])
 
-      await page.getByTestId('archive-show-more').click()
+      const showMore = page.getByRole('link', { name: 'Pokaż więcej' })
+      await showMore.scrollIntoViewIfNeeded()
+      await showMore.click()
+      await expect(page).toHaveURL(/widoczne=7/)
       await expect(cards).toHaveCount(8)
       const afterSlugs = await cards.evaluateAll((nodes) =>
         nodes.map((node) => node.getAttribute('data-slug')),

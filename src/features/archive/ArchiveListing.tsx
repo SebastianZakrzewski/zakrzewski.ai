@@ -1,15 +1,8 @@
-'use client'
-
-import { useMemo, useState } from 'react'
 import { ArticleCard } from '@/components/ArticleCard.tsx'
 import type { PostCard } from '@/features/content/to-card.ts'
-import {
-  canShowMore,
-  initialVisibleGridCount,
-  nextVisibleGridCount,
-  splitArchiveSections,
-} from './archive-layout.ts'
+import { canShowMore, nextVisibleGridCount, splitArchiveSections } from './archive-layout.ts'
 import { parseArchiveFilterParams } from './parse-archive-filters.ts'
+import { buildArchiveHref } from './build-archive-href.ts'
 import styles from './archive.module.css'
 import cardStyles from '@/components/ArticleCard.module.css'
 
@@ -17,24 +10,25 @@ type ArchiveListingProps = {
   cards: PostCard[]
   categoryParam: string
   formatParam: string
+  visibleGridCount: number
 }
 
-export function ArchiveListing({ cards, categoryParam, formatParam }: ArchiveListingProps) {
-  const { hasActiveFilters } = useMemo(
-    () => parseArchiveFilterParams(categoryParam, formatParam),
-    [categoryParam, formatParam],
+export function ArchiveListing({
+  cards,
+  categoryParam,
+  formatParam,
+  visibleGridCount,
+}: ArchiveListingProps) {
+  const { category, format, hasActiveFilters } = parseArchiveFilterParams(
+    categoryParam,
+    formatParam,
   )
-
-  const sections = useMemo(
-    () => splitArchiveSections(cards, hasActiveFilters),
-    [cards, hasActiveFilters],
-  )
-
-  const [visibleCount, setVisibleCount] = useState(() =>
-    initialVisibleGridCount(sections.gridCards.length),
-  )
+  const sections = splitArchiveSections(cards, hasActiveFilters)
+  const gridTotal = sections.gridCards.length
+  const visibleCount = Math.min(visibleGridCount, gridTotal)
   const visibleGrid = sections.gridCards.slice(0, visibleCount)
-  const showMore = canShowMore(visibleCount, sections.gridCards.length)
+  const showMore = canShowMore(visibleCount, gridTotal)
+  const moreHref = buildArchiveHref(category, format, nextVisibleGridCount(visibleCount, gridTotal))
 
   return (
     <div className={styles.archive} data-testid="archive-listing">
@@ -54,16 +48,9 @@ export function ArchiveListing({ cards, categoryParam, formatParam }: ArchiveLis
       </div>
       {showMore ? (
         <div className={styles.more}>
-          <button
-            type="button"
-            className={styles.loadMore}
-            data-testid="archive-show-more"
-            onClick={() => {
-              setVisibleCount((current) => nextVisibleGridCount(current, sections.gridCards.length))
-            }}
-          >
+          <a href={moreHref} className={styles.loadMore} data-testid="archive-show-more">
             Pokaż więcej
-          </button>
+          </a>
         </div>
       ) : null}
     </div>

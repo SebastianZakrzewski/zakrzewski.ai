@@ -1,8 +1,15 @@
 import { filterPostCards } from '@/features/content/filter-post-cards.ts'
 import { listPublicPostCards } from '@/features/content/public-posts.server.ts'
 import { ArchiveListing } from '@/features/archive/ArchiveListing.tsx'
+import { parseVisibleGridParam, splitArchiveSections } from '@/features/archive/archive-layout.ts'
 import { parseArchiveFilterParams } from '@/features/archive/parse-archive-filters.ts'
-import { ArchiveFilters } from '../../components/ArchiveFilters'
+import { ArchiveActiveFilters } from '@/features/archive/ArchiveActiveFilters.tsx'
+import { ArchiveFilterFocus } from '@/features/archive/ArchiveFilterFocus.tsx'
+import {
+  ARCHIVE_CATEGORY_SELECT_ID,
+  ARCHIVE_FORMAT_SELECT_ID,
+  ArchiveFilters,
+} from '@/features/archive/ArchiveFilters.tsx'
 import styles from '../page-shell.module.css'
 import archiveStyles from '@/features/archive/archive.module.css'
 
@@ -19,14 +26,30 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
   const params = await searchParams
   const categoryParam = readParam(params, 'kategoria')
   const formatParam = readParam(params, 'format')
-  const { category, format } = parseArchiveFilterParams(categoryParam, formatParam)
+  const { category, format, hasActiveFilters } = parseArchiveFilterParams(
+    categoryParam,
+    formatParam,
+  )
+  const visibleParam = readParam(params, 'widoczne')
   const cards = listPublicPostCards()
   const filtered = filterPostCards(cards, category, format)
+  const visibleGridCount = parseVisibleGridParam(
+    visibleParam,
+    splitArchiveSections(filtered, hasActiveFilters).gridCards.length,
+  )
 
   return (
     <main id="tresc" tabIndex={-1} className={styles.page}>
       <h1>Artykuły</h1>
-      <ArchiveFilters />
+      <ArchiveFilterFocus
+        filterKey={`${categoryParam}|${formatParam}`}
+        categorySelectId={ARCHIVE_CATEGORY_SELECT_ID}
+        formatSelectId={ARCHIVE_FORMAT_SELECT_ID}
+      />
+      <ArchiveFilters showControls={cards.length > 0} />
+      {hasActiveFilters ? (
+        <ArchiveActiveFilters category={category} format={format} matchCount={filtered.length} />
+      ) : null}
       {cards.length === 0 ? (
         <p className={archiveStyles.empty}>Brak publikacji w bieżącym katalogu.</p>
       ) : filtered.length === 0 ? (
@@ -37,6 +60,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
           cards={filtered}
           categoryParam={categoryParam}
           formatParam={formatParam}
+          visibleGridCount={visibleGridCount}
         />
       )}
     </main>
