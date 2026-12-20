@@ -1,0 +1,31 @@
+{
+  "probeIntervalMinutes": 1,
+  "consecutiveFailuresForAlert": 2,
+  "monthlyAvailabilityTarget": 0.995,
+  "targets": [
+    {
+      "path": "/",
+      "canaryFragment": "Zrozumieć AI. Zrozumieć przyszłość."
+    },
+    {
+      "path": "/artykuly/przykladowy-wpis",
+      "canaryFragment": "Przykładowy wpis"
+    }
+  ],
+  "downtimeAlertRecipient": {
+    "role": "owner",
+    "displayName": "Sebastian Zakrzewski",
+    "channel": "email",
+    "address": "owner-uptime@zakrzewski.ai"
+  },
+  "costAlertRecipient": {
+    "displayName": "Sebastian Zakrzewski",
+    "channel": "email",
+    "address": "owner-cost@zakrzewski.ai"
+  },
+  "appErrorReceipt": {
+    "provider": "vercel-runtime-logs",
+    "configured": true,
+    "description": "Błędy aplikacji obserwuje Vercel; webhook do zewnętrznego kanału ustawić przed produkcją."
+  }
+}

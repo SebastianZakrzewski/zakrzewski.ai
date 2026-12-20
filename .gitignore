@@ -12,6 +12,7 @@ next-env.d.ts
 coverage/
 test-results/
 playwright-report/
+ops/us30-drill-journal.json
 .DS_Store
 *.pem
 *.key
