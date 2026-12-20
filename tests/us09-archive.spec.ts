@@ -3,6 +3,7 @@ import {
   cpSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -20,7 +21,7 @@ const COVER = join(ROOT, 'tests/fixtures/t05-posts/publikacja-alfa/okladka.webp'
 const TODAY = '2026-12-20'
 const PREVIEW_TOKEN = process.env.PREVIEW_ACCESS_TOKEN ?? 'playwright-preview-token'
 
-let nextPort = 3200
+const ISOLATED_BASE_PORT = 3310
 
 function writePosts(postsDir: string, count: number): string[] {
   mkdirSync(postsDir, { recursive: true })
@@ -99,6 +100,12 @@ function startServer(work: string, port: number): ChildProcess {
   })
 }
 
+function publicSlugCountInBuild(work: string): number {
+  const source = readFileSync(join(work, 'src/features/content/generated/content-build.ts'), 'utf8')
+  const publicSection = source.split('export const draftPosts')[0] ?? source
+  return [...publicSection.matchAll(/"slug":/g)].length
+}
+
 async function waitForServer(port: number): Promise<void> {
   const deadline = Date.now() + 120_000
   while (Date.now() < deadline) {
@@ -113,31 +120,57 @@ async function waitForServer(port: number): Promise<void> {
   throw new Error(`Serwer na porcie ${port} nie wystartował na czas.`)
 }
 
+async function stopServerAndRemoveWork(child: ChildProcess, work: string): Promise<void> {
+  if (!child.killed) {
+    child.kill('SIGTERM')
+    await new Promise<void>((resolve) => {
+      const forceKill = setTimeout(() => {
+        if (!child.killed) child.kill('SIGKILL')
+        resolve()
+      }, 3000)
+      child.once('exit', () => {
+        clearTimeout(forceKill)
+        resolve()
+      })
+    })
+  }
+  await new Promise((resolve) => setTimeout(resolve, 300))
+  try {
+    rmSync(work, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 })
+  } catch {
+    // Proces mógł zostawić uchwyty; nie psuj wyniku testu po udanych asercjach.
+  }
+}
+
 function prepareCatalogServer(postCount: number): {
   baseURL: string
   slugs: string[]
-  cleanup: () => void
+  cleanup: () => Promise<void>
+  port: number
 } {
-  const port = nextPort++
+  const port = ISOLATED_BASE_PORT + postCount
   const work = cloneWorkspace()
   const postsDir = join(work, 'tests', 'us09-synthetic-posts')
   rmSync(postsDir, { recursive: true, force: true })
   const slugs = postCount > 0 ? writePosts(postsDir, postCount) : []
   if (postCount === 0) mkdirSync(postsDir, { recursive: true })
   buildWorkspace(work, postsDir)
+  const builtCount = publicSlugCountInBuild(work)
+  if (builtCount !== postCount) {
+    throw new Error(`Oczekiwano ${postCount} publikacji w buildzie, jest ${builtCount}.`)
+  }
   const child = startServer(work, port)
   const baseURL = `http://127.0.0.1:${port}`
   return {
     baseURL,
     slugs,
-    cleanup: () => {
-      child.kill('SIGTERM')
-      rmSync(work, { recursive: true, force: true })
-    },
+    port,
+    cleanup: () => stopServerAndRemoveWork(child, work),
   }
 }
 
 test.describe('US09 · Przeglądanie archiwum', () => {
+  test.describe.configure({ mode: 'serial' })
   test('AC09-B (3 wpisy): para kart w równych kolumnach na desktopie', async ({ page }) => {
     await page.setViewportSize(desktop)
     await page.goto('/artykuly')
@@ -155,11 +188,12 @@ test.describe('US09 · Przeglądanie archiwum', () => {
   })
 
   test('AC09-P: 8 wpisów — wyróżnienie, sześć kart, doładowanie ósmego', async ({ page }) => {
+    test.setTimeout(180_000)
     const server = prepareCatalogServer(8)
     try {
-      await waitForServer(Number(new URL(server.baseURL).port))
+      await waitForServer(server.port)
       await page.setViewportSize(desktop)
-      await page.goto(`${server.baseURL}/artykuly`)
+      await page.goto(`${server.baseURL}/artykuly`, { waitUntil: 'networkidle' })
 
       const cards = page.getByTestId('article-card')
       await expect(cards).toHaveCount(7)
@@ -178,30 +212,32 @@ test.describe('US09 · Przeglądanie archiwum', () => {
       expect(new Set(afterSlugs).size).toBe(8)
       await expect(page.getByTestId('archive-show-more')).toHaveCount(0)
     } finally {
-      server.cleanup()
+      await server.cleanup()
     }
   })
 
   test('AC09-N: brak publikacji — komunikat, bez wyróżnienia i przycisku', async ({ page }) => {
+    test.setTimeout(180_000)
     const server = prepareCatalogServer(0)
     try {
-      await waitForServer(Number(new URL(server.baseURL).port))
-      await page.goto(`${server.baseURL}/artykuly`)
+      await waitForServer(server.port)
+      await page.goto(`${server.baseURL}/artykuly`, { waitUntil: 'networkidle' })
       await expect(page.getByText('Brak publikacji w bieżącym katalogu.')).toBeVisible()
       await expect(page.getByTestId('archive-featured')).toHaveCount(0)
       await expect(page.getByTestId('archive-show-more')).toHaveCount(0)
       await expect(page.getByTestId('article-card')).toHaveCount(0)
     } finally {
-      server.cleanup()
+      await server.cleanup()
     }
   })
 
   test('AC09-B (7 wpisów): pełna lista bez przycisku na desktopie', async ({ page }) => {
+    test.setTimeout(180_000)
     const server = prepareCatalogServer(7)
     try {
-      await waitForServer(Number(new URL(server.baseURL).port))
+      await waitForServer(server.port)
       await page.setViewportSize(desktop)
-      await page.goto(`${server.baseURL}/artykuly`)
+      await page.goto(`${server.baseURL}/artykuly`, { waitUntil: 'networkidle' })
       await expect(page.getByTestId('article-card')).toHaveCount(7)
       await expect(page.getByTestId('archive-show-more')).toHaveCount(0)
       const slugs = await page
@@ -209,7 +245,7 @@ test.describe('US09 · Przeglądanie archiwum', () => {
         .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-slug')))
       expect(slugs).toEqual(server.slugs)
     } finally {
-      server.cleanup()
+      await server.cleanup()
     }
   })
 
