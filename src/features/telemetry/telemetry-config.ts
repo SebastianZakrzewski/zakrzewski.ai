@@ -5,14 +5,18 @@
 
 export const TELEMETRY_BEACON_PATH = '/api/telemetry'
 
-/** Tryb przechwytywania zdarzeń w testach E2E (bez zewnętrznego dostawcy). */
+/** Przechwytywanie beaconów — testy E2E lub środowisko nieprodukcyjne; nigdy na APP_ENV=production (N20). */
 export function telemetryCaptureEnabled(): boolean {
-  return process.env.TELEMETRY_CAPTURE === '1'
+  if (process.env.TELEMETRY_CAPTURE !== '1') return false
+  if (process.env.APP_ENV === 'production') return false
+  if (process.env.TELEMETRY_TEST_CAPTURE === '1') return true
+  if (process.env.NODE_ENV === 'production') return false
+  return true
 }
 
 export const TELEMETRY_PROVIDER_ID = 'first-party-beacon' as const
 
-/** Retencja zbiorczych zdarzeń po stronie hostingu (miesiące). */
+/** Retencja zbiorczych zdarzeń w logach hostingu (miesiące). */
 export const TELEMETRY_RETENTION_MONTHS = 12
 
 export const ALLOWED_EVENT_NAMES = [

@@ -23,7 +23,7 @@ export default defineConfig({
   projects: [
     {
       name: 'release',
-      testIgnore: '**/us18-*.spec.ts',
+      testIgnore: ['**/us18-*.spec.ts', '**/us19-*.spec.ts'],
       use: {
         ...sharedUse,
         baseURL,
@@ -38,6 +38,7 @@ export default defineConfig({
           SITE_URL: baseURL,
           CONTENT_POSTS_DIR: 'tests/fixtures/t05-posts',
           TELEMETRY_CAPTURE: '1',
+          TELEMETRY_TEST_CAPTURE: '1',
         },
       },
     },
@@ -48,6 +49,16 @@ export default defineConfig({
       use: {
         ...sharedUse,
         baseURL: 'http://127.0.0.1:3201',
+      },
+    },
+    {
+      name: 'us19',
+      dependencies: ['release'],
+      testMatch: '**/us19-*.spec.ts',
+      use: {
+        ...sharedUse,
+        javaScriptEnabled: true,
+        baseURL: 'http://127.0.0.1:3202',
       },
     },
   ],

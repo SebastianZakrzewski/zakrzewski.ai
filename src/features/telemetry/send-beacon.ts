@@ -25,7 +25,7 @@ export function sendTelemetryEvents(events: TelemetryEventPayload[]): void {
 
 export function trackTelemetryEvent(
   name: TelemetryEventPayload['name'],
-  props?: Record<string, string | number | boolean>,
+  props: TelemetryEventPayload['props'],
 ): void {
-  sendTelemetryEvents([{ name, props: props ?? {} }])
+  sendTelemetryEvents([{ name, props } as TelemetryEventPayload])
 }

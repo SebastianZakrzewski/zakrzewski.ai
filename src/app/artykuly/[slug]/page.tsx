@@ -10,7 +10,6 @@ import {
   requirePublicPost,
 } from '@/features/content/public-posts.server.ts'
 import { ArticleTelemetry } from '@/features/telemetry/ArticleTelemetry.tsx'
-import { readReleaseId } from '@/features/telemetry/release-id.ts'
 import { articleJsonLd } from '@/features/seo/article-json-ld.ts'
 import { JsonLd } from '@/features/seo/json-ld.tsx'
 import { absoluteOpenGraphImage, twitterCardFromOpenGraph } from '@/features/seo/share-metadata.ts'
@@ -59,10 +58,9 @@ export default async function PublicArticlePage({ params }: PageProps) {
   const entry = requirePublicPost(slug)
   const minutes = publicReadingMinutes(slug)
   const readAlso = listRelatedPostCards(slug)
-  const releaseId = readReleaseId()
   return (
     <main id="tresc" tabIndex={-1} className={styles.page}>
-      <ArticleTelemetry slug={slug} readAlsoCount={readAlso.length} releaseId={releaseId} />
+      <ArticleTelemetry slug={slug} readAlsoCount={readAlso.length} />
       <JsonLd data={articleJsonLd(slug, entry.post)} />
       <ArticleReading
         slug={slug}

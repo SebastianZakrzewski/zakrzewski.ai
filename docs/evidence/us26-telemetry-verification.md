@@ -1,84 +1,44 @@
 # US26 · Weryfikacja pomiaru drugiej lektury (SEL-255)
 
 **Data:** 2026-12-20  
-**Wersja:** gałąź `cursor/us26-telemetry-second-read-460f`  
-**Narzędzie:** pierwszoplanowy beacon `POST /api/telemetry` (schema privacy-first, kompatybilne z Vercel Web Analytics / Plausible)  
-**Retencja:** 12 miesięcy (opis w `/polityka-prywatnosci`, sekcja 6)
+**Gałąź:** `cursor/us26-telemetry-second-read-460f`  
+**Narzędzie:** pierwszoplanowy beacon `POST /api/telemetry` + strukturalny log stdout (`kind: zakrz_telemetry`)  
+**Retencja logów hostingu:** 12 miesięcy (sekcja 6 `/polityka-prywatnosci`)
 
-## Zdarzenia (bez cookies, bez PII, bez surowych fraz)
+## Walidacja i sink (N20, Q07)
 
-| Nazwa | Znaczenie |
-| --- | --- |
-| `view_post` | Mierzalna odsłona artykułu z sekcją „Czytaj także” (`hasRecommendations: true`) |
-| `related_open` | Potwierdzone otwarcie innego wpisu z rekomendacji (≤ 1 na odsłonę źródłową) |
-| `author_open` | Przejście do biogramu z artykułu |
-| `contact_click` | Kliknięcie adresu e-mail (intencja, nie „potwierdzony kontakt”) |
-| `search_outcome` | `select` lub `no_hits`, bez treści zapytania |
-| `web_vital` | `LCP`, `CLS`, `INP` (INP po interakcji) + `pageType`, `deviceType` |
+- Klient wysyła wyłącznie zdarzenia przejścia przez `z.discriminatedUnion('name', …)` ze ścisłymi `props` (`.strict()`); nieznane klucze → HTTP 400.
+- `releaseId` dołącza serwer: `RELEASE_ID` → `VERCEL_GIT_COMMIT_SHA` (7 znaków) → `local`.
+- Produkcja: każde zdarzenie jako JSON w stdout; `GET /api/telemetry/capture` tylko gdy `TELEMETRY_CAPTURE=1` oraz środowisko nieprodukcyjne.
+- `related_open`: pending w `sessionStorage` (TTL 15 s) tylko przy kliknięciu bez `defaultPrevented` i bez modyfikatorów; potwierdzenie przez `document.referrer` lub krótkotrwały handoff SPA.
 
-## Rachunek kontrolny AC26-P
+## Rachunek AC26-P / AC26-B
 
-**Given:** 4 × `view_post` z `hasRecommendations: true`, 2 × `related_open`  
-**When:** `aggregateSecondReadFromEvents`  
-**Then:**
+Bez zmian: 2/4 → 50%; mianownik 0 → `brak danych`; max jedno `related_open` na viewId.
 
-- licznik = 2, mianownik = 4  
-- `rate` = 0,5 → raport **50%**
-
-## Rachunek kontrolny AC26-B
-
-**Given:** 1 × `view_post` (z rekomendacjami) + 1 × `related_open`; brak `view_post` bez rekomendacji w mianowniku  
-**Then:** licznik = 1, mianownik = 1 → **100%**
-
-**Given:** mianownik = 0  
-**Then:** `rate` = `null`, `reportLabel` = **brak danych** (nie `NaN`, nie `0%`)
-
-Drugie potwierdzone przejście z tej samej odsłony jest odrzucane w `consumeConfirmedRelatedOpen` (test Vitest AC26-B).
-
-## AC26-N (negatywny)
-
-- Samo `click` na kartę „Czytaj także” bez nawigacji: brak `related_open`.  
-- Zmiana motywu: brak dodatkowego `view_post` / `related_open`.  
-- Spotlight: `search_outcome` bez frazy w payloadzie; brak zdarzeń klawiszy.  
-- Kliknięcie `mailto`: tylko `contact_click`, brak `contact_confirmed` i brak adresu e-mail w beaconie.
-
-## Kontrole
-
-| Polecenie | Wynik |
-| --- | --- |
-| `npm ci` | OK |
-| `npm run check` | OK (19 plików Vitest, łącznie 100 testów) |
-| `npm run build` | OK |
-| `npm run test:release` | OK (84 scenariusze Playwright + kompilacja fixture T05) |
-| `npm audit --omit=dev` | 0 vulnerabilities |
-| `vitest run tests/us26-second-read.test.ts` | 6 testów AC26-P / AC26-B / AC26-N |
-| `playwright test tests/us26-telemetry.spec.ts` | 3 testy beacon E2E + polityka |
-
-## Zanonimizowana próbka payloadu (test)
+## Próbka po wzbogaceniu serwerowym
 
 ```json
 {
-  "events": [
-    {
-      "name": "view_post",
-      "props": {
-        "pageType": "article",
-        "deviceType": "desktop",
-        "hasRecommendations": true,
-        "articleSlug": "publikacja-alfa",
-        "releaseId": "local"
-      }
-    },
-    {
-      "name": "related_open",
-      "props": {
-        "pageType": "article",
-        "deviceType": "desktop",
-        "sourceSlug": "publikacja-alfa",
-        "targetSlug": "publikacja-beta",
-        "releaseId": "local"
-      }
-    }
-  ]
+  "kind": "zakrz_telemetry",
+  "ts": "2026-12-20T06:00:00.000Z",
+  "releaseId": "local",
+  "name": "view_post",
+  "props": {
+    "pageType": "article",
+    "deviceType": "desktop",
+    "hasRecommendations": true,
+    "articleSlug": "publikacja-alfa"
+  }
 }
 ```
+
+## Kontrole (po poprawkach review)
+
+| Polecenie | Wynik |
+| --- | --- |
+| `npm run check` | (uruchamiane przed pushem) |
+| `npm run build` | (uruchamiane przed pushem) |
+| `npm run test:release` | (uruchamiane przed pushem) |
+| `npm audit --omit=dev` | (uruchamiane przed pushem) |
+| `git diff origin/main -- src/features/content/generated/` | pusty |

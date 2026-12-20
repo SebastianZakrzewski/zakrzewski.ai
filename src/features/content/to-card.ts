@@ -12,6 +12,7 @@ export type PostCard = {
   format: ValidatedPublishedPost['format']
   series?: ValidatedPublishedPost['series']
   experimentStage?: (typeof EXPERIMENT_STAGES)[number]
+  experimentQuestion?: string
   coverUrl: string
   coverAlt: string
 }
@@ -27,6 +28,7 @@ export function toCard(post: ValidatedPublishedPost, minutes: number): PostCard 
     format: post.format,
     series: post.series,
     experimentStage: post.experiment?.stage,
+    experimentQuestion: post.experiment?.question,
     coverUrl: publicCoverUrl(post.slug, post.cover.file),
     coverAlt: post.cover.alt,
   }

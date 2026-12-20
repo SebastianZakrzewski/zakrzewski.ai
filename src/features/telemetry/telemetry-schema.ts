@@ -1,7 +1,5 @@
 import { z } from 'zod'
-import { ALLOWED_EVENT_NAMES } from './telemetry-config.ts'
 
-const deviceClassSchema = z.enum(['mobile', 'desktop'])
 const pageTypeSchema = z.enum([
   'home',
   'archive',
@@ -13,48 +11,116 @@ const pageTypeSchema = z.enum([
   'other',
 ])
 
-const forbiddenKeys = ['query', 'phrase', 'search', 'q', 'keystroke', 'email', 'ip', 'userId']
+const deviceClassSchema = z.enum(['mobile', 'desktop'])
 
-function propsWithoutForbidden(raw: unknown): Record<string, unknown> {
-  if (typeof raw !== 'object' || raw === null) return {}
-  const out: Record<string, unknown> = {}
-  for (const [key, value] of Object.entries(raw)) {
-    const lower = key.toLowerCase()
-    if (forbiddenKeys.some((f) => lower.includes(f))) continue
-    if (typeof value === 'string' && value.length > 200) continue
-    out[key] = value
-  }
-  return out
-}
-
-export const telemetryEventSchema = z
+const pageContextSchema = z
   .object({
-    name: z.enum(ALLOWED_EVENT_NAMES),
-    props: z.record(z.string(), z.unknown()).optional(),
+    pageType: pageTypeSchema,
+    deviceType: deviceClassSchema,
   })
-  .transform((event) => ({
-    name: event.name,
-    props: propsWithoutForbidden(event.props ?? {}),
-  }))
+  .strict()
 
-export const telemetryBatchSchema = z.object({
-  events: z.array(telemetryEventSchema).min(1).max(32),
-})
+const slugSchema = z
+  .string()
+  .min(1)
+  .max(120)
+  .regex(/^[a-z0-9][a-z0-9-]*$/)
+
+const viewPostEventSchema = z
+  .object({
+    name: z.literal('view_post'),
+    props: pageContextSchema
+      .extend({
+        hasRecommendations: z.literal(true),
+        articleSlug: slugSchema,
+      })
+      .strict(),
+  })
+  .strict()
+
+const relatedOpenEventSchema = z
+  .object({
+    name: z.literal('related_open'),
+    props: pageContextSchema
+      .extend({
+        sourceSlug: slugSchema,
+        targetSlug: slugSchema,
+      })
+      .strict(),
+  })
+  .strict()
+
+const searchOutcomeEventSchema = z
+  .object({
+    name: z.literal('search_outcome'),
+    props: pageContextSchema
+      .extend({
+        outcome: z.enum(['select', 'no_hits']),
+        hitCount: z.number().int().min(0).max(5000),
+      })
+      .strict(),
+  })
+  .strict()
+
+const contactClickEventSchema = z
+  .object({
+    name: z.literal('contact_click'),
+    props: pageContextSchema
+      .extend({
+        channel: z.literal('email'),
+      })
+      .strict(),
+  })
+  .strict()
+
+const authorOpenEventSchema = z
+  .object({
+    name: z.literal('author_open'),
+    props: pageContextSchema.strict(),
+  })
+  .strict()
+
+const webVitalMetricSchema = z.enum(['LCP', 'CLS', 'INP'])
+
+const webVitalEventSchema = z
+  .object({
+    name: z.literal('web_vital'),
+    props: z
+      .object({
+        pageType: pageTypeSchema,
+        deviceType: deviceClassSchema,
+        metric: webVitalMetricSchema,
+        value: z.number(),
+      })
+      .strict()
+      .superRefine((props, ctx) => {
+        if (props.metric === 'INP' && props.value <= 0) {
+          ctx.addIssue({ code: 'custom', message: 'INP value must be > 0' })
+        }
+        if ((props.metric === 'LCP' || props.metric === 'CLS') && props.value < 0) {
+          ctx.addIssue({ code: 'custom', message: 'LCP/CLS value must be >= 0' })
+        }
+      }),
+  })
+  .strict()
+
+export const telemetryEventSchema = z.discriminatedUnion('name', [
+  viewPostEventSchema,
+  relatedOpenEventSchema,
+  searchOutcomeEventSchema,
+  contactClickEventSchema,
+  authorOpenEventSchema,
+  webVitalEventSchema,
+])
+
+export const telemetryBatchSchema = z
+  .object({
+    events: z.array(telemetryEventSchema).min(1).max(32),
+  })
+  .strict()
 
 export type TelemetryEventPayload = z.infer<typeof telemetryEventSchema>
 
-export const webVitalMetricSchema = z.enum(['LCP', 'CLS', 'INP'])
+export type EnrichedTelemetryEvent = TelemetryEventPayload & { releaseId: string }
 
-export function sanitizeTelemetryProps(
-  props: Record<string, unknown>,
-): Record<string, string | number | boolean> {
-  const out: Record<string, string | number | boolean> = {}
-  for (const [key, value] of Object.entries(propsWithoutForbidden(props))) {
-    if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
-      out[key] = value
-    }
-  }
-  return out
-}
-
-export { deviceClassSchema, pageTypeSchema }
+export { deviceClassSchema, pageTypeSchema, webVitalMetricSchema }

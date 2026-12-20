@@ -6,7 +6,9 @@ import {
 import {
   consumeConfirmedRelatedOpen,
   createArticleViewId,
+  createPendingRelated,
   setPendingRelated,
+  setReadAlsoSpaHandoff,
   wasRelatedOpenSent,
 } from '../src/features/telemetry/related-attribution.ts'
 import { telemetryBatchSchema } from '../src/features/telemetry/telemetry-schema.ts'
@@ -78,41 +80,100 @@ describe('AC26-B · co najwyżej jedno related_open na odsłonę', () => {
     })
 
     const viewId = createArticleViewId()
-    setPendingRelated({ viewId, sourceSlug: 'alfa', targetSlug: 'beta' })
-    expect(consumeConfirmedRelatedOpen('beta')).toEqual({
+    setPendingRelated(createPendingRelated(viewId, 'alfa', 'beta'))
+    setReadAlsoSpaHandoff('alfa', 'beta')
+    expect(consumeConfirmedRelatedOpen('beta', { referrer: '' })).toEqual({
       viewId,
       sourceSlug: 'alfa',
       targetSlug: 'beta',
+      sourcePath: '/artykuly/alfa',
+      expiresAt: expect.any(Number),
     })
 
-    setPendingRelated({ viewId, sourceSlug: 'alfa', targetSlug: 'gamma' })
-    expect(consumeConfirmedRelatedOpen('gamma')).toBeNull()
+    setPendingRelated(createPendingRelated(viewId, 'alfa', 'gamma'))
+    setReadAlsoSpaHandoff('alfa', 'gamma')
+    expect(consumeConfirmedRelatedOpen('gamma', { referrer: '' })).toBeNull()
     expect(wasRelatedOpenSent(viewId)).toBe(true)
 
     vi.unstubAllGlobals()
   })
 })
 
-describe('AC26-N · walidacja beaconu bez wrażliwych pól', () => {
-  it('usuwa pola z frazą i zapytaniem z props', () => {
-    const parsed = telemetryBatchSchema.parse({
+describe('AC26-N · ścisła walidacja beaconu (N20)', () => {
+  it('odrzuca nieznane pola w props', () => {
+    const result = telemetryBatchSchema.safeParse({
       events: [
         {
           name: 'search_outcome',
           props: {
             outcome: 'no_hits',
+            hitCount: 0,
+            pageType: 'article',
+            deviceType: 'desktop',
             query: 'tajne-hasło',
-            phrase: 'inne',
+          },
+        },
+      ],
+    })
+    expect(result.success).toBe(false)
+  })
+
+  it('akceptuje wyłącznie dozwolone pola search_outcome', () => {
+    const result = telemetryBatchSchema.parse({
+      events: [
+        {
+          name: 'search_outcome',
+          props: {
+            outcome: 'no_hits',
+            hitCount: 0,
             pageType: 'article',
             deviceType: 'desktop',
           },
         },
       ],
     })
-    expect(parsed.events[0]?.props).toEqual({
+    expect(result.events[0]?.props).toEqual({
       outcome: 'no_hits',
+      hitCount: 0,
       pageType: 'article',
       deviceType: 'desktop',
     })
+  })
+
+  it('wymaga value > 0 dla INP i >= 0 dla CLS', () => {
+    expect(
+      telemetryBatchSchema.safeParse({
+        events: [
+          {
+            name: 'web_vital',
+            props: {
+              metric: 'INP',
+              value: 0,
+              pageType: 'article',
+              deviceType: 'desktop',
+            },
+          },
+        ],
+      }).success,
+    ).toBe(false)
+
+    const cls = telemetryBatchSchema.parse({
+      events: [
+        {
+          name: 'web_vital',
+          props: {
+            metric: 'CLS',
+            value: 0.0482,
+            pageType: 'article',
+            deviceType: 'desktop',
+          },
+        },
+      ],
+    })
+    const clsProps = cls.events[0]
+    expect(clsProps?.name).toBe('web_vital')
+    if (clsProps?.name === 'web_vital') {
+      expect(clsProps.props.value).toBe(0.0482)
+    }
   })
 })

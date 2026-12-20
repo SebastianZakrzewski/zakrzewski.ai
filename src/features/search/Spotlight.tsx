@@ -10,7 +10,6 @@ import { handleSpotlightTabKey } from './spotlight-focus-trap.ts'
 import { shouldApplySpotlightIndexResponse, spotlightIndexPhase } from './spotlight-index-phase.ts'
 import { spotlightOptionId } from './spotlight-option-id.ts'
 import { spotlightStatusText } from './spotlight-status-text.ts'
-import { readReleaseIdFromDocument } from '../telemetry/read-release-id-client.ts'
 import { trackTelemetryEvent } from '../telemetry/send-beacon.ts'
 import { telemetryBaseContext } from '../telemetry/TelemetryRoot.tsx'
 import { searchIndexRecords, type SearchIndexHit } from './query-search-index.ts'
@@ -60,9 +59,8 @@ export function Spotlight({
 
   const emitSearchOutcome = useCallback((outcome: 'select' | 'no_hits', hitCount: number) => {
     const pathname = typeof window !== 'undefined' ? window.location.pathname : '/'
-    const releaseId = readReleaseIdFromDocument()
     trackTelemetryEvent('search_outcome', {
-      ...telemetryBaseContext(pathname, releaseId),
+      ...telemetryBaseContext(pathname),
       outcome,
       hitCount,
     })

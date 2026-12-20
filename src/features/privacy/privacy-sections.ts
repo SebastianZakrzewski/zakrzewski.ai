@@ -48,9 +48,10 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     id: 'sekcja-6',
     title: 'Pomiary bez plików cookie',
     paragraphs: [
-      'Serwis korzysta z pierwszoplanowego beacona (POST /api/telemetry) zapisującego zdarzenia w formie zbiorczej, bez plików cookie i bez identyfikatorów pozwalających śledzić osobę. Schemat pól jest zgodny z podejściem privacy-first (kompatybilnym z Vercel Web Analytics / Plausible).',
-      'Rejestrowane nazwy zdarzeń to m.in.: view_post (odsłona artykułu z rekomendacjami „Czytaj także”), related_open (co najwyżej jedno potwierdzone przejście do innego wpisu z rekomendacji na odsłonę), author_open, contact_click (zamiar kontaktu e-mail — bez potwierdzenia wysłania wiadomości), search_outcome oraz web_vital (LCP, CLS, INP po interakcji) z typem strony i klasą urządzenia (mobile lub desktop).',
-      'Zdarzenia nie zawierają pełnych adresów URL z parametrami zapytania, surowych fraz wyszukiwania, treści wiadomości ani danych pozwalających bezpośrednio zidentyfikować czytelnika. Zbiorcze dane telemetryczne są przechowywane po stronie hostingu przez 12 miesięcy, po czym są usuwane lub dalej agregowane.',
+      'Serwis korzysta z pierwszoplanowego beacona (POST /api/telemetry). Każde zaakceptowane zdarzenie trafia do strukturalnego logu serwera (JSON w stdout hostingu) w postaci zbiorczej, bez plików cookie i bez identyfikatorów pozwalających śledzić osobę między wizytami. Identyfikator wydania (releaseId) jest dołączany wyłącznie po stronie serwera z konfiguracji środowiska.',
+      'Tymczasowo, wyłącznie w danej karcie przeglądarki i w sessionStorage, zapisywany jest krótkotrwały (ok. 15 s) kontekst przejścia z sekcji „Czytaj także”, aby rozróżnić potwierdzoną nawigację od samego kliknięcia. Te dane nie trafiają do plików cookie ani do profilowania.',
+      'Rejestrowane nazwy zdarzeń to m.in.: view_post, related_open (co najwyżej jedno potwierdzone przejście na odsłonę z rekomendacjami), author_open, contact_click (zamiar e-mail — bez potwierdzenia wysłania wiadomości), search_outcome (bez treści frazy) oraz web_vital (LCP, CLS, INP po interakcji) z pageType i deviceType (mobile lub desktop).',
+      'Zdarzenia nie zawierają pełnych adresów URL z parametrami zapytania, surowych fraz wyszukiwania, treści wiadomości ani danych pozwalających bezpośrednio zidentyfikować czytelnika. Logi hostingu przechowujemy zbiorczo przez 12 miesięcy, po czym są usuwane lub dalej agregowane.',
     ],
   },
   {

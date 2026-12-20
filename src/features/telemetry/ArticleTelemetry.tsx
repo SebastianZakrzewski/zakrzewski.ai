@@ -13,10 +13,9 @@ import { telemetryBaseContext } from './TelemetryRoot.tsx'
 type ArticleTelemetryProps = {
   slug: string
   readAlsoCount: number
-  releaseId: string
 }
 
-export function ArticleTelemetry({ slug, readAlsoCount, releaseId }: ArticleTelemetryProps) {
+export function ArticleTelemetry({ slug, readAlsoCount }: ArticleTelemetryProps) {
   const pathname = usePathname() ?? '/'
   const sentViewPostForHistory = useRef<number | null>(null)
 
@@ -25,10 +24,12 @@ export function ArticleTelemetry({ slug, readAlsoCount, releaseId }: ArticleTele
   }, [slug])
 
   useEffect(() => {
-    const pending = consumeConfirmedRelatedOpen(slug)
+    const pending = consumeConfirmedRelatedOpen(slug, {
+      referrer: typeof document !== 'undefined' ? document.referrer : '',
+    })
     if (pending) {
       trackTelemetryEvent('related_open', {
-        ...telemetryBaseContext(pathname, releaseId),
+        ...telemetryBaseContext(pathname),
         sourceSlug: pending.sourceSlug,
         targetSlug: pending.targetSlug,
       })
@@ -47,13 +48,13 @@ export function ArticleTelemetry({ slug, readAlsoCount, releaseId }: ArticleTele
       {
         name: 'view_post',
         props: {
-          ...telemetryBaseContext(pathname, releaseId),
+          ...telemetryBaseContext(pathname),
           hasRecommendations: true,
           articleSlug: slug,
         },
       },
     ])
-  }, [slug, readAlsoCount, pathname, releaseId])
+  }, [slug, readAlsoCount, pathname])
 
   return null
 }

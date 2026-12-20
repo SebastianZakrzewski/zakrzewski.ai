@@ -5,39 +5,50 @@ import { useEffect, useRef, type RefObject } from 'react'
 import { onCLS, onINP, onLCP, type Metric } from 'web-vitals'
 import { deviceClassFromWindow } from './device-class.ts'
 import { pageTypeFromPathname } from './page-type.ts'
-import { createArticleViewId, readArticleViewId, setPendingRelated } from './related-attribution.ts'
+import {
+  createArticleViewId,
+  createPendingRelated,
+  isPrimaryUnmodifiedClick,
+  readArticleViewId,
+  setPendingRelated,
+  setReadAlsoSpaHandoff,
+} from './related-attribution.ts'
 import { trackTelemetryEvent } from './send-beacon.ts'
 
-type TelemetryRootProps = {
-  releaseId: string
+function roundClsValue(value: number): number {
+  return Math.round(value * 10_000) / 10_000
 }
 
-function releaseProps(releaseId: string): Record<string, string> {
-  return releaseId ? { releaseId } : {}
-}
-
-export function telemetryBaseContext(pathname: string, releaseId: string) {
+export function telemetryBaseContext(pathname: string) {
   return {
     pageType: pageTypeFromPathname(pathname),
     deviceType: deviceClassFromWindow(),
-    ...releaseProps(releaseId),
   }
 }
 
-function reportWebVital(metric: Metric, pathnameRef: RefObject<string>, releaseId: string): void {
-  if (metric.name !== 'LCP' && metric.name !== 'CLS' && metric.name !== 'INP') return
-  if (metric.name === 'INP' && metric.entries.length === 0) return
+function webVitalScalar(metric: Metric): number | null {
+  if (metric.name === 'CLS') return roundClsValue(metric.value)
+  if (metric.name === 'INP') {
+    const rounded = Math.ceil(metric.value)
+    return rounded > 0 ? rounded : null
+  }
+  return Math.round(metric.value)
+}
 
-  const pathname = pathnameRef.current
+function reportWebVital(metric: Metric, pathnameRef: RefObject<string>): void {
+  if (metric.name !== 'LCP' && metric.name !== 'CLS' && metric.name !== 'INP') return
+
+  const value = webVitalScalar(metric)
+  if (value === null) return
+
   trackTelemetryEvent('web_vital', {
-    ...telemetryBaseContext(pathname, releaseId),
+    ...telemetryBaseContext(pathnameRef.current),
     metric: metric.name,
-    value: Math.round(metric.name === 'CLS' ? metric.value * 1000 : metric.value),
-    rating: metric.rating,
+    value,
   })
 }
 
-export function TelemetryRoot({ releaseId }: TelemetryRootProps) {
+export function TelemetryRoot() {
   const pathname = usePathname() ?? '/'
   const pathnameRef = useRef(pathname)
   pathnameRef.current = pathname
@@ -46,11 +57,12 @@ export function TelemetryRoot({ releaseId }: TelemetryRootProps) {
   useEffect(() => {
     if (vitalsBound.current) return
     vitalsBound.current = true
-    const onReport = (metric: Metric) => reportWebVital(metric, pathnameRef, releaseId)
+    const onReport = (metric: Metric) => reportWebVital(metric, pathnameRef)
+    const reportOpts = { reportAllChanges: true } as const
     onLCP(onReport)
-    onCLS(onReport)
-    onINP(onReport)
-  }, [releaseId])
+    onCLS(onReport, reportOpts)
+    onINP(onReport, reportOpts)
+  }, [])
 
   useEffect(() => {
     function onClick(event: MouseEvent) {
@@ -62,7 +74,7 @@ export function TelemetryRoot({ releaseId }: TelemetryRootProps) {
       const contact = anchor.getAttribute('data-telemetry-contact')
       if (contact === 'email') {
         trackTelemetryEvent('contact_click', {
-          ...telemetryBaseContext(pathnameRef.current, releaseId),
+          ...telemetryBaseContext(pathnameRef.current),
           channel: 'email',
         })
         return
@@ -71,26 +83,23 @@ export function TelemetryRoot({ releaseId }: TelemetryRootProps) {
       const author = anchor.getAttribute('data-telemetry-author')
       if (author === 'from-article') {
         trackTelemetryEvent('author_open', {
-          ...telemetryBaseContext(pathnameRef.current, releaseId),
+          ...telemetryBaseContext(pathnameRef.current),
         })
         return
       }
 
       const readSource = anchor.getAttribute('data-telemetry-read-also-source')
       const readTarget = anchor.getAttribute('data-telemetry-read-also-target')
-      if (readSource && readTarget) {
-        const viewId = readArticleViewId(readSource) ?? createArticleViewId()
-        setPendingRelated({
-          viewId,
-          sourceSlug: readSource,
-          targetSlug: readTarget,
-        })
-      }
+      if (!readSource || !readTarget || !isPrimaryUnmodifiedClick(event)) return
+
+      const viewId = readArticleViewId(readSource) ?? createArticleViewId()
+      setPendingRelated(createPendingRelated(viewId, readSource, readTarget))
+      setReadAlsoSpaHandoff(readSource, readTarget)
     }
 
-    document.addEventListener('click', onClick, true)
-    return () => document.removeEventListener('click', onClick, true)
-  }, [releaseId])
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
 
   return null
 }

@@ -1,7 +1,7 @@
-import type { TelemetryEventPayload } from './telemetry-schema.ts'
+import type { EnrichedTelemetryEvent } from './telemetry-schema.ts'
 import { telemetryCaptureEnabled } from './telemetry-config.ts'
 
-type CaptureRecord = TelemetryEventPayload & { receivedAt: string }
+type CaptureRecord = EnrichedTelemetryEvent & { receivedAt: string }
 
 const globalStore = globalThis as unknown as {
   __zakrzTelemetryCapture?: CaptureRecord[]
@@ -14,7 +14,7 @@ function store(): CaptureRecord[] {
   return globalStore.__zakrzTelemetryCapture
 }
 
-export function appendTelemetryCapture(events: TelemetryEventPayload[]): void {
+export function appendTelemetryCapture(events: EnrichedTelemetryEvent[]): void {
   if (!telemetryCaptureEnabled()) return
   const bucket = store()
   const receivedAt = new Date().toISOString()
