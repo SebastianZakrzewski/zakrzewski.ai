@@ -3,31 +3,3 @@
   margin-inline: auto;
   padding-block: var(--z-space-10);
 }
-
-.page h1 {
-  margin: 0 0 var(--z-space-4);
-  font: var(--z-weight-bold) var(--z-size-title) / var(--z-leading-title) var(--z-font-display);
-  color: var(--z-heading);
-}
-
-.page p {
-  max-width: var(--z-reading-max);
-  margin: 0 0 var(--z-space-8);
-}
-
-.portrait {
-  margin-top: var(--z-space-6);
-}
-
-.contactHeading {
-  margin: 0 0 var(--z-space-4);
-  scroll-margin-top: 15rem;
-  font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
-  color: var(--z-heading);
-}
-
-@media (width >= 1024px) {
-  .contactHeading {
-    scroll-margin-top: 6rem;
-  }
-}

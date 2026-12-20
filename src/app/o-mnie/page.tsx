@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { AuthorPortrait } from '../../components/AuthorPortrait'
+import { AboutSections } from '@/features/about/AboutSections.tsx'
+import { authorProfile } from '@/features/about/author-profile.ts'
 import { AUTHOR_DISPLAY_NAME } from '@/features/seo/author.ts'
 import { defaultRobots } from '@/features/seo/indexing.ts'
 import { JsonLd } from '@/features/seo/json-ld.tsx'
@@ -7,13 +8,12 @@ import { profilePageJsonLd } from '@/features/seo/profile-json-ld.ts'
 import { absoluteOpenGraphImage, twitterCardFromOpenGraph } from '@/features/seo/share-metadata.ts'
 import styles from './about.module.css'
 
-const description =
-  'Sebastian Zakrzewski pisze o sztucznej inteligencji, technologii i ich wpływie na biznes.'
+const description = authorProfile.tagline
 
 const openGraph: NonNullable<Metadata['openGraph']> = {
   title: `${AUTHOR_DISPLAY_NAME} · O mnie`,
   description,
-  url: '/o-mnie',
+  url: authorProfile.aboutPath,
   type: 'profile',
   images: [
     {
@@ -26,7 +26,7 @@ const openGraph: NonNullable<Metadata['openGraph']> = {
 export const metadata: Metadata = {
   title: 'O mnie',
   description,
-  alternates: { canonical: '/o-mnie' },
+  alternates: { canonical: authorProfile.aboutPath },
   robots: defaultRobots(),
   openGraph,
   twitter: twitterCardFromOpenGraph(openGraph),
@@ -36,13 +36,7 @@ export default function AboutPage() {
   return (
     <main id="tresc" tabIndex={-1} className={styles.page}>
       <JsonLd data={profilePageJsonLd()} />
-      <h1>O mnie</h1>
-      <p>Biogram pojawi się w kolejnych historiach.</p>
-      <AuthorPortrait testId="about-portrait" className={styles.portrait} />
-      <h2 id="kontakt" tabIndex={-1} className={styles.contactHeading}>
-        Kontakt
-      </h2>
-      <p>Szczegóły kontaktu pojawią się wraz z pełnym biogramem.</p>
+      <AboutSections />
     </main>
   )
 }
