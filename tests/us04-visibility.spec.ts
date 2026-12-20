@@ -23,6 +23,21 @@ test.describe('US04 · RSS i widoczność', () => {
   test('AC04-P: RSS, mapa, canonical, Open Graph, Article JSON-LD i profil autora', async ({
     request,
   }) => {
+    const home = await request.get('/')
+    expect(home.status()).toBe(200)
+    const homeHtml = await home.text()
+    expect(homeHtml).toMatch(/rel="canonical"/)
+    const siteRoot = SITE.replace(/\/$/, '')
+    expect(
+      homeHtml.includes(`href="${siteRoot}"`) || homeHtml.includes(`href="${siteRoot}/"`),
+    ).toBe(true)
+    expect(homeHtml).toMatch(/og:image/)
+    const homeOg =
+      homeHtml.match(/property="og:image" content="([^"]+)"/) ??
+      homeHtml.match(/property=\\"og:image\\",\\"content\\":\\"([^"\\]+)\\"/)
+    expect(homeOg?.[1]).toBeTruthy()
+    expect((await request.get(new URL(homeOg![1]!, SITE).pathname)).status()).toBe(200)
+
     const rss = await request.get('/rss.xml')
     expect(rss.status()).toBe(200)
     const rssText = await rss.text()
@@ -107,6 +122,9 @@ test.describe('US04 · RSS i widoczność', () => {
     expect(previewAllowed.status()).toBe(200)
     const previewHtml = await previewAllowed.text()
     expect(previewHtml).toMatch(/noindex/i)
+    expect(previewHtml).not.toContain('zakrzewski.ai · zakrzewski.ai')
+    expect(previewHtml).toContain('<title>Podgląd:')
+    expect(previewHtml).toContain('· zakrzewski.ai</title>')
     expect(previewAllowed.headers()['x-robots-tag']).toContain('noindex')
 
     const robots = await request.get('/robots.txt')
