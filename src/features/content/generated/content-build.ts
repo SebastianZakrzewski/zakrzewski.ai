@@ -18,10 +18,10 @@ export const publicPosts = [
     ],
     "publishedAt": "2026-12-19",
     "cover": {
-      "file": "okladka.png",
-      "alt": "Ciemnozielone tło, cztery jasnozielone słupki wykresu słupkowego i pozioma biała oś u dołu — okładka o koszcie tokenów.",
-      "coverCrop": "45% 55%",
-      "rights": "Grafika okładki (wykres słupkowy): Sebastian Zakrzewski, zakrzewski.ai — pełne prawa."
+      "file": "okladka.webp",
+      "alt": "Ilustracja redakcyjna góry lodowej na granatowym oceanie: nad linią wody unosi się biała rzeźbiarska chmurka rozmowy z trzema kropkami, a pod powierzchnią półprzezroczysty kryształ lodu odsłania cztery piętra korytarzy serwerowych w ciepłym świetle.",
+      "coverCrop": "50% 50%",
+      "rights": "Grafika okładki (ilustracja redakcyjna góry lodowej): Sebastian Zakrzewski, zakrzewski.ai — pełne prawa."
     },
     "sources": [
       {
@@ -198,6 +198,6 @@ export const tableOfContentsBySlug = {
   ]
 } as Record<string, TocEntry[]>
 
-export const searchIndexPublicPath = '/search/index.358abc05fec7.json'
+export const searchIndexPublicPath = '/search/index.d0998a3753d4.json'
 
-export const searchIndexHash = '358abc05fec7'
+export const searchIndexHash = 'd0998a3753d4'
