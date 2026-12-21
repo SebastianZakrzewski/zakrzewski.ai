@@ -128,11 +128,17 @@ export function Spotlight({
       emitSearchOutcome('no_hits', 0)
     }
     loadRequestId.current += 1
+    const restoreScroll = scrollSnapshot.current
     onClose()
-    window.scrollTo(scrollSnapshot.current.x, scrollSnapshot.current.y)
     const trigger = triggerRef.current
+    const restore = () => window.scrollTo(restoreScroll.x, restoreScroll.y)
     if (trigger) {
-      queueMicrotask(() => trigger.focus())
+      queueMicrotask(() => {
+        trigger.focus({ preventScroll: true })
+        restore()
+      })
+    } else {
+      requestAnimationFrame(restore)
     }
   }, [emitSearchOutcome, onClose, triggerRef])
 
