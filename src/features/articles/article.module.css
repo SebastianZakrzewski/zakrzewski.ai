@@ -28,6 +28,7 @@
 .title {
   margin: 0;
   font: var(--z-weight-bold) var(--z-size-title) / var(--z-leading-title) var(--z-font-display);
+  letter-spacing: var(--z-tracking-display);
   color: var(--z-heading);
   overflow-wrap: anywhere;
 }
@@ -222,7 +223,9 @@
   aspect-ratio: var(--z-ratio-wide);
   width: 100%;
   background: var(--z-panel);
-  border: var(--z-line-width) solid var(--z-border);
+  border: 0;
+  border-radius: var(--z-radius-lg);
+  overflow: hidden;
 }
 
 .coverImage {
@@ -244,14 +247,15 @@
   max-width: var(--z-reading-max);
   min-width: 0;
   overflow-wrap: anywhere;
-  font-size: var(--z-size-body);
-  line-height: var(--z-leading-body);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-prose) var(--z-font-body);
+  letter-spacing: 0;
   color: var(--z-text);
 }
 
 .body :where(h2, h3) {
   margin: var(--z-space-8) 0 var(--z-space-4);
   font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
+  letter-spacing: var(--z-tracking-display);
   color: var(--z-heading);
   scroll-margin-top: 15rem;
 }

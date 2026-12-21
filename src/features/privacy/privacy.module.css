@@ -18,7 +18,7 @@
 .lead {
   max-width: var(--z-reading-max);
   margin: 0 0 var(--z-space-8);
-  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-text);
 }
 
@@ -29,7 +29,7 @@
 }
 
 .tocSummary {
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
+  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-heading);
   cursor: pointer;
 }
@@ -45,7 +45,7 @@
 .tocLink {
   display: inline-flex;
   gap: var(--z-space-2);
-  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-link);
   text-decoration: none;
 }
@@ -79,7 +79,7 @@
 .sectionBody p {
   max-width: var(--z-reading-max);
   margin: 0 0 var(--z-space-4);
-  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-text);
 }
 

@@ -4,7 +4,8 @@ test.use({ javaScriptEnabled: true })
 
 const viewport = { width: 1200, height: 900 }
 const portraitViewportWidths = [320, 390, 768, 1200, 1440] as const
-const SCREENSHOT_INSET = 2
+/** Wewnętrzny margines porównania PNG portretu (12px promień + antyaliasing). */
+const SCREENSHOT_INSET = 14
 
 type PortraitMetrics = {
   src: string
@@ -245,7 +246,7 @@ test.describe('US06 motyw i typografia', () => {
     const dark = await readTheme(page)
     expect(dark.pageBg).toBe('rgb(0, 0, 0)')
     expect(dark.headingFont.toLowerCase()).toContain('playfair display')
-    expect(dark.bodyFont.toLowerCase()).toContain('lora')
+    expect(dark.bodyFont.toLowerCase()).toContain('inter')
 
     await page.reload()
     await page.waitForLoadState('domcontentloaded')

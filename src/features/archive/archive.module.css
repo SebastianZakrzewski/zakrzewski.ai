@@ -20,21 +20,26 @@
   justify-content: center;
   min-height: 44px;
   padding: 0 var(--z-space-4);
-  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-text);
   text-decoration: none;
   background: var(--z-panel);
-  border: var(--z-line-width) solid var(--z-border);
-  border-radius: var(--z-radius);
+  border: 0;
+  border-radius: var(--z-radius-pill);
   cursor: pointer;
+  transition:
+    background-color var(--z-feedback) var(--z-ease),
+    color var(--z-feedback) var(--z-ease);
 }
 
 .loadMore:hover {
   background: var(--z-button-hover);
+  color: var(--z-on-button-hover);
 }
 
 .loadMore:active {
   background: var(--z-button-pressed);
+  color: var(--z-on-button-hover);
 }
 
 .loadMore:focus-visible {
@@ -48,7 +53,7 @@
 
 .statusRegion {
   margin-top: var(--z-space-4);
-  font: var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  font: var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-muted);
 }
 
@@ -74,16 +79,20 @@
   justify-content: center;
   min-height: 44px;
   padding: 0 var(--z-space-4);
-  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-text);
   background: var(--z-panel);
-  border: var(--z-line-width) solid var(--z-border);
-  border-radius: var(--z-radius);
+  border: 0;
+  border-radius: var(--z-radius-pill);
   cursor: pointer;
+  transition:
+    background-color var(--z-feedback) var(--z-ease),
+    color var(--z-feedback) var(--z-ease);
 }
 
 .retryButton:hover {
   background: var(--z-button-hover);
+  color: var(--z-on-button-hover);
 }
 
 .retryButton:focus-visible {

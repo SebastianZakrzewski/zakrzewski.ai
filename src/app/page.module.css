@@ -1,22 +1,24 @@
 .page {
-  width: var(--z-width);
-  max-width: 76rem;
-  margin: auto;
+  width: min(var(--z-width), var(--z-container-max), 100%);
+  margin-inline: auto;
   min-height: calc(100svh - 5rem);
   display: grid;
   grid-template-rows: 1fr auto;
 }
+
 .page h1 {
   margin: 0;
   max-width: 13ch;
-  font: 700 var(--z-size-title)/1.15 var(--z-font-display);
+  font: var(--z-weight-bold) var(--z-size-title) / var(--z-leading-title) var(--z-font-display);
+  letter-spacing: var(--z-tracking-display);
   color: var(--z-heading);
 }
+
 .hero {
   align-self: center;
   display: grid;
   gap: var(--z-space-8);
-  padding-block: var(--z-space-10);
+  padding: clamp(1.5rem, 3vw, 2.75rem) 0 clamp(3.5rem, 6vw, 5.375rem);
 }
 
 .heroCopy {
@@ -26,7 +28,8 @@
 
 .name {
   margin: 0;
-  font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
+  font: var(--z-weight-medium) clamp(1rem, 1.35vw, 1.16rem) / 1.45 var(--z-font-ui);
+  letter-spacing: -0.025em;
   color: var(--z-heading);
 }
 
@@ -51,10 +54,4 @@
   .heroCopy {
     grid-column: 1;
   }
-}
-.page footer {
-  padding-block: var(--z-space-8);
-  border-top: 1px solid var(--z-rule);
-  color: var(--z-muted);
-  font-size: var(--z-size-meta);
 }

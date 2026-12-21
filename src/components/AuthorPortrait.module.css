@@ -6,4 +6,5 @@
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center;
+  border-radius: var(--z-radius-lg);
 }

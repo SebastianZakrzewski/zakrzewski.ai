@@ -39,7 +39,8 @@ test.use({ javaScriptEnabled: true })
 
 const TAGLINE = 'Zrozumieć AI. Zrozumieć przyszłość.'
 const THEMES: ThemeMode[] = ['light', 'dark']
-const PORTRAIT_PNG_INSET = 2
+/** Wewnętrzny margines porównania PNG portretu (12px promień + antyaliasing). */
+const PORTRAIT_PNG_INSET = 14
 
 type PortraitMetrics = {
   src: string

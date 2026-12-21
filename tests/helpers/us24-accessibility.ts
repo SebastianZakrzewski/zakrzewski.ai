@@ -421,13 +421,18 @@ export async function assertTypographyFonts(page: Page) {
   const fonts = await page.evaluate(() => {
     const h1 = document.querySelector('main h1')
     const body = document.body
+    const prose = document.querySelector('[data-testid="article-reading-body"]')
     return {
       heading: h1 ? getComputedStyle(h1).fontFamily.toLowerCase() : '',
       body: getComputedStyle(body).fontFamily.toLowerCase(),
+      prose: prose ? getComputedStyle(prose).fontFamily.toLowerCase() : null,
     }
   })
   expect(fonts.heading).toContain('playfair')
-  expect(fonts.body).toContain('lora')
+  expect(fonts.body).toContain('inter')
+  if (fonts.prose) {
+    expect(fonts.prose).toContain('lora')
+  }
 }
 
 /** Naciska Tab startując z elementu w pułapce; trapped=true gdy fokus nie trafi w element po pułapce. */

@@ -3,7 +3,8 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test'
 const TAGLINE = 'Zrozumieć AI. Zrozumieć przyszłość.'
 const PUBLIC_SLUGS = ['publikacja-gamma', 'publikacja-beta', 'publikacja-alfa'] as const
 const DRAFT_SLUG = 'testowy-szkic'
-const SCREENSHOT_INSET = 2
+/** Wewnętrzny margines porównania PNG portretu (12px promień + antyaliasing). */
+const SCREENSHOT_INSET = 14
 
 type PortraitMetrics = {
   src: string

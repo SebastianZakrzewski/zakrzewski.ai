@@ -1,6 +1,6 @@
 .footer {
   margin-block-start: var(--z-section-gap);
-  border-top: var(--z-line-width) solid var(--z-heading);
+  border-top: var(--z-line-width) solid var(--z-rule);
 }
 
 .inner {
@@ -35,7 +35,7 @@
 .tagline {
   margin: 0;
   max-width: 28ch;
-  font: var(--z-weight-normal) var(--z-size-lead) / var(--z-leading-lead) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-lead) / var(--z-leading-lead) var(--z-font-ui);
   color: var(--z-text);
 }
 
@@ -46,10 +46,10 @@
 
 .groupTitle {
   margin: 0 0 var(--z-space-4);
-  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  font: var(--z-weight-semibold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: none;
+  letter-spacing: -0.02em;
 }
 
 .groupList {
@@ -64,7 +64,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--z-space-2);
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
+  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-heading);
   text-decoration: none;
   transition: color var(--z-feedback) linear;
@@ -89,13 +89,13 @@
 
 .copyright {
   margin: 0;
-  font: var(--z-weight-normal) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-muted);
 }
 
 .privacyLink {
   justify-self: center;
-  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-link);
   text-decoration: none;
 }
@@ -112,7 +112,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-link);
   text-decoration: none;
   cursor: pointer;

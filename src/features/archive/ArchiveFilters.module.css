@@ -21,7 +21,7 @@
   gap: var(--z-space-2);
   min-width: 0;
   max-width: 100%;
-  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-heading);
 }
 
@@ -35,7 +35,7 @@
   border: var(--z-line-width) solid var(--z-border);
   background: var(--z-field);
   color: var(--z-text);
-  font: var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  font: var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
 }
 
 .activeRow {
@@ -64,7 +64,7 @@
   color: var(--z-text);
   background: var(--z-panel);
   border: var(--z-line-width) solid var(--z-border);
-  border-radius: var(--z-radius);
+  border-radius: var(--z-radius-pill);
 }
 
 .chipRemoveForm {
@@ -87,12 +87,12 @@
   text-decoration: none;
   background: transparent;
   border: 0;
-  border-radius: var(--z-radius);
+  border-radius: var(--z-radius-pill);
   cursor: pointer;
 }
 
 .chipRemove:hover {
-  color: var(--z-on-button);
+  color: var(--z-on-button-hover);
   background: var(--z-button-hover);
 }
 
@@ -108,7 +108,7 @@
 
 .clearLink {
   padding: 0;
-  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-link);
   background: none;
   border: 0;
