@@ -45,6 +45,15 @@
   color: var(--z-heading);
   text-decoration: none;
   overflow-wrap: anywhere;
+  transition: color var(--z-feedback) linear;
+}
+
+.logo:hover {
+  color: var(--z-hover);
+}
+
+.logo:active {
+  color: var(--z-pressed);
 }
 
 .logo span {

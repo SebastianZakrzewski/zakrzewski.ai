@@ -1,29 +1,48 @@
-import { categoryLabel, formatLabel } from '@/features/content/post-labels.ts'
+import { categoryLabel, formatLabel, homeTopicLabel } from '@/features/content/post-labels.ts'
 import type { PostCard } from '@/features/content/to-card.ts'
 import { experimentLinkLabel, experimentStatusLabel } from '@/features/lab/experiment-labels.ts'
 import styles from './ArticleCard.module.css'
 
 type ArticleCardLayout = 'stack' | 'horizontal'
+type ArticleCardVariant = 'default' | 'home'
 
 type ArticleCardProps = {
   card: PostCard
   readAlsoSourceSlug?: string
   layout?: ArticleCardLayout
+  variant?: ArticleCardVariant
 }
 
-export function ArticleCard({ card, readAlsoSourceSlug, layout = 'stack' }: ArticleCardProps) {
+export function ArticleCard({
+  card,
+  readAlsoSourceSlug,
+  layout = 'stack',
+  variant = 'default',
+}: ArticleCardProps) {
   const planExperiment = card.format === 'experiment' && card.experimentStage === 'plan'
   const experimentStatus =
     card.experimentStage !== undefined ? experimentStatusLabel(card.experimentStage) : undefined
   const experimentCta =
     card.experimentStage !== undefined ? experimentLinkLabel(card.experimentStage) : undefined
+  const home = variant === 'home'
+  const className = [
+    styles.card,
+    layout === 'horizontal' ? styles.horizontal : '',
+    home ? styles.home : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+  const readingTime = home
+    ? `${card.minutes} min${layout === 'stack' ? ' czytania' : ''}`
+    : `${card.minutes} min czytania`
 
   return (
     <a
-      className={layout === 'horizontal' ? `${styles.card} ${styles.horizontal}` : styles.card}
+      className={className}
       href={card.href}
       data-testid="article-card"
       data-layout={layout}
+      data-variant={variant}
       data-slug={card.slug}
       data-href={card.href}
       data-minutes={String(card.minutes)}
@@ -45,28 +64,38 @@ export function ArticleCard({ card, readAlsoSourceSlug, layout = 'stack' }: Arti
         />
       </span>
       <span className={styles.copy}>
-        <span className={styles.label}>{categoryLabel(card.category)}</span>
+        {home ? (
+          <p className={styles.metaLine}>
+            <span className={styles.label}>{homeTopicLabel(card)}</span>
+            {' · '}
+            {readingTime}
+          </p>
+        ) : (
+          <span className={styles.label}>{categoryLabel(card.category)}</span>
+        )}
         <h2 className={styles.title}>{card.title}</h2>
-        <p className={styles.meta}>
-          {planExperiment
-            ? formatLabel(card.format)
-            : card.experimentStage
-              ? experimentStatusLabel(card.experimentStage)
-              : formatLabel(card.format)}{' '}
-          · {card.minutes} min czytania
-        </p>
-        {planExperiment && experimentStatus ? (
+        {home ? null : (
+          <p className={styles.meta}>
+            {planExperiment
+              ? formatLabel(card.format)
+              : card.experimentStage
+                ? experimentStatusLabel(card.experimentStage)
+                : formatLabel(card.format)}{' '}
+            · {readingTime}
+          </p>
+        )}
+        {!home && planExperiment && experimentStatus ? (
           <p className={styles.experimentStatus} data-testid="article-card-experiment-status">
             {experimentStatus}
           </p>
         ) : null}
-        {card.experimentQuestion ? (
+        {!home && card.experimentQuestion ? (
           <p className={styles.experimentQuestion} data-testid="article-card-research-question">
             {card.experimentQuestion}
           </p>
         ) : null}
         <p className={styles.lead}>{card.lead}</p>
-        {planExperiment && experimentCta ? (
+        {!home && planExperiment && experimentCta ? (
           <p className={styles.experimentCta} data-testid="article-card-experiment-cta">
             {experimentCta}
           </p>

@@ -22,8 +22,22 @@ export const SERIES_LABELS = {
   laboratory: 'Laboratorium',
 } as const
 
+export const HOME_CATEGORY_LABELS: Record<PostCategory, string> = {
+  ai: 'Sztuczna inteligencja',
+  technology: 'Technologia',
+  business: 'Biznes',
+}
+
 export function categoryLabel(category: PostCategory): string {
   return CATEGORY_LABELS[category]
+}
+
+export function homeTopicLabel(card: {
+  category: PostCategory
+  series?: keyof typeof SERIES_LABELS
+}): string {
+  if (card.series) return SERIES_LABELS[card.series]
+  return HOME_CATEGORY_LABELS[card.category]
 }
 
 export function formatLabel(format: PostFormat): string {
