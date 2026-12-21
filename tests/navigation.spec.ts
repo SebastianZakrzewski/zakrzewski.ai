@@ -120,6 +120,67 @@ test.describe('US05 nawigacja', () => {
     await expect(page).toHaveURL('/')
   })
 
+  test('logo hover i active używają tych samych kolorów co linki nawigacji', async ({ page }) => {
+    await page.setViewportSize(desktop)
+    await page.goto('/')
+
+    const logo = page.getByRole('link', { name: 'zakrzewski.ai' })
+    const navLink = page.getByRole('navigation', { name: 'Nawigacja główna' }).getByRole('link', {
+      name: 'Artykuły',
+    })
+    await expect(logo).toBeVisible()
+    await expect(navLink).toBeVisible()
+
+    const readPaint = async (locator: typeof logo) =>
+      locator.evaluate((node) => {
+        const style = getComputedStyle(node)
+        const span = node.querySelector('span')
+        return {
+          color: style.color,
+          transition: style.transitionProperty,
+          duration: style.transitionDuration,
+          timing: style.transitionTimingFunction,
+          spanColor: span ? getComputedStyle(span).color : null,
+        }
+      })
+
+    const logoIdle = await readPaint(logo)
+    const navIdle = await readPaint(navLink)
+    expect(logoIdle.transition).toContain('color')
+    expect(logoIdle.duration).toBe(navIdle.duration)
+    expect(logoIdle.timing).toBe(navIdle.timing)
+    expect(logoIdle.spanColor).toBe(logoIdle.color)
+
+    await logo.hover()
+    const hoverToken = await page.evaluate(() => {
+      const probe = document.createElement('span')
+      probe.style.color = 'var(--z-hover)'
+      document.body.append(probe)
+      const color = getComputedStyle(probe).color
+      probe.remove()
+      return color
+    })
+    await expect.poll(async () => (await readPaint(logo)).color).toBe(hoverToken)
+    const logoHover = await readPaint(logo)
+    await navLink.hover()
+    await expect.poll(async () => (await readPaint(navLink)).color).toBe(hoverToken)
+    expect(logoHover.spanColor).toBe(logoHover.color)
+    expect(logoHover.color).not.toBe(logoIdle.color)
+
+    await logo.hover()
+    await page.mouse.down()
+    const pressed = await page.evaluate(() => {
+      const probe = document.createElement('span')
+      probe.style.color = 'var(--z-pressed)'
+      document.body.append(probe)
+      const color = getComputedStyle(probe).color
+      probe.remove()
+      return color
+    })
+    await expect.poll(async () => (await readPaint(logo)).color).toBe(pressed)
+    await page.mouse.up()
+  })
+
   for (const width of [320, 390, 768, 1200, 1440]) {
     test('Nagłówek mieści się w szerokości ' + width, async ({ page }) => {
       await page.setViewportSize({ width, height: 820 })

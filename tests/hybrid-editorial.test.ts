@@ -38,6 +38,22 @@ describe('Hybrid Editorial · tokeny projektowe', () => {
     )
     expect(card).toContain('grid-template-columns: 45%')
     expect(card).toContain('grid-template-columns: 34%')
+    const latestCss = readFileSync(
+      new URL('../src/features/home/HomeLatestPosts.module.css', import.meta.url),
+      'utf8',
+    )
+    expect(latestCss).toContain('grid-template-columns: 52% 44%')
+    expect(latestCss).toContain('align-items: start')
+    expect(latestCss).toContain('margin-top: 7%')
+    expect(latestCss).toContain('flex-direction: column')
+    const headerCss = readFileSync(
+      new URL('../src/components/SiteHeader.module.css', import.meta.url),
+      'utf8',
+    )
+    expect(headerCss).toMatch(/\.logo \{[\s\S]*transition: color var\(--z-feedback\) linear;/)
+    expect(headerCss).toMatch(/\.logo:hover \{\s*color: var\(--z-hover\);/)
+    expect(headerCss).toMatch(/\.logo:active \{\s*color: var\(--z-pressed\);/)
+    expect(headerCss).toMatch(/\.logo span \{\s*color: inherit;/)
     expect(globals).toContain('box-sizing: border-box')
     expect(hero).toContain('height: 48px')
     expect(hero).not.toContain('filter:')

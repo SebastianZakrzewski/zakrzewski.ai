@@ -171,3 +171,78 @@
   gap: var(--z-card-gap);
   margin-top: var(--z-space-6);
 }
+
+.home .copy {
+  gap: 0;
+  padding: 1.2rem 0 0;
+}
+
+.home .metaLine {
+  margin: 0 0 0.65rem;
+  font: var(--z-weight-normal) 0.8rem / 1.45 var(--z-font-ui);
+  color: var(--z-muted);
+}
+
+.home .label {
+  font-weight: var(--z-weight-semibold);
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--z-accent);
+  text-transform: none;
+}
+
+.home .title {
+  font-size: clamp(1.75rem, 3.1vw, 2.62rem);
+  line-height: 1.09;
+}
+
+.home .lead {
+  margin-top: 0.62em;
+  font-size: clamp(0.9rem, 1.2vw, 1.03rem);
+  line-height: 1.48;
+}
+
+.home.horizontal .copy {
+  padding-top: 0;
+}
+
+.home.horizontal .title {
+  font-size: clamp(1.3rem, 2.15vw, 1.85rem);
+}
+
+.home.horizontal .lead {
+  font-size: clamp(0.9rem, 1.2vw, 1.03rem);
+}
+
+@media (width > 760px) and (width <= 1020px) {
+  .home.horizontal .metaLine {
+    font-size: 0.72rem;
+  }
+
+  .home.horizontal .lead {
+    font-size: 0.84rem;
+  }
+}
+
+@media (width <= 760px) {
+  .home .copy {
+    padding-top: 0.9rem;
+  }
+
+  .home.horizontal .copy {
+    padding-top: 0;
+  }
+
+  .home.horizontal .metaLine {
+    margin-bottom: 0.3rem;
+    font-size: 0.72rem;
+  }
+
+  .home.horizontal .title {
+    font-size: 1.27rem;
+  }
+
+  .home.horizontal .lead {
+    font-size: 0.88rem;
+  }
+}
