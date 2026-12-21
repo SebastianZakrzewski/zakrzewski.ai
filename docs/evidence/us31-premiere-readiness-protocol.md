@@ -4,7 +4,7 @@
 
 ## Zakres
 
-Trzy publikacje startowe z PRD §3, portret autora (SVG w repo), okładki editorialne 1600×1200, prawa, kanał kontaktu oraz bramka `npm run check-premiere-readiness` (także w `npm run check`). Katalog `src/features/content/generated/` budowany wyłącznie z `content/posts` (`npm run build:content`).
+Trzy publikacje startowe z PRD §3, portret autora (`public/images/sebastian-portrait.webp`, 1200×1500), okładki editorialne 1600×1200, prawa, kanał kontaktu oraz bramka `npm run check-premiere-readiness` (także w `npm run check`). Katalog `src/features/content/generated/` budowany wyłącznie z `content/posts` (`npm run build:content`).
 
 ## Rejestr publikacji premierowych
 
@@ -21,7 +21,7 @@ Treść „humor”: jawne sekcje **Wariant 1** i **Wariant 2** z przykładowymi
 | Element | Ścieżka | Status w repo |
 |---|---|---|
 | Wyświetlany (hero + „O mnie”) | `public/images/sebastian-portrait.webp` | Tak — zdjęcie autora 1200×1500, kadr CSS 1:1 od góry, **bez filtrów CSS** w `AuthorPortrait.module.css` |
-| Zdjęcie studyjne 1200×1200 (AC31-B raster) | `public/images/sebastian-portrait-1200.png` | **Nie commitujemy placeholdera.** Sebastian wrzuca własne zdjęcie pod tę ścieżkę przed podpisem AC31-P; bramka wtedy sprawdza wymiary, jeśli plik istnieje. |
+| Opcjonalny raster studyjny, minimum 1200 px | `public/images/sebastian-portrait-1200.png` | **Nie commitujemy placeholdera.** Jeśli plik istnieje, bramka sprawdza minimum 1200 px. Portret publikacyjny pozostaje `sebastian-portrait.webp` 1200 × 1500. |
 
 Procedura zastępcza: po dodaniu pliku uruchom `CONTENT_TODAY=<data> npm run check-premiere-readiness` i zaktualizuj ten protokół (wymiary EXIF / potwierdzenie praw).
 
@@ -39,7 +39,7 @@ Regeneracja okładek: `node scripts/generate-premiere-assets.mjs` (1600×1200 PN
 
 | Zasób | Wymiary | `coverCrop` |
 |---|---:|---|
-| Portret SVG | 1200 × 1200 | `center` (komponent) |
+| Portret WebP `sebastian-portrait.webp` | 1200 × 1500 | kadr 1∶1, `object-position: center top` |
 | Okładki ×3 | 1600 × 1200 | Zgodne z `cover.coverCrop` w MDX |
 
 ## Automatyczna bramka (AC31-N)

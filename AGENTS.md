@@ -34,7 +34,7 @@
 - Next.js App Router, React, TypeScript strict, Zod, lokalny MDX i CSS Modules. Renderuj na serwerze. Wydzielaj małe interaktywne komponenty klienta. Do klienta przekazuj wyłącznie potrzebne publiczne dane.
 - Tylko `src/features/content` czyta pliki wpisów. Sprawdź deklarację metadanych bez wykonywania MDX. Brak statusu oznacza szkic, nieznany status zatrzymuje budowę. Generuj strony, RSS, mapę, indeks i ilustracje z tego samego katalogu publicznego. Testuj także wycofanie publikacji do szkicu.
 - Zachowaj trwałe adresy przez `postHref`. Stosuj sześć kart na porcję poza wyróżnieniem i jedną funkcję czasu lektury przy 200 słowach na minutę. Pobieraj indeks dopiero po otwarciu Spotlight. Zapewnij powrót do archiwum przy awarii.
-- Zmieniaj źródło tokenów, a następnie uruchamiaj generator. Zachowaj oryginalne kolory zdjęcia hero i portretu w obu motywach. Sprawdź fokus, obsługę klawiaturą, ograniczenie ruchu oraz zachowanie na telefonie i komputerze.
+- Zmieniaj źródło tokenów Hybrid Editorial w `src/design/tokens.json`, a następnie uruchamiaj generator. Interfejs składa Inter, nagłówki Playfair Display, treść artykułu Lora. Zachowaj oryginalne kolory zdjęcia hero i portretu `public/images/sebastian-portrait.webp` w obu motywach, bez filtrów i nakładek. Sprawdź fokus, obsługę klawiaturą, ograniczenie ruchu oraz zachowanie na telefonie i komputerze.
 - Uzasadnij nową zależność i jej wpływ na klienta. Nie omijaj nieudanych kontroli przez obniżanie progów, usuwanie testów lub automatyczne zatwierdzanie nowych zrzutów.
 
 ## Weryfikacja i koszt pracy

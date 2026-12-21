@@ -7,8 +7,8 @@ Właściciel produktu — Sebastian Zakrzewski. Podstawa — zatwierdzony PRD v0
 
 | Sytuacja | Działanie i oczekiwany efekt |
 |---|---|
-| Wejście na dowolną stronę | Pierwszy odnośnik klawiaturowy pozwala pominąć nawigację. Znak zakrzewski.ai prowadzi do `/`. Dalej występują „Artykuły”, „Laboratorium”, „O mnie”, motyw i lupa. Aktywna sekcja jest rozpoznawalna również bez koloru. |
-| Mała szerokość | Obok znaku pozostają motyw, lupa i menu. Używamy menu zwijanego do 1023 px i wtedy, gdy pełne linki się nie mieszczą. Ikony mają obszar aktywny minimum 44 × 44 px. |
+| Wejście na dowolną stronę | Pierwszy odnośnik klawiaturowy pozwala pominąć nawigację. Znak zakrzewski.ai w Playfair Display prowadzi do `/`; fragment `.ai` ma ten sam kolor nagłówka. Dalej występują „Artykuły”, „Laboratorium”, „O mnie” w Inter, lupa i motyw. Aktywna sekcja jest rozpoznawalna również bez koloru. |
+| Mała szerokość | Obok znaku pozostają lupa, motyw i menu. Używamy menu zwijanego do 1023 px i wtedy, gdy pełne linki się nie mieszczą. Ikony mają obszar aktywny minimum 44 × 44 px. |
 | Otwarcie menu | Przycisk zmienia nazwę na „Zamknij menu” i ikonę na krzyżyk. Panel przesuwa treść w dół. Tab prowadzi do pierwszego linku. Zamknięty panel jest pomijany przez Tab. |
 | Zamknięcie lub nawigacja | Esc lub krzyżyk zamyka menu i przywraca fokus przycisku. Wybór linku zamyka menu i otwiera cel. Przy przejściu na pełną nawigację fokus z ukrywanego przycisku trafia do pierwszego linku. |
 | Motyw | Pierwsza wizyta jest jasna. Księżyc włącza tryb ciemny, słońce jasny. Etykieta zapowiada działanie. Zapamiętać wybór lokalnie. Gdy zapis jest niedostępny, przełączanie nadal działa w bieżącym widoku. |
@@ -17,9 +17,9 @@ Właściciel produktu — Sebastian Zakrzewski. Podstawa — zatwierdzony PRD v0
 
 ## 2. Strona główna i karty · F02, F03, E04
 
-Na `/` kolejność na telefonie to nagłówek, imię i nazwisko, hasło „Zrozumieć AI. Zrozumieć przyszłość.”, opis, „Czytaj artykuły”, „O mnie”, portret, publikacje i stopka. Powyżej 760 px portret znajduje się obok wprowadzenia. Pierwsza akcja prowadzi do `/artykuly`, druga do `/o-mnie`.
+Na `/` kolejność na telefonie to nagłówek, imię i nazwisko, hasło „Zrozumieć AI. Zrozumieć przyszłość.”, opis, „Czytaj artykuły”, „O mnie”, portret, publikacje i stopka. Powyżej 760 px portret znajduje się obok wprowadzenia w układzie 55% / 4% / 41%. Portret ma kadr 1∶1, `object-position: center top` i promień 12 px. Pierwsza akcja prowadzi do `/artykuly`, druga do `/o-mnie`. Obie akcje są przyciskami pigułkowymi o wysokości 48 px.
 
-**Karty.** Na starcie jedna duża i dwie mniejsze, na telefonie jedna pod drugą. „Wszystkie artykuły” otwiera pełne archiwum. Jeden slug występuje najwyżej raz w sekcji. Każda karta ma jeden link i jeden przystanek Tab, widoczny tytuł poza ilustracją, etykietę i czas lektury. Najechanie lub fokus podkreśla tytuł. Dekoracyjna ilustracja wewnątrz tego samego linku ma pusty alt. Po błędzie obrazu pozostają wymiary, czytelny tytuł i działający link.
+**Karty.** Na starcie jedna duża karta zajmuje 52% szerokości, a dwie mniejsze karty poziome 44%, z odstępem 4%. Powyżej 760 px i do 1020 px siatka ma 48% / 49% przy odstępie 3%. Kolumna obrazu karty poziomej ma 45% na komputerze, 38% na tablecie i 34% na telefonie. Na telefonie karty układają się jedna pod drugą. Media mają promień 12 px, bez ramek i cieni. „Wszystkie artykuły →” otwiera pełne archiwum; strzałka jest ukryta przed czytnikiem (`aria-hidden`). Jeden slug występuje najwyżej raz w sekcji. Każda karta ma jeden link i jeden przystanek Tab, widoczny tytuł Playfair Display poza ilustracją, etykietę kategorii w Inter i czas lektury. Najechanie lub fokus podkreśla tytuł i lekko powiększa okładkę, o ile ruch nie jest ograniczony. Dekoracyjna ilustracja wewnątrz tego samego linku ma pusty alt. Po błędzie obrazu pozostają wymiary, czytelny tytuł i działający link.
 
 ## 3. Archiwum i filtry · F03, F04, E01, E02, E03
 
@@ -38,7 +38,7 @@ Na `/` kolejność na telefonie to nagłówek, imię i nazwisko, hasło „Zrozu
 
 ## 4. Publikacja i udostępnianie · F05, F06, E04
 
-Na `/artykuly/[slug]` czytelnik otrzymuje w HTML kategorię lub serię, czas lektury, tytuł, lead, podpis z linkiem do autora, datę, ilustrację, treść i odnośniki. Treść pozostaje czytelna przy wyłączonym JavaScripcie. Aktualizacja zachowuje datę pierwszej publikacji i pokazuje datę zmiany.
+Na `/artykuly/[slug]` czytelnik otrzymuje w HTML kategorię lub serię, czas lektury, tytuł Playfair Display, lead i treść w Lora z interlinią 1,8, podpis z linkiem do autora, datę, ilustrację i odnośniki. Treść pozostaje czytelna przy wyłączonym JavaScripcie. Aktualizacja zachowuje datę pierwszej publikacji i pokazuje datę zmiany.
 
 - **Spis treści.** W długim materiale z wieloma sekcjami znajduje się pod ilustracją. Wybranie pozycji zwija listę, ustawia fragment URL i fokus na widocznym śródtytule. Bez pozycji ukryć kontrolkę.
 - **Udostępnianie.** Udostępnić stały adres wpisu. Otworzyć systemowy panel tam, gdzie jest dostępny. Anulowanie kończy akcję bez błędu. W pozostałych przypadkach zaproponować „Kopiuj link”. Potwierdzić sukces dopiero po zapisie. Po odmowie pokazać pole z adresem do ręcznego skopiowania.

@@ -1,9 +1,9 @@
 # zakrzewski.ai
-## Marka osobista Sebastiana Zakrzewskiego • Brandbook i plan startu v0.74
+## Marka osobista Sebastiana Zakrzewskiego • Brandbook i plan startu v0.75
 
 **Zrozumieć AI. Zrozumieć przyszłość.**
 
-Punkt wyjścia stanowią dwa widoki strony głównej. Zachowujemy hasło, biały motyw domyślny, czarny motyw opcjonalny, błękitny portret i układ najnowszych publikacji. Sekcja 1 zawiera decyzje strategiczne. Procenty są roboczymi wskazówkami redakcyjnymi. Szczegóły wdrożenia pozostają propozycją.
+Punkt wyjścia stanowią dwa widoki strony głównej w kierunku Hybrid Editorial Design, wdrożonym w PR #33 (commit `23c7f5ba93d8045a90f93f2f378282df2628ffdd`). Wzorcem wizualnym są makiety w `docs/makiety/hybrid-editorial/`: `zakrzewski-ai-hybryda-podglad.html`, `zakrzewski-ai-hybryda-jasna.jpg` i `zakrzewski-ai-hybryda-ciemna.jpg`. Zachowujemy hasło, biały motyw domyślny, czarny motyw opcjonalny, portret autora i układ najnowszych publikacji. Sekcja 1 zawiera decyzje strategiczne. Procenty są roboczymi wskazówkami redakcyjnymi. Wartości tokenów pochodzą z `src/design/tokens.json`.
 
 ## 1. Strategia marki
 
@@ -111,28 +111,30 @@ Na stronie i grafikach rozpoznawalność buduje nazwa zakrzewski.ai. Pod artyku�
 | Ikona karty przeglądarki (favicon) | **z.** |
 | Prezentacje i publikacje zewnętrzne | Sebastian Zakrzewski / zakrzewski.ai |
 
-Logotyp tekstowy **zakrzewski.ai** zapisujemy małymi literami, jednym kolorem, z kropką. Wokół znaku zostawiamy co najmniej szerokość litery „z”. Główny logotyp pozostaje bez dodatkowego symbolu. W ikonie karty używamy „z.” z kropką. Proponowane tło ikony to granat #090C23.
+Logotyp tekstowy **zakrzewski.ai** zapisujemy małymi literami, krojem Playfair Display 700, jednym kolorem nagłówka (`--z-heading`), z kropką. Fragment `.ai` ma ten sam kolor co reszta znaku w nagłówku i w stopce. Wokół znaku zostawiamy co najmniej szerokość litery „z”. Główny logotyp pozostaje bez dodatkowego symbolu. W ikonie karty używamy „z.” z kropką. Proponowane tło ikony to granat #090C23.
 
 ### Motywy i kolorystyka
 
-Wersja jasna otwiera się przy pierwszej wizycie. Przełącznik obok lupy zapamiętuje późniejszy wybór.
+Wersja jasna otwiera się przy pierwszej wizycie. Lupa stoi przed przełącznikiem motywu. Przełącznik zapamiętuje późniejszy wybór.
 
 | Rola | Jasny | Ciemny |
 |---|---|---|
 | Tło | #FFFFFF | #000000 |
 | Tytuły, znak i przycisk główny | #090C23 | #FAFAFA |
-| Opisy i akapity pomocnicze | #38383F | #DDDDDD |
+| Opisy i akapity pomocnicze | #505462 | #C0C1C7 |
 | Kategorie, linki w tekście, fokus | #123EB9 | #ACCFFF |
-| Linie redakcyjne | #AAAAAA | #888888 |
+| Powierzchnia pomocnicza | #F4F5F8 | #202024 |
+| Linie dekoracyjne (`--z-rule`) | #DFDFE5 | #303035 |
+| Obrys kontrolek (`--z-border`, WCAG 1.4.11 ≥ 3:1) | #767676 | #6B6D75 |
 
-**Typografia — wariant D**  
-Playfair Display 700 stosujemy w logotypie i nagłówkach. Lora 400 służy do czytania dłuższych tekstów, Lora 700 do nawigacji, a Lora 700 w kursywie do wyróżnionych cytatów. W obu motywach i na wszystkich urządzeniach obowiązuje ten sam podział ról. Szczegóły i roboczą skalę opisuje sekcja 02.17.1.
+**Typografia — Hybrid Editorial**  
+Playfair Display 700 stosujemy w logotypie, nagłówkach oraz tytułach artykułów i sekcji. Inter 400/500/600, dołączony przez `@fontsource/inter`, obsługuje interfejs, nawigację, przyciski pigułkowe, opisy, metadane, etykiety kategorii w zwykłej wielkości liter i formularze. Lora 400/700 z interlinią około 1,8 służy do lektury treści artykułu. W obu motywach i na wszystkich urządzeniach obowiązuje ten sam podział ról. Szczegóły i skalę tokenów opisuje sekcja 02.17.1.
 
 **Portret i ilustracje**  
-Naturalna mimika, spojrzenie poza kadr, niebieski duoton i jasne tło. Zachować rysy twarzy. Punktem wyjścia dla okładek jest jedna metafora, wyraźny pierwszy plan, granat i błękit oraz sporadyczne ciepłe światło. Styl może ewoluować zgodnie z sekcją 02.17.8. Ten sam plik w obu motywach. Przykład dla tekstu o pamięci modelu — długa półka z książkami, na której wąski snop światła obejmuje tylko kilka grzbietów. Bez napisów na grafice.
+Portret autora to zdjęcie dostarczone przez właściciela: `public/images/sebastian-portrait.webp`, 1200 × 1500 px. Wyświetlamy je w kadrze 1∶1, `object-fit: cover`, `object-position: center top`, z promieniem 12 px. N08 wymaga identycznego pliku, kadru, jasności i kolorów w obu motywach, bez filtrów CSS, przyciemnienia i nakładek. Punktem wyjścia dla okładek jest jedna metafora, wyraźny pierwszy plan, granat i błękit oraz sporadyczne ciepłe światło. Styl może ewoluować zgodnie z sekcją 02.17.8. Ten sam plik okładki obowiązuje w obu motywach. Przykład dla tekstu o pamięci modelu — długa półka z książkami, na której wąski snop światła obejmuje tylko kilka grzbietów. Bez napisów na grafice.
 
 **Układ**  
-Kontener 93% ekranu, maksymalnie 1216 px. Lewa kolumna 53,4%, odstęp 3,4%, prawa 43,2%. Zdjęcia z ostrymi narożnikami, cienkie separatory, tytuły poza ilustracją. Portret ok. 1∶1, główna okładka 4∶3, małe okładki 1∶1. Do 760 px jedna kolumna z marginesami 5%. Kolejno tekst, przyciski, portret, wyróżniony artykuł i dwa mniejsze. W nagłówku zostają znak, motyw, lupa i menu.
+Kontener ma szerokość 90% i maksymalnie 1216 px (`76rem`). Skala odstępów opiera się na module 4 px. Hero powyżej 760 px dzieli się na 55% treści, 4% odstępu i 41% portretu. Portret ma promień 12 px i nie zamyka sekcji dolną linią. Media kart mają promień 12 px, cienkie separatory i tytuły poza ilustracją. Portret 1∶1, główna okładka 4∶3, małe okładki 1∶1. Do 760 px jedna kolumna. Kolejno tekst, przyciski, portret, wyróżniony artykuł i dwa mniejsze. W nagłówku zostają znak, lupa, motyw i menu.
 
 ## 4. Struktura docelowa
 
@@ -175,7 +177,7 @@ Przykładowo „Kiedy chatbot staje się agentem?” ma kategorię Sztuczna inte
 ### 02.4 — Nawigacja na start i dalszy rozwój
 
 **Nagłówek MVP**  
-Logotyp zakrzewski.ai prowadzi do strony głównej. Menu zawiera kolejno „Artykuły”, „Laboratorium” i „O mnie”. Obok znajdują się przełącznik motywu oraz wyszukiwarka. Na telefonie trzy odnośniki trafiają do rozwijanego menu. Logotyp, przełącznik i lupa pozostają widoczne.
+Logotyp zakrzewski.ai prowadzi do strony głównej. Menu zawiera kolejno „Artykuły”, „Laboratorium” i „O mnie”, zapisane krojem Inter. Obok znajdują się wyszukiwarka, a za nią przełącznik motywu. Na telefonie trzy odnośniki trafiają do rozwijanego menu. Logotyp, lupa, przełącznik i przycisk menu pozostają widoczne.
 
 **Archiwum i projekty**  
 „Artykuły” otwierają pełne archiwum. Czytelnik może połączyć filtr kategorii z filtrem formatu, np. wybrać „Biznes” i „Eksperymenty”. W „Laboratorium” znajdzie eksperymenty ze wszystkich kategorii. Na start SellGenius i Settia AI przedstawiamy w biogramie na stronie „O mnie”.
@@ -190,9 +192,9 @@ Po przygotowaniu samodzielnych stron projektów i uruchomieniu zapisów na newsl
 
 Przyjmujemy ścieżkę A → D. Przy trzech gotowych publikacjach strona główna składa się z czterech części.
 
-1. **Nagłówek** z logotypem, nawigacją, przełącznikiem motywu i wyszukiwarką.
-2. **Sekcja otwierająca** z imieniem i nazwiskiem, portretem, hasłem, krótkim opisem oraz linkami „Czytaj artykuły” i „O mnie”. Pełny biogram znajduje się na stronie „O mnie”.
-3. **Najnowsze artykuły** z jedną dużą publikacją po lewej i dwiema mniejszymi po prawej. Na telefonie główny tekst pojawia się jako pierwszy. Link „Wszystkie artykuły” prowadzi do archiwum.
+1. **Nagłówek** z logotypem Playfair Display, nawigacją Inter, lupą i przełącznikiem motywu.
+2. **Sekcja otwierająca** z imieniem i nazwiskiem, portretem, hasłem, krótkim opisem oraz przyciskami pigułkowymi „Czytaj artykuły” i „O mnie”. Pełny biogram znajduje się na stronie „O mnie”.
+3. **Najnowsze artykuły** w siatce asymetrycznej: wyróżnienie 52% po lewej i kolumna 44% po prawej z dwiema kartami poziomymi, przy odstępie 4%. Powyżej 760 px i do 1020 px siatka przechodzi na 48% / 49% przy odstępie 3%. Kolumna obrazu karty poziomej ma 45% na komputerze, 38% na tablecie i 34% na telefonie. Tytuły są w Playfair Display, opisy i etykiety kategorii w Inter, kategoria zwykłą wielkością liter w kolorze akcentu. Karty nie mają ramek ani cieni. Na telefonie główny tekst pojawia się jako pierwszy. Link „Wszystkie artykuły →” prowadzi do archiwum; strzałka ma `aria-hidden`.
 4. **Stopka** z kontaktem i dostępnymi odnośnikami.
 
 Kolejne publikacje mogą wypełniać siatkę pod pierwszą trójką. Każdy tekst pokazujemy na stronie głównej tylko raz. Laboratorium od początku pozostaje dostępne z menu.
@@ -212,7 +214,7 @@ Przyjmujemy wariant D z makiety „Archiwum artykułów o AI”. Wyróżniona pu
 
 1. **Nagłówek i filtry.** Pod tytułem „Artykuły” umieszczamy zakładki „Wszystkie”, „Sztuczna inteligencja”, „Technologia” i „Biznes”. Aktywną zakładkę wskazuje niebieskie podkreślenie. Po prawej znajduje się rozwijana lista „Wszystkie formaty”.
 2. **Wyróżniony artykuł.** Duża ilustracja po lewej. Po prawej etykieta, czas czytania, tytuł, krótki opis i link „Czytaj artykuł”.
-3. **Siatka publikacji.** Trzy równe kolumny z odstępami na dużym ekranie. Pod każdą ilustracją znajdują się etykieta, czas czytania, tytuł i opis. Karty mają proste narożniki, bez ramek i cieni. Wyróżniony tekst pojawia się tylko raz.
+3. **Siatka publikacji.** Trzy równe kolumny z odstępami na dużym ekranie. Pod każdą ilustracją znajdują się etykieta, czas czytania, tytuł i opis. Media kart mają promień 12 px. Karty nie mają ramek ani cieni. Wyróżniony tekst pojawia się tylko raz.
 4. **Dalsze wyniki.** Przycisk „Pokaż więcej” pojawia się tylko wtedy, gdy są kolejne teksty do wyświetlenia.
 5. **Telefon.** Jedna kolumna. Ilustracja wyróżnionego tekstu poprzedza jego opis. Oba filtry pozostają dostępne nad wynikami.
 
@@ -224,13 +226,13 @@ Przy trzech publikacjach pokazujemy jedną wyróżnioną i dwie równe karty pon
 
 Wzorem jest jasna makieta „Czy maszyna wie, co mówi?” (wariant D). Panoramiczna ilustracja otwiera tekst, a węższa kolumna prowadzi czytelnika przez treść. Oba motywy zachowują tę samą hierarchię.
 
-1. **Otwarcie.** Pod nagłówkiem strony umieszczamy kategorię i czas czytania, duży szeryfowy tytuł, lead, zdjęcie autora w niebieskim duotonie, imię i nazwisko, datę publikacji oraz opcję udostępnienia.
+1. **Otwarcie.** Pod nagłówkiem strony umieszczamy kategorię i czas czytania, duży tytuł Playfair Display, lead w Lora, portret autora z tego samego pliku co hero, imię i nazwisko, datę publikacji oraz opcję udostępnienia w Inter.
 2. **Ilustracja.** Panoramiczna grafika zajmuje szerokość kontenera. Tytuł pozostaje nad obrazem.
 3. **Lektura.** Wyśrodkowaną kolumnę dzielą śródtytuły. Wybrane cytaty wyróżnia niebieska kursywa z pionową linią. Wykresy i ilustracje dodajemy tam, gdzie pomagają wyjaśnić temat.
 4. **Zakończenie.** Rozwijana sekcja „Źródła i materiały dodatkowe” pojawia się, jeśli tekst zawiera materiały do udostępnienia. Dalej umieszczamy krótki biogram autora, dwie powiązane publikacje w sekcji „Czytaj także” i stopkę.
 
 **Zalecenia do przetestowania**  
-Na dużych ekranach proponujemy kontener do 1216 px, kolumnę tekstu 680–740 px, tytuł 56–72 px, akapity 20–22 px, interlinię 1,6–1,75 i ilustrację w proporcji około 2,15∶1. W dłuższych tekstach z kilkoma sekcjami proponujemy rozwijany spis treści pod ilustracją i subtelny pasek postępu czytania. Na telefonie polecane teksty układamy jeden pod drugim. Widoczna na makiecie funkcja zapisywania artykułów wymaga osobnej decyzji o zakresie MVP.
+Na dużych ekranach kontener ma do 1216 px, kolumna lektury do 720 px (`--z-reading-max`). Treść artykułu składa Lora z interlinią `--z-leading-prose` równą 1,8. Ilustracja otwarcia ma proporcję około 2,15∶1 i promień 12 px. W dłuższych tekstach z kilkoma sekcjami stosujemy rozwijany spis treści pod ilustracją. Na telefonie polecane teksty układamy jeden pod drugim. Widoczna na makiecie funkcja zapisywania artykułów wymaga osobnej decyzji o zakresie MVP.
 
 ### 02.8 — Laboratorium
 
@@ -261,7 +263,7 @@ Wariant D łączy osobistą historię Sebastiana Zakrzewskiego z opisem jego pra
 | Kontakt | Publiczny adres e-mail i profile społecznościowe po potwierdzeniu przez autora. |
 
 **Makieta zatwierdzona 18 grudnia 2026 r. — układ i styl wizualny**  
-W jasnym widoku portret i panoramiczna ilustracja biurka mają błękitny duoton. Wykorzystano materiały poglądowe. Nagłówki po lewej i krótkie akapity po prawej rozdzielają cienkie linie. Na telefonie nagłówki poprzedzają treść w jednej kolumnie. Wyróżnione pytanie „Kiedy asystent powinien oddać rozmowę człowiekowi?” to propozycja redakcyjna, która wymaga potwierdzenia przez autora.
+Portret na stronie „O mnie” korzysta z tego samego pliku `sebastian-portrait.webp` i tych samych reguł kadru co hero. Panoramiczna ilustracja biurka pozostaje materiałem poglądowym do czasu zatwierdzenia własnego zdjęcia. Nagłówki po lewej i krótkie akapity po prawej rozdzielają cienkie linie. Na telefonie nagłówki poprzedzają treść w jednej kolumnie. Wyróżnione pytanie „Kiedy asystent powinien oddać rozmowę człowiekowi?” to propozycja redakcyjna, która wymaga potwierdzenia przez autora.
 
 ### 02.10 — Wyszukiwarka
 
@@ -271,7 +273,7 @@ W jasnym widoku portret i panoramiczna ilustracja biurka mają błękitny duoton
 Lupa w nagłówku otwiera kompaktowe okno nad bieżącą stroną. Czytelnik wpisuje frazę i od razu widzi pasujące artykuły oraz eksperymenty z Laboratorium.
 
 **Makieta na komputer zatwierdzona 18 grudnia 2026 r.**  
-Białe okno z zaokrąglonymi rogami i delikatnym cieniem pojawia się na środku przyciemnionej, lekko rozmytej strony. U góry widać lupę, wpisaną frazę i przycisk Esc. Pod liczbą wyników każdy wiersz zawiera miniaturę, szeryfowy tytuł, kategorię lub nazwę serii oraz czas czytania. Jasnobłękitne tło i niebieska strzałka wskazują aktywny wynik. Dolny pasek podpowiada, jak wybrać i otworzyć publikację.
+Okno z tłem strony, obrysem `--z-border` i promieniem 12 px pojawia się nad przyciemnioną stroną, bez cienia. U góry widać pole frazy w Inter i przycisk zamknięcia. Pod liczbą wyników każdy wiersz zawiera miniaturę, tytuł, kategorię lub nazwę serii oraz czas czytania. Tło zaznaczenia wskazuje aktywny wynik. Dolny pasek podpowiada, jak wybrać i otworzyć publikację.
 
 Fraza „AI” i trzy wyniki ilustrują przykładowe wyszukiwanie. Liczba wyników zależy od zapytania. Zatwierdzone stany mobilne opisuje 02.16.8. Osobny widok odpowiedzi AI pozostaje w etapie 2.
 
@@ -293,7 +295,7 @@ Proponuję zachować listę wyników pod odpowiedzią i linkować do konkretnych
 Stronę zamyka duży, jednokolorowy logotyp zakrzewski.ai, hasło „Zrozumieć AI. Zrozumieć przyszłość.” i uporządkowana nawigacja.
 
 **Makieta na komputer zatwierdzona 18 grudnia 2026 r.**  
-Cienka granatowa linia oddziela stopkę od treści. Po lewej stronie na białym tle znajduje się duży granatowy logotyp, a pod nim hasło marki. Po prawej dwie kolumny mają niebieskie nagłówki „Na stronie” i „W sieci”. Pierwsza prowadzi do artykułów, Laboratorium, biogramu i kontaktu. Druga zawiera odnośniki do Instagrama, LinkedIna, GitHuba i RSS ze strzałkami ↗.
+Cienka linia `--z-rule` oddziela stopkę od treści. Po lewej stronie znajduje się duży logotyp Playfair Display w kolorze nagłówka, łącznie z `.ai`, a pod nim hasło marki w Inter. Po prawej dwie kolumny mają nagłówki „Na stronie” i „W sieci” w kolorze akcentu, zwykłą wielkością liter. Pierwsza prowadzi do artykułów, Laboratorium, biogramu i kontaktu. Druga zawiera odnośniki do Instagrama, LinkedIna, GitHuba i RSS ze strzałkami ↗.
 
 Pod cienką szarą linią po lewej znajduje się rok i podpis autora, pośrodku „Polityka prywatności”, a po prawej „Wróć na górę” z niebieską strzałką ↑. Przed publikacją należy sprawdzić odnośniki i potwierdzić profile zgodnie z sekcją 02.4.
 
@@ -325,19 +327,19 @@ Makieta przedstawia plan. Data publikacji jest przykładowa. Po wykonaniu prób 
 ### 02.15 — Motyw ciemny
 
 **Decyzja z 18 grudnia 2026 r. — zdjęcie w hero pozostaje bez zmian.**  
-Na stronie głównej i w sekcji „O mnie” wzorcem jest portret z jasnego motywu danego widoku. Oba motywy korzystają z tego samego pliku przy danej szerokości ekranu. Po przełączeniu motywu zdjęcie zachowuje błękitny duoton, jasność, kontrast, tło i kadr. Nie stosujemy dodatkowych filtrów, przyciemnienia ani nakładek na zdjęcie. Wariant makiety z naturalnym kolorem skóry pomijamy. Przy odbiorze należy porównać obszar zdjęcia przed zmianą motywu i po niej przy tej samej szerokości okna.
+Na stronie głównej i w sekcji „O mnie” wzorcem jest portret z jasnego motywu danego widoku. Oba motywy korzystają z tego samego pliku `public/images/sebastian-portrait.webp` przy danej szerokości ekranu. Po przełączeniu motywu zdjęcie zachowuje jasność, kontrast, tło i kadr. Nie stosujemy dodatkowych filtrów, przyciemnienia ani nakładek na zdjęcie. N08 wymaga stuprocentowej zgodności wyglądu portretu w motywie jasnym i ciemnym. Przy odbiorze należy porównać obszar zdjęcia przed zmianą motywu i po niej przy tej samej szerokości okna.
 
-**Motyw ciemny na komputer zatwierdzony 18 grudnia 2026 r.** Stosujemy paletę z sekcji 3. Zmiana motywu zachowuje układ, treść, pozycję czytelnika, filtry i te same pliki ilustracji. Ikona słońca pozwala wrócić do jasnego tła. W ciemnym motywie przyciski główne mają jasne tło i czarny tekst. Menu formatów i okno Spotlight mają grafitowe tło oraz ciemnoniebieskie zaznaczenie.
+**Motyw ciemny na komputer zatwierdzony 18 grudnia 2026 r.** Stosujemy paletę Hybrid Editorial z sekcji 3 i 02.17.3. Zmiana motywu zachowuje układ, treść, pozycję czytelnika, filtry i te same pliki ilustracji. Ikona słońca pozwala wrócić do jasnego tła. W ciemnym motywie przycisk główny ma jasne tło `#FAFAFA` i tekst `#000000`; po najechaniu tło przechodzi w akcent `#ACCFFF`, a tekst w `#000000` (`--z-on-button-hover`). Menu formatów i okno Spotlight korzystają z powierzchni `#202024` oraz zaznaczenia `#203657`.
 
 W obu motywach na wszystkich stronach obowiązuje stopka magazynowa z sekcji 02.11. Skrócone stopki widoczne na wcześniejszych makietach zastępujemy wspólnym komponentem.
 
 ### 02.16 — Wersja mobilna
 
 **02.16.1 — Układ mobilnej strony głównej zatwierdzony w obu motywach 18 grudnia 2026 r.**  
-Do 760 px stosujemy jedną kolumnę z marginesami po 5%. W nagłówku po lewej znajduje się logotyp, po prawej przełącznik motywu, lupa i przycisk menu. Pod imieniem i nazwiskiem autora czytelnik widzi hasło, krótki opis oraz odnośniki „Czytaj artykuły” i „O mnie”. Niżej umieszczamy kwadratowy portret zgodnie z sekcją 02.15. Sekcję „Najnowsze artykuły” otwiera wyróżniona publikacja, a za nią pojawiają się dwa kolejne teksty i odnośnik do archiwum.
+Do 760 px stosujemy jedną kolumnę w kontenerze 90%. W nagłówku po lewej znajduje się logotyp, po prawej lupa, przełącznik motywu i przycisk menu. Pod imieniem i nazwiskiem autora czytelnik widzi hasło, krótki opis oraz przyciski „Czytaj artykuły” i „O mnie”. Niżej umieszczamy kwadratowy portret zgodnie z sekcją 02.15. Sekcję „Najnowsze artykuły” otwiera wyróżniona publikacja, a za nią pojawiają się dwa kolejne teksty w układzie poziomym i odnośnik do archiwum.
 
 **02.16.2 — Rozwinięte menu mobilne zatwierdzone w obu motywach 18 grudnia 2026 r.**  
-Po otwarciu menu ikona trzech kresek zmienia się w przycisk zamknięcia ×. Logotyp, przełącznik motywu i lupa pozostają w tych samych miejscach. Pod nagłówkiem pojawiają się trzy oddzielone cienkimi liniami odnośniki „Artykuły”, „Laboratorium” i „O mnie”. Cały wiersz jest aktywny. Panel przesuwa treść strony w dół. Po zamknięciu menu fokus wraca do przycisku, który je otworzył.
+Po otwarciu menu ikona trzech kresek zmienia się w przycisk zamknięcia ×. Logotyp, lupa i przełącznik motywu pozostają w tych samych miejscach. Pod nagłówkiem pojawiają się trzy oddzielone cienkimi liniami odnośniki „Artykuły”, „Laboratorium” i „O mnie”. Cały wiersz jest aktywny. Panel przesuwa treść strony w dół. Po zamknięciu menu fokus wraca do przycisku, który je otworzył.
 
 **02.16.3 — Archiwum artykułów na telefonie zatwierdzone w obu motywach 18 grudnia 2026 r.**  
 Pod nagłówkiem „Artykuły” umieszczamy obok siebie dwie rozwijane listy „Kategoria” i „Format”. Po wyborze pokazujemy aktywne filtry i opcję ich wyczyszczenia zgodnie z sekcją 02.13. Jeśli brakuje miejsca, listy układamy jedna pod drugą.
@@ -345,7 +347,7 @@ Pod nagłówkiem „Artykuły” umieszczamy obok siebie dwie rozwijane listy �
 W widoku początkowym ilustracja wyróżnionego artykułu ma proporcje 4∶3 i zajmuje szerokość kolumny. Pod nią znajdują się kategoria, czas czytania, tytuł, opis i odnośnik „Czytaj artykuł”. Kolejne publikacje układamy pionowo. Oba motywy zachowują te same ilustracje i kadry.
 
 **02.16.4 — Widok pojedynczego artykułu na telefonie zatwierdzony w obu motywach 18 grudnia 2026 r.**  
-Pod kategorią i czasem czytania umieszczamy tytuł i lead. Obok błękitnego portretu autora pokazujemy imię i nazwisko, a poniżej datę. Po prawej znajduje się przycisk udostępniania. W dłuższych tekstach pod panoramiczną ilustracją można rozwinąć spis treści. Akapity i śródtytuły tworzą jedną kolumnę. Pod koniec artykułu stosujemy układ z sekcji 02.7 z polecanymi tekstami ułożonymi jeden pod drugim.
+Pod kategorią i czasem czytania umieszczamy tytuł i lead. Obok portretu autora pokazujemy imię i nazwisko, a poniżej datę. Po prawej znajduje się przycisk udostępniania w kształcie pigułki. W dłuższych tekstach pod panoramiczną ilustracją można rozwinąć spis treści. Akapity Lora i śródtytuły Playfair Display tworzą jedną kolumnę. Pod koniec artykułu stosujemy układ z sekcji 02.7 z polecanymi tekstami ułożonymi jeden pod drugim.
 
 **02.16.5 — Laboratorium na telefonie zatwierdzone w obu motywach 18 grudnia 2026 r.**  
 Pod tytułem i krótkim wprowadzeniem umieszczamy panoramiczną ilustrację Laboratorium. W sekcji „Najnowszy eksperyment” czytelnik widzi okładkę, status, tytuł, pytanie badawcze i odnośnik do publikacji. Przed przeprowadzeniem testu stosujemy etykietę „Plan eksperymentu” i odnośnik „Zobacz plan”. W obu motywach ilustracje zachowują te same kolory i kadry.
@@ -358,9 +360,9 @@ Nad tytułem widnieją nazwa serii „Laboratorium” i status „Plan eksperyme
 Próby A i B układamy jedna pod drugą. W przykładzie z sekcji 02.12 czytelnik najpierw widzi warunki próby bez kalendarza, a następnie próby z dostępem do fikcyjnego kalendarza. Pod nimi znajduje się sekcja „Co uznam za sukces?”. Treść i kolejność są takie same w obu motywach.
 
 **02.16.7 — Obie części strony „O mnie” na telefonie zatwierdzone w obu motywach 19 grudnia 2026 r.**  
-Pod imieniem i nazwiskiem autora umieszczamy krótki opis i odnośnik „Napisz do mnie”, który prowadzi do sekcji kontaktowej. Dalej pokazujemy kwadratowy portret, sekcję „Moja historia” z wyróżnionym pytaniem i panoramiczne zdjęcie biurka. Oba motywy korzystają z tych samych błękitnych zdjęć zgodnie z sekcją 02.15.
+Pod imieniem i nazwiskiem autora umieszczamy krótki opis i odnośnik „Napisz do mnie”, który prowadzi do sekcji kontaktowej. Dalej pokazujemy kwadratowy portret, sekcję „Moja historia” z wyróżnionym pytaniem i panoramiczne zdjęcie biurka. Oba motywy korzystają z tego samego pliku portretu zgodnie z sekcją 02.15.
 
-W dalszej części każdy nagłówek poprzedza treść. W sekcji „Co buduję” opisy SellGenius i Settia AI układamy jeden pod drugim. Sekcja „Dlaczego piszę” prowadzi do Laboratorium. Przy kontakcie pokazujemy wyłącznie potwierdzone kanały. Teksty i portret na makiecie są poglądowe.
+W dalszej części każdy nagłówek poprzedza treść. W sekcji „Co buduję” opisy SellGenius i Settia AI układamy jeden pod drugim. Sekcja „Dlaczego piszę” prowadzi do Laboratorium. Przy kontakcie pokazujemy wyłącznie potwierdzone kanały. Teksty na makiecie są poglądowe. Portret korzysta z pliku publikacyjnego zgodnie z 02.15.
 
 **02.16.8 — Trzy stany wyszukiwarki Spotlight na telefonie zatwierdzone w obu motywach 19 grudnia 2026 r.**  
 Po dotknięciu lupy u góry ekranu otwiera się panel z polem wyszukiwania i przyciskiem „Zamknij”. Pole pozostaje widoczne podczas przewijania listy nad klawiaturą ekranową. Zamknięcie panelu przywraca poprzednią pozycję na stronie.
@@ -397,30 +399,33 @@ Zatwierdzono zaplanowane makiety na komputer i telefon w jasnym i ciemnym motywi
 **Punkt wyjścia z zatwierdzonych makiet**  
 Paletę i proporcje układu opisuje sekcja 3. Zmiana motywu zachowuje zdjęcia i kadry zgodnie z sekcją 02.15. Stosujemy wspólny nagłówek i stopkę magazynową. Tytuły publikacji pozostają poza ilustracjami. W widokach mobilnych obowiązuje kolejność treści z sekcji 02.16.
 
-**02.17.1 — Typografia. Wariant D zatwierdzony 19 grudnia 2026 r.**
+**02.17.1 — Typografia. Hybrid Editorial, źródło `src/design/tokens.json`.**
 
 | Element | Krój | Grubość | Styl |
 |---|---|---:|---|
 | Logotyp w nagłówku i stopce | Playfair Display | 700 | prosty |
 | Hasło główne, tytuły stron, artykułów i kart, śródtytuły | Playfair Display | 700 | prosty |
-| Wprowadzenia i akapity | Lora | 400 | prosty |
-| Nawigacja | Lora | 700 | prosty |
-| Wyróżnione cytaty i polecenia w eksperymentach | Lora | 700 | kursywa |
+| Treść artykułu | Lora | 400 | prosty, interlinia 1,8 |
+| Nawigacja, przyciski, opisy kart, metadane, formularze | Inter | 400 / 500 / 600 | prosty |
+| Etykiety kategorii | Inter | 600 | zwykła wielkość liter, kolor akcentu |
+| Wyróżnione cytaty i polecenia w eksperymentach | Lora | 400 | kursywa |
 
-**Skala do sprawdzenia w prototypie**  
-Zatwierdzono kroje i ich zastosowanie. Rozmiary oraz interlinie pozostają robocze. W tabeli podano piksele przy domyślnej skali przeglądarki. We wdrożeniu stosujemy jednostki rem i rodzinę zapasową serif.
+Aplikacja ładuje lokalnie Playfair Display 700, Inter 400/500/600 (`@fontsource/inter`) oraz Lora 400 i 700, w zakresach latin i latin-ext.
 
-| Rola | Telefon 390 px | Komputer 1200 px | Interlinia | Grubość |
-|---|---:|---:|---:|---:|
-| Logotyp w nagłówku | 24 | 32 | 1,1 | 700 |
-| Tytuł strony | 40 | 66 | 1,08 | 700 |
-| Nagłówek sekcji | 32 | 48 | 1,15 | 700 |
-| Tytuł karty | 26 | 36 | 1,2 | 700 |
-| Wprowadzenie | 20 | 24 | 1,4 | 400 |
-| Treść artykułu | 18 | 21 | 1,6 | 400 |
-| Data i czas czytania | 14 | 16 | 1,4 | 400 |
+**Skala tokenów**  
+Wartości `provisionalType` są w rem. W tabeli podano piksele przy bazie 16 px. We wdrożeniu stosujemy `clamp()` między 390 i 1200 px oraz rodziny zapasowe serif i sans-serif.
 
-Odstępy do pierwszej próby wynoszą 8 px między powiązanymi elementami, 16 px między ilustracją a opisem, 24 px między kartami oraz 32 px na telefonie i 48 px na komputerze między sekcjami. Długie nagłówki mogą przechodzić do kolejnego wiersza.
+| Rola | Token | Telefon 390 px | Komputer 1200 px | Interlinia | Grubość |
+|---|---|---:|---:|---:|---:|
+| Logotyp w nagłówku | `--z-size-logo` | 23,2 | 32 | 1,1 | 700 |
+| Tytuł strony | `--z-size-title` | 40 | 66 | 1,08 | 700 |
+| Nagłówek sekcji | `--z-size-section` | 30,4 | 43,52 | 1,09 | 700 |
+| Tytuł karty | `--z-size-card` | 20,8 | 41,92 | 1,28 | 700 |
+| Wprowadzenie | `--z-size-lead` | 16 | 20,8 | 1,52 | 400 |
+| Treść interfejsu | `--z-size-body` | 16 | 18,56 | 1,55 | 400 |
+| Data i czas czytania | `--z-size-meta` | 12,8 | 14 | 1,45 | 400 |
+
+Hasło hero korzysta z `min(4.65vw, 3.93rem)` i interlinii 1,07; do 760 px z `8.34vw`. Treść artykułu używa `--z-leading-prose: 1.8`. Do 340 px logotyp ma 1,375 rem. Długie nagłówki mogą przechodzić do kolejnego wiersza.
 
 **02.17.2 — Zachowanie komponentów do przetestowania**
 
@@ -435,25 +440,26 @@ Odstępy do pierwszej próby wynoszą 8 px między powiązanymi elementami, 16 p
 
 Pierwszą próbę przeprowadzić na artykule „Czy maszyna wie, co mówi?” w obu motywach. Porównać szerokości 320, 390, 760, 761, 1200 i 1440 px oraz powiększenie 200%. Sprawdzić polskie znaki, łamanie tytułu, czytelność akapitów i brak poziomego przewijania. Dopiero po próbie zatwierdzić skalę typografii.
 
-**02.17.3 — Kolory interfejsu. Paleta zatwierdzona 19 grudnia 2026 r.**
+**02.17.3 — Kolory interfejsu. Paleta Hybrid Editorial z `src/design/tokens.json`.**
 
-Pierwsze pięć ról zachowuje zatwierdzoną paletę bazową. Pozostałe rozszerzają ją o stany komponentów i komunikaty. W obu motywach zdjęcie w hero zachowuje identyczne kolory i jasność.
+Role bazowe i stany komponentów pochodzą z jednego źródła tokenów. W obu motywach zdjęcie w hero zachowuje identyczne kolory i jasność.
 
 | Rola | Zmienna CSS | Jasny | Ciemny |
 |---|---|---|---|
 | Tło | `--z-page` | `#FFFFFF` | `#000000` |
 | Nagłówek | `--z-heading` | `#090C23` | `#FAFAFA` |
-| Tekst | `--z-text` | `#38383F` | `#DDDDDD` |
+| Tekst | `--z-text` | `#505462` | `#C0C1C7` |
 | Akcent | `--z-accent` | `#123EB9` | `#ACCFFF` |
-| Separator | `--z-rule` | `#AAAAAA` | `#888888` |
-| Panel | `--z-panel` | `#F4F6FC` | `#17191F` |
-| Opis pola | `--z-muted` | `#565F73` | `#B0B9C9` |
-| Obrys pola | `--z-border` | `#727B90` | `#909AAF` |
+| Separator | `--z-rule` | `#DFDFE5` | `#303035` |
+| Panel | `--z-panel` | `#F4F5F8` | `#202024` |
+| Opis pola | `--z-muted` | `#505462` | `#C0C1C7` |
+| Obrys pola | `--z-border` | `#767676` | `#6B6D75` |
 | Link po najechaniu | `--z-hover` | `#0C328F` | `#D2E5FF` |
 | Link po naciśnięciu | `--z-pressed` | `#08205E` | `#86B9FF` |
 | Zaznaczenie | `--z-selected` | `#E4EDFF` | `#203657` |
-| Przycisk po najechaniu | `--z-button-hover` | `#222C50` | `#DCE7FB` |
-| Przycisk po naciśnięciu | `--z-button-pressed` | `#303D67` | `#C2D4EF` |
+| Przycisk po najechaniu | `--z-button-hover` | `#123EB9` | `#ACCFFF` |
+| Przycisk po naciśnięciu | `--z-button-pressed` | `#08205E` | `#86B9FF` |
+| Tekst przycisku po najechaniu | `--z-on-button-hover` | `#FFFFFF` | `#000000` |
 | Tło nieaktywne | `--z-disabled-bg` | `#E8EBF1` | `#292F39` |
 | Tekst nieaktywny | `--z-disabled` | `#555E70` | `#B5BECE` |
 | Informacja | `--z-info` | `#123EB9` | `#ACCFFF` |
@@ -465,36 +471,36 @@ Pierwsze pięć ról zachowuje zatwierdzoną paletę bazową. Pozostałe rozszer
 | Błąd | `--z-error` | `#A42332` | `#FFA7B0` |
 | Tło błędu | `--z-error-bg` | `#FFECEF` | `#39151F` |
 
-W pliku `zakrzewski-ai-kolory.css` domyślny jest motyw jasny. Atrybut `data-theme="dark"` na elemencie `html` włącza ciemny. Linki, fokus i tekst zaznaczenia korzystają z akcentu. Przycisk główny ma kolor nagłówka, a jego tekst i tło pola mają kolor strony. Obrys błędnego pola korzysta z koloru błędu.
+Domyślny jest motyw jasny. Atrybut `data-theme="dark"` na elemencie `html` włącza ciemny. Linki, fokus i tekst zaznaczenia korzystają z akcentu. Przycisk główny ma kolor nagłówka, a jego tekst i tło pola mają kolor strony. Po najechaniu przycisk główny przyjmuje `--z-button-hover` i tekst `--z-on-button-hover`. Obrys błędnego pola korzysta z koloru błędu.
 
-Separator służy wyłącznie do dekoracyjnych podziałów. Granice pól wyznacza osobny obrys. Fokus ma obwódkę 2 px z odstępem 3 px. Komunikat zawsze opisuje stan słowami.
+Separator `--z-rule` służy wyłącznie do dekoracyjnych podziałów. Granice pól i kontrolek wyznacza `--z-border`, który spełnia WCAG 1.4.11 przy kontraście co najmniej 3:1 względem tła i panelu. Fokus ma obwódkę 2 px z odstępem 3 px. Komunikat zawsze opisuje stan słowami.
 
-W każdym motywie sprawdzono 22 pary tekstu i tła oraz 6 zestawień obrysów i fokusu z tłem. Minimalny kontrast tekstu wyniósł 5,46:1 w jasnym i 7,19:1 w ciemnym. Dla obrysów i fokusu minima wyniosły odpowiednio 3,93:1 i 6,21:1. Wyniki dotyczą sprawdzonych par kolorów. Dostępność gotowych komponentów wymaga osobnego testu.
+Kontrola `node src/design/test.mjs` sprawdza pary tekstu i tła przy progu 4,5:1 oraz obrys, akcent i błąd przy progu 3:1. Dla bieżącej palety minimalny kontrast tekstu w tych parach wynosi 5,46:1 w motywie jasnym i 7,19:1 w ciemnym. Obrys `--z-border` ma 4,54:1 na tle jasnym i 4,07:1 na tle ciemnym. Dostępność gotowych komponentów wymaga osobnego testu.
 
 **02.17.4 — Siatka i odstępy. Zatwierdzone 19 grudnia 2026 r.**
 
 | Szerokość okna | Kontener | Kolumny archiwum | Między sekcjami |
 |---|---|---:|---:|
-| Do 760 px | 90% | 1 | 32 px |
-| Powyżej 760 i poniżej 1024 px | 93% | 2 | 40 px |
-| Od 1024 px | 93%, maks. 1216 px | 3 | 48 px |
+| Do 760 px | 90%, maks. 1216 px | 1 | 64 px |
+| Powyżej 760 i poniżej 1024 px | 90%, maks. 1216 px | 2 | 48 px |
+| Od 1024 px | 90%, maks. 1216 px | 3 | 64 px |
 
-Kontener jest wyśrodkowany. Skala oparta na module 4 px obejmuje 4, 8, 12, 16, 24, 32, 40 i 48 px. Między metadanymi, tytułem i opisem zostawiamy po 8 px, pod ilustracją 16 px, a między kartami 24 px w obu kierunkach. Przy 1024 px każda z trzech kart ma około 301 px szerokości.
+Kontener jest wyśrodkowany: `width: min(90%, 1216px)`. Token `--z-container-max` wynosi `1216px`, czyli `76rem`. Skala oparta na module 4 px obejmuje 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80 i 96 px. Między metadanymi, tytułem i opisem zostawiamy po 8 px, pod ilustracją 16 px, a `--z-card-gap` wynosi 32 px. Hero powyżej 760 px ma kolumny `--z-hero-left: 55%`, `--z-hero-gap: 4%` i `--z-hero-right: 41%`. Siatka strony głównej używa `--z-home-featured: 52%`, `--z-home-secondary: 44%` i `--z-home-grid-gap: 4%`. Powyżej 760 px i do 1020 px wdrożenie ustawia kolumny 48% / 49% oraz odstęp 3%.
 
-W pliku `zakrzewski-ai-siatka.css` klasa `.z-container` wyznacza kontener, a `.z-sections` odstępy sekcji. W `.z-archive` z dwiema kartami pod wyróżnionym materiałem ustawiamy `data-count="2"`. Laboratorium ma najwyżej dwie kolumny. Karta `.z-card` zawiera ilustrację i grupę tekstową `.z-copy`. Kolumna artykułu `.z-reading` ma maksymalnie 720 px. Hero zachowuje dotychczasowe proporcje i ten sam portret w obu motywach.
+Źródłem siatki jest `src/design/tokens.json`. W archiwum z dwiema kartami pod wyróżnionym materiałem ustawiamy `data-count="2"`. Laboratorium ma najwyżej dwie kolumny. Kolumna artykułu ma maksymalnie 720 px. Hero zachowuje ten sam portret w obu motywach.
 
 Sprawdzono arytmetycznie szerokości kart dla całkowitych szerokości okna od 320 do 2560 px. Do sprawdzenia w przeglądarce pozostają długie tytuły, przejścia między układami i powiększenie 200%.
 
 **02.17.5 — Przyciski, linki i pola formularzy. Zatwierdzone 19 grudnia 2026 r.**
 
-Przyciski i pola mają proste narożniki, minimum 48 px wysokości i 16 px odstępu od bocznych krawędzi. Etykiety przycisków i linki wykorzystują Lorę 700, tekst pola Lorę 400. Rozmiar bazowy wynosi 1 rem. Oba motywy zachowują te same wymiary.
+Przyciski akcji mają kształt pigułki (`--z-radius-pill: 9999px`), wysokość 48 px i krój Inter 500/600. Nie stosujemy cieni ani ozdobnych obrysów. Pola formularzy zachowują obrys `--z-border` i mniejszy promień. Rozmiar bazowy wynosi 1 rem. Oba motywy zachowują te same wymiary.
 
 | Element | Wygląd i zachowanie |
 |---|---|
-| Przycisk główny | Pełne tło zmienia odcień po najechaniu i naciśnięciu. Natywny atrybut disabled blokuje akcję. |
-| Przycisk pomocniczy | Obrys 1 px, po najechaniu tło panelu, przy naciśnięciu tło zaznaczenia. |
-| Link tekstowy | Stałe podkreślenie pogrubia się po najechaniu. Link prowadzi do celu, przycisk wykonuje akcję. |
-| Pole wyszukiwania | Widoczna etykieta nad polem. Przy pustej frazie fokus wraca do pola, a komunikat wyjaśnia, co wpisać. |
+| Przycisk główny | Wysoki kontrast: tło `--z-heading`, tekst `--z-page`. Po najechaniu tło `--z-button-hover` i tekst `--z-on-button-hover`. Natywny atrybut disabled blokuje akcję. |
+| Przycisk pomocniczy | Tło `--z-panel`, tekst `--z-heading`, bez obrysu. Po najechaniu tło `--z-selected`. |
+| Link tekstowy | Kolor akcentu lub nagłówka. Link prowadzi do celu, przycisk wykonuje akcję. |
+| Pole wyszukiwania | Widoczna etykieta nad polem, krój Inter. Przy pustej frazie fokus wraca do pola, a komunikat wyjaśnia, co wpisać. |
 | Fokus klawiatury | Obrys 2 px w kolorze akcentu, odsunięty o 3 px. Przy błędzie pozostaje widoczny obok czerwonej ramki. |
 
 Samodzielny podgląd HTML korzysta z trzech lokalnych przykładów. Wyszukiwanie ignoruje wielkość liter i polskie znaki. Brak wyników jest osobnym stanem. Przycisk „Wyczyść” przywraca pełną listę. Arkusz CSS zawiera również paletę i siatkę. Przy osobnym wdrożeniu arkusza należy zapewnić fonty marki.
@@ -507,28 +513,29 @@ Zestaw obejmuje 16 ikon konturowych. Każda ma pole 24 × 24 jednostki, kreskę 
 
 | Miejsce | Symbole SVG | Rozmiar |
 |---|---|---|
-| Nagłówek | moon, sun, search, menu, close | 24 px |
+| Nagłówek | search, moon, sun, menu, close | 24 px |
 | Filtry i spis treści | down, up, check, close | 16 px obok tekstu |
 | Nawigacja i stopka | left, right, external, top, rss | 16 px obok tekstu |
 | Artykuł | share, copy, clock | 24 px samodzielnie lub 16 px obok tekstu |
 
 W jasnym motywie księżyc oznacza „Włącz tryb ciemny”, a w ciemnym słońce oznacza „Włącz tryb jasny”. Menu zmienia się w krzyżyk bez przesuwania sąsiednich ikon. Nazwa przycisku i stan `aria-expanded` odpowiadają aktualnej sytuacji. Krzyżyk przy filtrze ma nazwę uwzględniającą usuwany wybór, np. „Usuń filtr Eksperyment”. Ikony dekoracyjne ukrywamy przed czytnikami ekranu.
 
-Samodzielny przycisk ikonowy ma minimum 44 × 44 px. Przy szerokości 320 px kontener ma 288 px, a trzy przyciski zajmują 132 px. Do 340 px proponujemy logotyp 22 px. Pomiar szerokości liter Playfair Display 700 wskazuje wtedy ok. 18 px wolnej przestrzeni między znakiem i przyciskami. Należy to jeszcze sprawdzić w przeglądarce.
+Samodzielny przycisk ikonowy ma minimum 44 × 44 px. Przy szerokości 320 px kontener 90% ma 288 px, a trzy przyciski zajmują 132 px. Do 340 px logotyp ma 1,375 rem (22 px). Należy sprawdzić w przeglądarce, czy znak i przyciski mieszczą się bez kolizji.
 
 Archiwum `zakrzewski-ai-ikony.zip` zawiera samodzielne SVG, arkusze CSS, instrukcję i plik zbiorczy z symbolami o identyfikatorach z prefiksem `z-`, np. `z-search`.
 
 **02.17.7 — Animacje i mikrointerakcje. Zatwierdzone 19 grudnia 2026 r.**
 
-| Element | Czas | Zachowanie |
+| Element | Token / czas | Zachowanie |
 |---|---:|---|
-| Przycisk | 120 ms | Kolor reaguje na najechanie i naciśnięcie. Fokus pojawia się od razu. |
-| Filtr formatu | 180 ms | Lista rozwija się, strzałka obraca się o 180°. Wybór od razu zmienia wyniki, które stają się widoczne płynnie. |
-| Motyw | 180 ms | Nowa ikona pojawia się płynnie. Tło i tekst zmieniają się od razu. Portret w hero zachowuje kolor, jasność i kadr. |
-| Menu | 220 ms | Otwarcie przesuwa treść w dół, zamknięcie przywraca układ. |
-| Spotlight | 220 ms | Panel pojawia się z przesunięciem o 8 px w dół. Tło przyciemnia się przez 180 ms. Zamknięcie jest natychmiastowe. |
+| Przycisk i kolor | `--z-feedback` 200 ms | Kolor i tło reagują na najechanie i naciśnięcie. Fokus pojawia się od razu. |
+| Filtr formatu | 150–350 ms | Lista rozwija się, strzałka obraca się o 180°. Wybór od razu zmienia wyniki. |
+| Motyw | `--z-feedback` 200 ms | Tło i tekst zmieniają się płynnie. Portret w hero zachowuje kolor, jasność i kadr. |
+| Menu | `--z-panel-time` 250 ms | Otwarcie przesuwa treść w dół, zamknięcie przywraca układ. |
+| Spotlight | `--z-reveal` 300 ms | Panel korzysta z `--z-spot-offset: -8px`. Zamknięcie przywraca fokus. |
+| Okładka karty | `--z-card-zoom` 350 ms | Po najechaniu lub fokusie obraz powiększa się do `scale(1.02)`. |
 
-Dla kolorów przycisków stosujemy przejście liniowe, a dla paneli i ikon krzywą `cubic-bezier(.2,0,0,1)`. Bez animacji przy przewijaniu i bez opóźniania wpisywania frazy. Esc zamyka panel i przywraca fokus do przycisku. Wybór wyniku prowadzi do wskazanej treści.
+Przejścia mieszczą się w zakresie 150–350 ms. Dla paneli i powiększenia kart stosujemy krzywą `--z-ease: cubic-bezier(.2,0,0,1)`. Bez paralaksy, bez animacji przy przewijaniu i bez opóźniania wpisywania frazy. Esc zamyka panel i przywraca fokus do przycisku. Wybór wyniku prowadzi do wskazanej treści.
 
 Efekty włączają się tylko przy `prefers-reduced-motion: no-preference`. Atrybut `data-motion="off"` na elemencie `html` dodatkowo wyłącza efekty. Ustawienie systemowe ma pierwszeństwo.
 
@@ -542,7 +549,7 @@ Portret pokazuje autora, okładka ilustruje pytanie, a wykres przedstawia dane. 
 
 | Zastosowanie | Kadr | Zasada |
 |---|---|---|
-| Hero i „O mnie” | Około 1:1 | Naturalna mimika, spojrzenie poza kadr, błękitny duoton i jasne tło. Zachowujemy rysy autora i oryginalny plik danego widoku zgodnie z 02.15. |
+| Hero i „O mnie” | 1:1 | Zdjęcie `sebastian-portrait.webp` 1200 × 1500, kadr od góry, promień 12 px. Zachowujemy rysy autora i oryginalny plik zgodnie z 02.15 i N08. |
 | Wyróżniona publikacja | 4:3 | Jedna metafora, czytelny pierwszy plan i tytuł poza obrazem. |
 | Miniatura | 1:1 | Główny motyw pozostaje rozpoznawalny po przycięciu boków. |
 | Otwarcie artykułu | Około 2,15:1 | Panorama zachowuje relację między głównym obiektem i tłem. |
@@ -554,7 +561,7 @@ Portret pokazuje autora, okładka ilustruje pytanie, a wykres przedstawia dane. 
 
 **Odbiór.** Porównać miniaturę, kartę i panoramę na telefonie oraz komputerze. Przy tej samej szerokości zmiana motywu zachowuje plik, kolor, jasność i kadr. Dla ilustracji przekazującej treść stosujemy krótki opis, np. „Wąski snop światła pada na kilka grzbietów książek na ciemnej półce”. Dekoracyjne powtórzenie przy tytule w tym samym linku otrzymuje pusty atrybut `alt`.
 
-Podgląd `zakrzewski-ai-kadry.html` zawiera ilustrację `zakrzewski-ai-okno-kontekstu.png` oraz poglądowy portret z jasnej makiety. Do publikacji portretu należy użyć oryginalnego zdjęcia autora.
+Portret publikacyjny to `public/images/sebastian-portrait.webp`. Makiety Hybrid Editorial w `docs/makiety/hybrid-editorial/` pokazują ten sam kadr w obu motywach.
 
 **02.17.9 — Biblioteka promptów do ilustracji. Propozycja do oceny**
 
@@ -587,21 +594,21 @@ Układ zależy od dostępnej szerokości okna w pikselach CSS. Nazwy urządzeń 
 
 | Zakres testowy | Szerokość | Archiwum | Zachowanie |
 |---|---:|---:|---|
-| Mały telefon | 320–374 px | 1 | Marginesy po 5%. Do 340 px logotyp 22 px. Trzy przyciski ikonowe zachowują po 44 px. |
+| Mały telefon | 320–374 px | 1 | Kontener 90%. Do 340 px logotyp 22 px. Trzy przyciski ikonowe zachowują po 44 px. |
 | Telefon | 375–760 px | 1 | Tekst i przyciski nad portretem. Filtry rozwijają się na pełną szerokość kolumny. |
-| Tablet | 761–1023 px | 2 | Hero w dwóch kolumnach. Proponujemy zachować zwijane menu, aby zostawić miejsce na większy tekst. |
-| Laptop | 1024–1439 px | 3 | Pełna nawigacja, jeśli mieści się w jednym wierszu. Kontener 93% do limitu 1216 px. |
+| Tablet | 761–1023 px | 2 | Hero w dwóch kolumnach 55% / 4% / 41%. Menu pozostaje zwijane do 1023 px. |
+| Laptop | 1024–1439 px | 3 | Pełna nawigacja, jeśli mieści się w jednym wierszu. Kontener 90% do limitu 1216 px. |
 | Komputer | 1440–1919 px | 3 | Kontener 1216 px pośrodku. Tekst artykułu do 720 px. |
 | Duży monitor i ultrawide | od 1920 px | 3 | Rosną marginesy zewnętrzne. Portret, kolumna lektury i liczba kart w wierszu pozostają bez zmian. |
 
 **Zachowanie przy zmianie rozmiaru**
 
-- **Nagłówek i hero.** Jeśli nawigacja koliduje z logotypem, pozostaje menu zwijane. Gdy po zmianie układu znika aktywny przycisk menu, fokus przechodzi do odpowiadającego mu odnośnika lub pierwszego linku nawigacji. Powyżej 760 px hero zachowuje podział 53,4% / 3,4% / 43,2%. Portret pozostaje identyczny w obu motywach.
-- **Archiwum i Laboratorium.** Odstęp między kartami wynosi 24 px. Dwie karty pod wyróżnionym tekstem zajmują dwie równe kolumny powyżej 760 px. Laboratorium ma najwyżej dwie kolumny. Tytuły zawijają się bez ucinania. Pełne etykiety filtrów i przyciski mogą przejść do następnego wiersza.
+- **Nagłówek i hero.** Jeśli nawigacja koliduje z logotypem, pozostaje menu zwijane. Gdy po zmianie układu znika aktywny przycisk menu, fokus przechodzi do odpowiadającego mu odnośnika lub pierwszego linku nawigacji. Powyżej 760 px hero zachowuje podział 55% / 4% / 41%. Portret pozostaje identyczny w obu motywach.
+- **Archiwum i Laboratorium.** Odstęp między kartami wynosi `--z-card-gap`, czyli 32 px. Dwie karty pod wyróżnionym tekstem zajmują dwie równe kolumny powyżej 760 px. Laboratorium ma najwyżej dwie kolumny. Tytuły zawijają się bez ucinania. Pełne etykiety filtrów i przyciski mogą przejść do następnego wiersza.
 - **Obrót, podział ekranu i klawiatura.** Zachowujemy motyw, frazę, wybrane filtry, aktywny element i miejsce lektury. Przy małej wysokości Spotlight dopasowuje się do widocznego obszaru. Pole i przycisk zamknięcia pozostają dostępne nad klawiaturą, a lista wyników przewija się osobno. Na niskim ekranie całe rozwinięte menu można przewinąć.
 - **Artykuł i pozostałe widoki.** Przy małej szerokości spis treści rozwija się w kolumnie tekstu. W widoku „O mnie” nagłówki poprzedzają powiązane akapity. Na stronie 404 akcje poprzedzają ilustrację. Grupy linków w stopce przechodzą do jednego słupka, gdy zabraknie miejsca. Szczegóły widoków mobilnych określa 02.16.
 
-**Odbiór.** Porównać szerokości 340/341, 374/375, 760/761, 1023/1024, 1307/1308, 1439/1440 i 1919/1920 px. Sprawdzić także 320 px, 3440 px, powiększenie tekstu do 200%, obie orientacje telefonu i zmianę szerokości okna na tablecie. Przy 1024 px karta ma 301,44 px. Sprawdzić najdłuższy tytuł, aktywne filtry i brak poziomego przewijania strony.
+**Odbiór.** Porównać szerokości 340/341, 374/375, 760/761, 1023/1024, 1307/1308, 1439/1440 i 1919/1920 px. Sprawdzić także 320 px, 3440 px, powiększenie tekstu do 200%, obie orientacje telefonu i zmianę szerokości okna na tablecie. Przy 1024 px kontener ma 921,6 px, a karta w trzech kolumnach z odstępem 32 px ma 285,87 px. Sprawdzić najdłuższy tytuł, aktywne filtry i brak poziomego przewijania strony.
 
 Plik `zakrzewski-ai-responsywnosc.html` pokazuje próbki hero, archiwum i lektury w uproszczonym widoku. Wymiary dotyczą okna podglądu. Funkcja obrotu zamienia szerokość z wysokością. Pełne ścieżki, klawiaturę ekranową i zachowanie fokusu należy sprawdzić w działającym serwisie.
 
@@ -626,7 +633,7 @@ Plik `zakrzewski-ai-stany.html` łączy wyszukiwanie i filtry na potrzeby demons
 
 **02.17.13 — Design Tokens. Zatwierdzone 19 grudnia 2026 r.**
 
-Paczka `zakrzewski-ai-tokens.zip` w wersji 0.1.0 porządkuje 88 zmiennych i zachowuje wszystkie 46 nazw z wcześniejszych arkuszy. Kolory, układ, typografia, komponenty i ruch korzystają z jednego źródła wartości.
+Źródło `src/design/tokens.json` w wersji 0.1.0 generuje 106 zmiennych `--z-` w `tokens.css`, w tym role Hybrid Editorial: `--z-font-ui`, `--z-on-button-hover`, `--z-radius-pill`, `--z-leading-prose`, proporcje hero i siatki strony głównej. Kolory, układ, typografia, komponenty i ruch korzystają z jednego źródła wartości.
 
 | Plik | Zastosowanie |
 |---|---|
@@ -636,7 +643,7 @@ Paczka `zakrzewski-ai-tokens.zip` w wersji 0.1.0 porządkuje 88 zmiennych i zach
 | `example.css` | Przykładowe zastosowanie w tytule, treści, przycisku, fokusie i szkielecie karty |
 | `build.mjs`, `test.mjs`, `README.md` | Generowanie, kontrole i instrukcja migracji |
 
-**Zasady wdrożenia.** Zmiany wprowadzamy w JSON, następnie generujemy oba pliki wynikowe. W komponentach używamy nazw opisujących rolę elementu, np. `--z-focus` dla obrysu fokusu. Motyw zmienia wartości na elemencie html. Obraz hero pozostaje poza mechanizmem zmiany kolorów.
+**Zasady wdrożenia.** Zmiany wprowadzamy w JSON, następnie generujemy oba pliki wynikowe. W komponentach używamy nazw opisujących rolę elementu, np. `--z-focus` dla obrysu fokusu. Motyw zmienia wartości na elemencie html. Obraz hero pozostaje poza mechanizmem zmiany kolorów. Aktualne pliki wynikowe leżą w `src/design/`.
 
 **Do weryfikacji.** Rozmiary i interlinie z 02.17.1 pozostają robocze. Proponujemy płynne skalowanie między szerokościami 390 i 1200 px. Przed odbiorem sprawdzić typy w aplikacji, powiększenie, oba motywy, kontrast faktycznych komponentów i zmianę układu przy progach szerokości.
 
@@ -1035,7 +1042,7 @@ Zapisz datę, wersję modelu, dostępne narzędzia, dane wejściowe i kryterium 
 Wybór technologii opisuje sekcja 03.1. Zatwierdzoną architekturę przedstawia sekcja 03.2. Autor zatwierdza zmiany w Git po przejściu testów i sprawdzeniu podglądu. Na start Spotlight korzysta z lokalnego indeksu publikacji. Newsletter, komentarze i panel redakcyjny odkładamy do czasu potwierdzenia potrzeby.
 
 - [ ] Zatwierdzić biogram, publiczny kontakt i linki do profili. Wybrać własne zdjęcie oraz osobne okładki z prawem publikacji. W prototypie wykorzystano kadry z makiety.
-- [ ] Przygotować portret min. 1200 × 1200 i okładki min. 1600 × 1200 z bezpiecznym kadrem kwadratowym. Wyeksportować warianty mobilne, dodać wymiary i opisy alternatywne.
+- [ ] Portret autora: `public/images/sebastian-portrait.webp` 1200 × 1500, kadr 1∶1 od góry, identyczny w obu motywach. Okładki min. 1600 × 1200 z bezpiecznym kadrem kwadratowym. Dodać wymiary i opisy alternatywne.
 - [ ] Dokończyć trzy szkice, sprawdzić źródła i przykłady, zatwierdzić daty oraz obliczyć czas z finalnej liczby słów. Czasy w prototypie pochodzą z makiet.
 - [ ] Dla każdej publikacji zapisać slug, tytuł, lead, kategorię główną, format, tagi, opcjonalną serię, autora, daty publikacji i aktualizacji, okładkę, opis alternatywny, źródła i status szkicu.
 - [ ] Przygotować trwałe adresy, indywidualne tytuły i opisy, grafikę udostępniania, canonical, dane Article i Person, mapę witryny, RSS, stronę 404 oraz favicon.

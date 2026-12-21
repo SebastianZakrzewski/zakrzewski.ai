@@ -82,7 +82,7 @@
 
 | ID | Given · Warunki | When · Czynność | Then · Oczekiwany wynik |
 |---|---|---|---|
-| AC06-P | Pierwsza wizyta bez zapisanego wyboru | Przełącz z jasnego na ciemny i wróć po odświeżeniu | Wybór pozostaje ciemny, kolory korzystają z tokenów, fonty to Playfair Display i Lora |
+| AC06-P | Pierwsza wizyta bez zapisanego wyboru | Przełącz z jasnego na ciemny i wróć po odświeżeniu | Wybór pozostaje ciemny, kolory korzystają z tokenów, fonty to Playfair Display, Inter i Lora |
 | AC06-N | Zapis preferencji jest zablokowany | Zmień motyw na filtrowanej liście i podczas lektury | Bieżący widok zmienia motyw bez błędu, utraty filtrów i skoku przewijania |
 | AC06-B | Ten sam ekran i skala na starcie oraz w biogramie | Porównaj każdy portret przed i po przełączeniu | Plik, kadr, kolor, jasność i kontrast każdego zdjęcia pozostają identyczne |
 
@@ -106,7 +106,7 @@
 
 | ID | Given · Warunki | When · Czynność | Then · Oczekiwany wynik |
 |---|---|---|---|
-| AC08-P | Są trzy publiczne teksty | Otwórz start i sprawdź obie akcje | Imię, nazwisko, pełne hasło i portret są widoczne, akcje prowadzą do /artykuly i /o-mnie, karty mają układ 1+2 |
+| AC08-P | Są trzy publiczne teksty | Otwórz start i sprawdź obie akcje | Imię, nazwisko, pełne hasło i portret są widoczne, akcje prowadzą do /artykuly i /o-mnie, karty mają układ 1+2 w siatce 52% + 44% |
 | AC08-N | Dodano nowszy szkic | Odśwież stronę główną | Szkic nie wypiera publicznych tekstów, trzy slugi są różne |
 | AC08-B | Widok ma 760 px | Poszerz go do 761 px | Portret przechodzi spod akcji obok wprowadzenia, hasło „Zrozumieć AI. Zrozumieć przyszłość.” jest kompletne |
 
@@ -396,7 +396,7 @@
 |---|---|---|---|
 | AC31-P | Gotowe są trzy teksty, w tym plan z Laboratorium | Sprawdź warianty żartu i źródła, plan z kalendarzem, rachunek z datą i jednostkami oraz biogram i kontakt | Autor potwierdza materiały i prawa, plan bez wykonanej próby pozostaje planem |
 | AC31-N | Brakuje prawa do jednej okładki lub zatwierdzonego kontaktu | Oceń gotowość materiałów | Brak jest wskazany w protokole i komplet nie otrzymuje akceptacji |
-| AC31-B | Portret ma 1200 × 1200 px, okładki 1600 × 1200 px | Sprawdź źródła, opisy i mobilne kadry, potem zmniejsz szerokość jednej okładki o piksel | Pierwszy zestaw spełnia minima przy dobrym kadrze, mniejszy plik wymaga wymiany |
+| AC31-B | Portret ma 1200 × 1500 px, okładki 1600 × 1200 px | Sprawdź źródła, opisy i mobilne kadry, potem zmniejsz szerokość jednej okładki o piksel | Pierwszy zestaw spełnia wymiary portretu i minima okładek przy dobrym kadrze, mniejszy plik wymaga wymiany |
 
 **Dowód ukończenia** — Zgoda autora, wykaz praw, rozmiary źródeł i kadry mobilne trzech publikacji.
 

@@ -95,7 +95,7 @@ Zmiana filtrów zastępuje bieżący wpis historii. Otwarcie lektury dodaje kole
 |---|---|---|
 | Q01 | Dostępność | Sprawdzić wszystkie mające zastosowanie kryteria WCAG 2.2 A i AA w obu motywach. Objąć klawiaturę, czytnik ekranu, widoczny fokus, tekst powiększony do 200%, 320 px CSS i ograniczenie ruchu. Zapisać wyniki prób z 02.17.10. |
 | Q02 | Responsywność | Do 760 px jedna kolumna, powyżej 760 do poniżej 1024 px dwie, od 1024 px trzy w archiwum. Laboratorium ma najwyżej dwie. Kontener do 1216 px, tekst do 720 px. Zweryfikować 320, 390, 760/761, 1023/1024, 1200, 1440 i 3440 px oraz obrót telefonu. |
-| Q03 | Wygląd | Użyć zatwierdzonych tokenów, Playfair Display i Lory. Sprawdzić pełne hasło hero w obu motywach i brak uciętych tytułów przy 1024 px. Rozmiary typografii wymagają próby w przeglądarce. |
+| Q03 | Wygląd | Użyć zatwierdzonych tokenów Hybrid Editorial oraz krojów Playfair Display, Inter i Lora. Sprawdzić pełne hasło hero w obu motywach i brak uciętych tytułów przy 1024 px. Rozmiary typografii wymagają próby w przeglądarce. |
 | Q04 | Wydajność | Przed wydaniem porównać transfer i mediany LCP oraz CLS z trzech prób dla startu, archiwum, artykułu i Laboratorium. Budżety z 03.9 są robocze do kalibracji. Przed otwarciem Spotlight transfer indeksu wynosi 0 KiB. |
 | Q05 | Rzeczywiste wizyty | Po zebraniu danych sprawdzić 75. percentyl osobno dla telefonu i komputera. Cele to LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1. Raportować liczbę próbek i oznaczać niedostateczne dane. |
 | Q06 | Widoczność | Zweryfikować tytuły, opisy, stałe adresy kanoniczne, widoczne autorstwo i daty zgodne z danymi strukturalnymi, obrazy udostępniania, RSS, favicon oraz mapę witryny. Tylko zatwierdzone wydanie publiczne może być indeksowane. |
@@ -144,7 +144,7 @@ Pierwszy miesiąc służy wyznaczeniu poziomu odniesienia. Sebastian sprawdzi ja
 
 **Właściciel decyzji o uruchomieniu** — Sebastian Zakrzewski. W protokole odbioru zapisać wersję wdrożenia, urządzenie, wynik, dowód oraz datę ponownego testu po poprawce.
 
-- [ ] Autor zatwierdził trzy publikacje, biogram, publiczny kontakt i prawa do materiałów. Dostępny jest własny portret min. 1200 × 1200 px i okładki min. 1600 × 1200 px z dobrym kadrem mobilnym.
+- [ ] Autor zatwierdził trzy publikacje, biogram, publiczny kontakt i prawa do materiałów. Portret autora to `public/images/sebastian-portrait.webp` 1200 × 1500 px, wyświetlany w kadrze 1∶1 i identyczny w obu motywach. Okładki mają min. 1600 × 1200 px z dobrym kadrem mobilnym.
 - [ ] Próby T01–T08 przeszły pomyślnie. Zweryfikowano wymagania F01–F14, stany E01–E04 oraz warunki przedwdrożeniowe Q01–Q08. Pomiary rzeczywistych wizyt mają skonfigurowaną zbiórkę i termin przeglądu.
 - [ ] Sprawdzono publiczny HTML, poprawność indeksowania, brak prywatnych danych i zgodność tekstu polityki prywatności z faktyczną konfiguracją.
 - [ ] Zweryfikowano domenę, DNS, HTTPS, przekierowania, alerty, kopie i możliwość odtworzenia. Po włączeniu ruchu sprawdzono produkcyjne adresy z telefonu poza kontem autora.
