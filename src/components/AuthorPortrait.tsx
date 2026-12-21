@@ -1,6 +1,6 @@
 import styles from './AuthorPortrait.module.css'
 
-export const AUTHOR_PORTRAIT_SRC = '/images/sebastian-portrait.svg'
+export const AUTHOR_PORTRAIT_SRC = '/images/sebastian-portrait.webp'
 
 const DEFAULT_DISPLAY_SIZE_PX = 600
 

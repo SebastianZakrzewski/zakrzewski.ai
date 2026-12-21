@@ -119,7 +119,6 @@ export function SiteNav({ searchIndexPath, catalogOrder }: SiteNavProps) {
         ))}
       </nav>
       <div className={styles.tools}>
-        <ThemeToggle />
         <button
           ref={searchButtonRef}
           className={styles.iconButton}
@@ -131,6 +130,7 @@ export function SiteNav({ searchIndexPath, catalogOrder }: SiteNavProps) {
         >
           <Icon name="search" />
         </button>
+        <ThemeToggle />
         <button
           ref={buttonRef}
           className={`${styles.iconButton} ${styles.menuButton}`}

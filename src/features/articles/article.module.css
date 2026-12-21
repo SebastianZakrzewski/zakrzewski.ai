@@ -28,6 +28,7 @@
 .title {
   margin: 0;
   font: var(--z-weight-bold) var(--z-size-title) / var(--z-leading-title) var(--z-font-display);
+  letter-spacing: var(--z-tracking-display);
   color: var(--z-heading);
   overflow-wrap: anywhere;
 }
@@ -97,17 +98,21 @@
   gap: var(--z-space-2);
   min-height: var(--z-icon-target);
   padding-inline: var(--z-space-4);
-  border: var(--z-line-width) solid var(--z-border);
-  border-radius: var(--z-radius-sm);
-  background: var(--z-field);
+  border: 0;
+  border-radius: var(--z-radius-pill);
+  background: var(--z-panel);
   color: var(--z-heading);
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.4 var(--z-font-ui);
   cursor: pointer;
+  box-shadow: none;
+  transition:
+    background-color var(--z-feedback) var(--z-ease),
+    color var(--z-feedback) var(--z-ease);
 }
 
 .shareButton:hover {
-  border-color: var(--z-hover);
-  color: var(--z-hover);
+  background: var(--z-selected);
+  color: var(--z-heading);
 }
 
 .shareButton:focus-visible {
@@ -147,7 +152,7 @@
   border-radius: var(--z-radius-sm);
   background: var(--z-panel);
   color: var(--z-text);
-  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
 }
 
 .shareManualInput:focus-visible {
@@ -222,7 +227,9 @@
   aspect-ratio: var(--z-ratio-wide);
   width: 100%;
   background: var(--z-panel);
-  border: var(--z-line-width) solid var(--z-border);
+  border: 0;
+  border-radius: var(--z-radius-lg);
+  overflow: hidden;
 }
 
 .coverImage {
@@ -244,14 +251,15 @@
   max-width: var(--z-reading-max);
   min-width: 0;
   overflow-wrap: anywhere;
-  font-size: var(--z-size-body);
-  line-height: var(--z-leading-body);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-prose) var(--z-font-body);
+  letter-spacing: 0;
   color: var(--z-text);
 }
 
 .body :where(h2, h3) {
   margin: var(--z-space-8) 0 var(--z-space-4);
   font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
+  letter-spacing: var(--z-tracking-display);
   color: var(--z-heading);
   scroll-margin-top: 15rem;
 }
@@ -405,13 +413,13 @@
 
 .experimentStatus {
   margin: 0;
-  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  font: var(--z-weight-semibold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-accent);
 }
 
 .experimentQuestion {
   margin: 0;
-  font: var(--z-weight-normal) var(--z-size-lead) / var(--z-leading-lead) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-lead) / var(--z-leading-lead) var(--z-font-ui);
   color: var(--z-text);
 }
 
@@ -429,7 +437,8 @@
 
 .experimentResultsMeta dt {
   margin: 0;
-  font-weight: var(--z-weight-bold);
+  font-family: var(--z-font-ui);
+  font-weight: var(--z-weight-semibold);
   color: var(--z-muted);
 }
 

@@ -12,6 +12,6 @@ export function authorPersonJsonLd(): Record<string, unknown> {
     name: AUTHOR_DISPLAY_NAME,
     identifier: AUTHOR_ID,
     url: absoluteUrl(authorProfilePath),
-    image: absoluteUrl('/images/sebastian-portrait.svg'),
+    image: absoluteUrl('/images/sebastian-portrait.webp'),
   }
 }

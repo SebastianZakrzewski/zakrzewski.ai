@@ -129,7 +129,7 @@ Playfair (`main h1`) i Lora (`body`) — oba motywy, **320 i 1024 px**. Hasło h
 
 | Kontrola | Wynik |
 |---|---|
-| `src` | `/images/sebastian-portrait.svg` |
+| `src` | `/images/sebastian-portrait.webp` |
 | Atrybuty | 600 × 600 |
 | `filter` | `none` |
 | PNG light vs dark (inset 2 px) | 0 px różnicy |

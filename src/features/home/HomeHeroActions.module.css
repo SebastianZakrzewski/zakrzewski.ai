@@ -3,6 +3,7 @@
   flex-wrap: wrap;
   gap: var(--z-space-3);
   align-items: center;
+  margin-top: clamp(1.25rem, 2vw, 1.75rem);
 }
 
 .primary,
@@ -10,11 +11,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--z-control-height);
-  padding-inline: var(--z-control-padding);
-  font: var(--z-weight-bold) var(--z-control-size) / 1.2 var(--z-font-body);
+  min-height: 48px;
+  height: 48px;
+  padding: 0 1.65em;
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.2 var(--z-font-ui);
+  letter-spacing: -0.025em;
   text-decoration: none;
-  border-radius: var(--z-radius);
+  border: 0;
+  border-radius: var(--z-radius-pill);
+  box-shadow: none;
+  transition:
+    background-color var(--z-feedback) var(--z-ease),
+    color var(--z-feedback) var(--z-ease);
 }
 
 .primary {
@@ -24,25 +32,33 @@
 
 .primary:hover {
   background: var(--z-button-hover);
+  color: var(--z-on-button-hover);
 }
 
 .primary:active {
   background: var(--z-button-pressed);
+  color: var(--z-on-button-hover);
 }
 
 .secondary {
-  color: var(--z-link);
-  border: var(--z-line-width) solid var(--z-border);
-  background: transparent;
+  color: var(--z-heading);
+  background: var(--z-panel);
 }
 
 .secondary:hover {
-  color: var(--z-hover);
-  border-color: var(--z-hover);
+  color: var(--z-heading);
+  background: var(--z-selected);
 }
 
 .primary:focus-visible,
 .secondary:focus-visible {
   outline: var(--z-focus-width) solid var(--z-focus);
   outline-offset: var(--z-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .secondary {
+    transition: none;
+  }
 }

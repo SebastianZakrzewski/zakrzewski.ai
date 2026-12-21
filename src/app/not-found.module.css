@@ -35,23 +35,29 @@
   justify-content: center;
   min-height: var(--z-control-height);
   padding-inline: var(--z-space-6);
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-on-button);
   background: var(--z-button);
   text-decoration: none;
-  transition: background var(--z-feedback) linear;
+  border: 0;
+  border-radius: var(--z-radius-pill);
+  transition:
+    background-color var(--z-feedback) var(--z-ease),
+    color var(--z-feedback) var(--z-ease);
 }
 
 .primaryButton:hover {
   background: var(--z-button-hover);
+  color: var(--z-on-button-hover);
 }
 
 .primaryButton:active {
   background: var(--z-button-pressed);
+  color: var(--z-on-button-hover);
 }
 
 .secondaryLink {
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-link);
   text-decoration: none;
 }

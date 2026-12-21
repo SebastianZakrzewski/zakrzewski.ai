@@ -1,12 +1,31 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root {
-  --header-height: 84px;
+  --header-height: calc(
+    var(--z-icon-target) + var(--z-space-4) + var(--z-space-3) * 2 + var(--z-line-width)
+  );
+}
+
+html:not(.js) {
+  scroll-padding-top: calc(var(--header-height) + var(--z-space-8));
+}
+
+@media (width < 1024px) {
+  html:not(.js) {
+    scroll-padding-top: calc(var(--header-height) + var(--z-control-height) * 3 + var(--z-space-6));
+  }
 }
 
 body {
   margin: 0;
   background: var(--z-page);
   color: var(--z-text);
-  font: var(--z-size-body)/1.6 var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 
@@ -17,4 +36,14 @@ main {
 :focus-visible {
   outline: var(--z-focus-width) solid var(--z-focus);
   outline-offset: var(--z-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -14,7 +14,7 @@
   padding: var(--z-space-2) var(--z-space-4);
   background: var(--z-page);
   color: var(--z-heading);
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.45 var(--z-font-ui);
   text-decoration: none;
   transform: translateY(-200%);
 }
@@ -33,7 +33,7 @@
   gap: var(--z-space-2) var(--z-space-4);
   min-height: calc(var(--z-icon-target) + var(--z-space-4));
   min-width: 0;
-  padding-block: var(--z-space-2);
+  padding-block: var(--z-space-3);
 }
 
 .logo {
@@ -41,25 +41,27 @@
   min-width: 0;
   max-width: 100%;
   font: var(--z-weight-bold) var(--z-size-logo) / var(--z-leading-logo) var(--z-font-display);
+  letter-spacing: var(--z-tracking-display);
   color: var(--z-heading);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
 .logo span {
-  color: var(--z-accent);
+  color: inherit;
 }
 
 .desktopNav {
   display: none;
   align-items: center;
-  gap: var(--z-space-6);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
   margin-inline-start: auto;
 }
 
 .navLink,
 .panelLink {
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
+  font: var(--z-weight-medium) var(--z-control-size) / 1.45 var(--z-font-ui);
+  letter-spacing: -0.025em;
   color: var(--z-heading);
   text-decoration: none;
   transition: color var(--z-feedback) linear;
@@ -86,6 +88,8 @@
   display: flex;
   flex: none;
   align-items: center;
+  gap: var(--z-space-1);
+  margin-inline-start: clamp(0.5rem, 2vw, 1.5rem);
 }
 
 .iconButton {
@@ -95,14 +99,18 @@
   min-height: var(--z-icon-target);
   padding: 0;
   border: 0;
+  border-radius: 50%;
   background: transparent;
   color: var(--z-heading);
   cursor: pointer;
-  transition: color var(--z-feedback) linear;
+  transition:
+    color var(--z-feedback) linear,
+    background-color var(--z-feedback) linear;
 }
 
 .iconButton:hover {
-  color: var(--z-hover);
+  color: var(--z-heading);
+  background: var(--z-panel);
 }
 
 .iconButton:active {

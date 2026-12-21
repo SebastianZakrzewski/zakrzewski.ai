@@ -34,20 +34,32 @@ export function readWebpDimensions(buffer: Buffer): ImageDimensions | undefined 
   const chunkHeader = 12
   const fourCc = buffer.subarray(chunkHeader, chunkHeader + 4).toString('ascii')
 
-  if (fourCc === 'VP8X' && buffer.length >= chunkHeader + 10) {
-    const width = 1 + buffer.readUIntLE(chunkHeader + 4, 3)
-    const height = 1 + buffer.readUIntLE(chunkHeader + 7, 3)
+  // Chunk payload starts after the 4-byte FourCC and 4-byte size.
+  const payload = chunkHeader + 8
+
+  if (fourCc === 'VP8X' && buffer.length >= payload + 10) {
+    const width = 1 + buffer.readUIntLE(payload + 4, 3)
+    const height = 1 + buffer.readUIntLE(payload + 7, 3)
     return { width, height, kind: 'webp' }
   }
 
-  if (fourCc === 'VP8 ' && buffer.length >= chunkHeader + 10) {
-    const width = buffer.readUInt16LE(chunkHeader + 6) & 0x3fff
-    const height = buffer.readUInt16LE(chunkHeader + 8) & 0x3fff
+  if (fourCc === 'VP8 ' && buffer.length >= payload + 10) {
+    if (
+      buffer[payload + 3] !== 0x9d ||
+      buffer[payload + 4] !== 0x01 ||
+      buffer[payload + 5] !== 0x2a
+    ) {
+      return undefined
+    }
+    const width = buffer.readUInt16LE(payload + 6) & 0x3fff
+    const height = buffer.readUInt16LE(payload + 8) & 0x3fff
+    if (width <= 0 || height <= 0) return undefined
     return { width, height, kind: 'webp' }
   }
 
-  if (fourCc === 'VP8L' && buffer.length >= chunkHeader + 5) {
-    const bits = buffer.readUInt32LE(chunkHeader + 4)
+  if (fourCc === 'VP8L' && buffer.length >= payload + 5) {
+    if (buffer[payload] !== 0x2f) return undefined
+    const bits = buffer.readUInt32LE(payload + 1)
     const width = (bits & 0x3fff) + 1
     const height = ((bits >> 14) & 0x3fff) + 1
     return { width, height, kind: 'webp' }

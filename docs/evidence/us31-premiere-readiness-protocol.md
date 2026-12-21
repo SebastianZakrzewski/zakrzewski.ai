@@ -20,7 +20,7 @@ Treść „humor”: jawne sekcje **Wariant 1** i **Wariant 2** z przykładowymi
 
 | Element | Ścieżka | Status w repo |
 |---|---|---|
-| Wyświetlany (hero + „O mnie”) | `public/images/sebastian-portrait.svg` | Tak — duoton editorial, 1200×1200 viewBox, **bez filtrów CSS** w `AuthorPortrait.module.css` |
+| Wyświetlany (hero + „O mnie”) | `public/images/sebastian-portrait.webp` | Tak — zdjęcie autora 1200×1500, kadr CSS 1:1 od góry, **bez filtrów CSS** w `AuthorPortrait.module.css` |
 | Zdjęcie studyjne 1200×1200 (AC31-B raster) | `public/images/sebastian-portrait-1200.png` | **Nie commitujemy placeholdera.** Sebastian wrzuca własne zdjęcie pod tę ścieżkę przed podpisem AC31-P; bramka wtedy sprawdza wymiary, jeśli plik istnieje. |
 
 Procedura zastępcza: po dodaniu pliku uruchom `CONTENT_TODAY=<data> npm run check-premiere-readiness` i zaktualizuj ten protokół (wymiary EXIF / potwierdzenie praw).

@@ -1,7 +1,7 @@
 .intro {
   max-width: var(--z-reading-max);
   margin: 0 0 var(--z-space-6);
-  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-text);
 }
 
@@ -9,7 +9,8 @@
   margin: 0 0 var(--z-space-8);
   width: 100%;
   aspect-ratio: var(--z-ratio-wide);
-  border: var(--z-line-width) solid var(--z-border);
+  border: 0;
+  border-radius: var(--z-radius-lg);
   background: var(--z-panel);
   overflow: hidden;
 }
@@ -33,6 +34,6 @@
 
 .empty {
   margin-top: var(--z-space-8);
-  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-muted);
 }

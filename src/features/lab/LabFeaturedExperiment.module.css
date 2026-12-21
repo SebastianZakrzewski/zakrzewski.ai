@@ -16,8 +16,8 @@
   width: 100%;
   aspect-ratio: var(--z-ratio-card);
   object-fit: cover;
-  border-radius: var(--z-radius);
-  border: var(--z-line-width) solid var(--z-border);
+  border-radius: var(--z-radius-lg);
+  border: 0;
 }
 
 .body {
@@ -28,13 +28,13 @@
 
 .status {
   margin: 0;
-  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  font: var(--z-weight-semibold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-accent);
 }
 
 .meta {
   margin: 0;
-  font: var(--z-weight-normal) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-muted);
 }
 
@@ -46,13 +46,13 @@
 
 .question {
   margin: 0;
-  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-text);
 }
 
 .link {
   align-self: flex-start;
-  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  font: var(--z-weight-semibold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-link);
   text-decoration: underline;
   text-underline-offset: 0.15em;

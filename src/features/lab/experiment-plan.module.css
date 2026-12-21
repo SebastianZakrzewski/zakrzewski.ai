@@ -2,7 +2,7 @@
   margin: var(--z-space-4) 0;
   padding: var(--z-space-3) var(--z-space-4);
   border-left: 3px solid var(--z-accent);
-  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  font: var(--z-weight-semibold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   font-style: italic;
   color: var(--z-heading);
   overflow-wrap: anywhere;
@@ -30,7 +30,7 @@
 }
 
 .trialBody {
-  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-text);
 }
 

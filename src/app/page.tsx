@@ -17,7 +17,7 @@ const openGraph: NonNullable<Metadata['openGraph']> = {
   type: 'website',
   images: [
     {
-      url: absoluteOpenGraphImage('/images/sebastian-portrait.svg'),
+      url: absoluteOpenGraphImage('/images/sebastian-portrait.webp'),
       alt: `Portret ${AUTHOR_DISPLAY_NAME}`,
     },
   ],

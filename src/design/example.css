@@ -2,7 +2,7 @@
 .z-example {
   width: min(var(--z-width), var(--z-container-max));
   margin-inline: auto;
-  font: var(--z-weight-normal) var(--z-size-body)/var(--z-leading-body) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-body)/var(--z-leading-body) var(--z-font-ui);
   background: var(--z-page);
   color: var(--z-text);
 }
@@ -14,15 +14,21 @@
 .z-example button {
   min-height: var(--z-control-height);
   padding-inline: var(--z-control-padding);
-  font: var(--z-weight-bold) var(--z-control-size)/1.5 var(--z-font-body);
+  font: var(--z-weight-semibold) var(--z-control-size)/1.5 var(--z-font-ui);
   background: var(--z-button);
   color: var(--z-on-button);
   border: var(--z-line-width) solid transparent;
-  border-radius: var(--z-radius);
+  border-radius: var(--z-radius-pill);
   cursor: pointer;
 }
-.z-example button:hover { background: var(--z-button-hover); }
-.z-example button:active { background: var(--z-button-pressed); }
+.z-example button:hover {
+  background: var(--z-button-hover);
+  color: var(--z-on-button-hover);
+}
+.z-example button:active {
+  background: var(--z-button-pressed);
+  color: var(--z-on-button-hover);
+}
 .z-example :focus-visible {
   outline: var(--z-focus-width) solid var(--z-focus);
   outline-offset: var(--z-focus-offset);

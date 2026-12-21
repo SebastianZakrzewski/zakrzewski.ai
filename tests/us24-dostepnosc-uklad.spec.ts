@@ -39,7 +39,8 @@ test.use({ javaScriptEnabled: true })
 
 const TAGLINE = 'Zrozumieć AI. Zrozumieć przyszłość.'
 const THEMES: ThemeMode[] = ['light', 'dark']
-const PORTRAIT_PNG_INSET = 2
+/** Wewnętrzny margines porównania PNG portretu (12px promień + antyaliasing). */
+const PORTRAIT_PNG_INSET = 14
 
 type PortraitMetrics = {
   src: string
@@ -77,7 +78,7 @@ async function comparePortraitLightDark(
   await expect.poll(() => readPageTheme(page)).toBe('light')
   const light = await readPortraitMetrics(page, testId)
   expect(light.filter).toBe('none')
-  expect(light.src).toContain('/images/sebastian-portrait.svg')
+  expect(light.src).toContain('/images/sebastian-portrait.webp')
   const lightShot = await page.getByTestId(testId).screenshot()
 
   await page.getByRole('button', { name: 'Włącz tryb ciemny' }).click()

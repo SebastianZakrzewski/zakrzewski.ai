@@ -17,9 +17,9 @@
   gap: var(--z-space-4);
   padding: var(--z-space-4);
   background: var(--z-page);
-  border: var(--z-line-width) solid var(--z-rule);
-  border-radius: var(--z-radius-lg, 8px);
-  box-shadow: 0 12px 40px color-mix(in srgb, var(--z-heading) 18%, transparent);
+  border: var(--z-line-width) solid var(--z-border);
+  border-radius: var(--z-radius-lg);
+  box-shadow: none;
 }
 
 .headerRow {
@@ -34,15 +34,15 @@
   display: flex;
   flex-direction: column;
   gap: var(--z-space-1);
-  font: var(--z-weight-regular) var(--z-control-size) / 1.4 var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-heading);
 }
 
 .searchInput {
   width: 100%;
   padding: var(--z-space-3) var(--z-space-4);
-  border: var(--z-line-width) solid var(--z-rule);
-  border-radius: var(--z-radius-md, 6px);
+  border: var(--z-line-width) solid var(--z-border);
+  border-radius: var(--z-radius-md);
   font: inherit;
   color: inherit;
   background: var(--z-page);
@@ -58,9 +58,9 @@
   min-width: var(--z-icon-target);
   min-height: var(--z-icon-target);
   padding: var(--z-space-2);
-  border: var(--z-line-width) solid var(--z-rule);
-  border-radius: var(--z-radius-md, 6px);
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
+  border: var(--z-line-width) solid var(--z-border);
+  border-radius: var(--z-radius-md);
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-heading);
   background: var(--z-page);
   cursor: pointer;
@@ -73,16 +73,16 @@
 .statusRegion {
   flex: none;
   min-height: 1.4em;
-  font: var(--z-weight-regular) var(--z-control-size) / 1.4 var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-muted, var(--z-heading));
 }
 
 .alert {
   flex: none;
   padding: var(--z-space-3);
-  border: var(--z-line-width) solid var(--z-rule);
-  border-radius: var(--z-radius-md, 6px);
-  font: var(--z-weight-regular) var(--z-control-size) / 1.4 var(--z-font-body);
+  border: var(--z-line-width) solid var(--z-border);
+  border-radius: var(--z-radius-md);
+  font: var(--z-weight-normal) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-heading);
 }
 
@@ -94,7 +94,7 @@
 }
 
 .linkButton {
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-accent);
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -116,7 +116,7 @@
 
 .sectionTitle {
   margin: 0 0 var(--z-space-2);
-  font: var(--z-weight-bold) var(--z-size-small, var(--z-control-size)) / 1.4 var(--z-font-body);
+  font: var(--z-weight-semibold) var(--z-size-small, var(--z-control-size)) / 1.4 var(--z-font-ui);
   color: var(--z-muted, var(--z-heading));
 }
 
@@ -125,7 +125,7 @@
   align-items: center;
   gap: var(--z-space-3);
   padding: var(--z-space-2) var(--z-space-1);
-  border-radius: var(--z-radius-md, 6px);
+  border-radius: var(--z-radius-md);
 }
 
 .resultRow[data-active='true'] {
@@ -139,7 +139,7 @@
   flex: 1;
   text-decoration: none;
   color: var(--z-heading);
-  font: var(--z-weight-regular) var(--z-control-size) / 1.4 var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-control-size) / 1.4 var(--z-font-ui);
 }
 
 .resultThumb {

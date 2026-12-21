@@ -1,6 +1,7 @@
 /**
- * Generuje okładki premierowe 1600×1200 (US31). Portret: wyłącznie SVG w repo;
- * zdjęcie studyjne 1200×1200 wrzuca autor pod public/images/sebastian-portrait-1200.png.
+ * Generuje okładki premierowe 1600×1200 (US31). Portret wyświetlany:
+ * public/images/sebastian-portrait.webp. Zdjęcie studyjne 1200×1200 wrzuca autor
+ * pod public/images/sebastian-portrait-1200.png.
  * Uruchom: node scripts/generate-premiere-assets.mjs
  */
 import { deflateSync } from 'node:zlib'

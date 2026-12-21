@@ -3,7 +3,8 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test'
 const TAGLINE = 'Zrozumieć AI. Zrozumieć przyszłość.'
 const PUBLIC_SLUGS = ['publikacja-gamma', 'publikacja-beta', 'publikacja-alfa'] as const
 const DRAFT_SLUG = 'testowy-szkic'
-const SCREENSHOT_INSET = 2
+/** Wewnętrzny margines porównania PNG portretu (12px promień + antyaliasing). */
+const SCREENSHOT_INSET = 14
 
 type PortraitMetrics = {
   src: string
@@ -178,6 +179,37 @@ async function expectOnePlusTwoLayout(page: Page, wide: boolean) {
   }
 }
 
+async function expectHorizontalSecondaryCards(page: Page) {
+  const cards = page.locator('[data-testid="home-secondary-cards"] [data-testid="article-card"]')
+  await expect(cards).toHaveCount(2)
+  for (const card of await cards.all()) {
+    const media = card.getByTestId('article-card-cover')
+    const title = card.locator('h2')
+    const mediaBox = await media.boundingBox()
+    const titleBox = await title.boundingBox()
+    const cardBox = await card.boundingBox()
+    expect(mediaBox).not.toBeNull()
+    expect(titleBox).not.toBeNull()
+    expect(cardBox).not.toBeNull()
+    expect(mediaBox!.x + mediaBox!.width).toBeLessThanOrEqual(titleBox!.x + 2)
+    const mediaShare = mediaBox!.width / cardBox!.width
+    expect(mediaShare).toBeGreaterThan(0.35)
+    expect(mediaShare).toBeLessThan(0.55)
+  }
+}
+
+async function expectHeroPillCtas(page: Page) {
+  for (const testId of ['hero-cta-articles', 'hero-cta-about'] as const) {
+    const cta = page.getByTestId(testId)
+    const box = await cta.boundingBox()
+    expect(box).not.toBeNull()
+    expect(box!.height).toBeGreaterThanOrEqual(44)
+    expect(box!.height).toBeLessThanOrEqual(56)
+    const radius = await cta.evaluate((node) => parseFloat(getComputedStyle(node).borderRadius))
+    expect(radius).toBeGreaterThanOrEqual(999)
+  }
+}
+
 async function collectHomeCardSlugs(page: Page): Promise<string[]> {
   return page
     .getByTestId('article-card')
@@ -201,6 +233,14 @@ test.describe('US08 · Strona główna', () => {
     await expect(aboutCta).toHaveAttribute('href', '/o-mnie')
 
     await expectOnePlusTwoLayout(page, true)
+    await expectHorizontalSecondaryCards(page)
+    await expectHeroPillCtas(page)
+
+    const archiveLink = page
+      .getByTestId('home-latest-posts')
+      .getByRole('link', { name: 'Wszystkie artykuły' })
+    await expect(archiveLink).toHaveAttribute('href', '/artykuly')
+    await expect(archiveLink).toHaveText('Wszystkie artykuły →')
 
     const slugs = await collectHomeCardSlugs(page)
     expect(new Set(slugs).size).toBe(3)
