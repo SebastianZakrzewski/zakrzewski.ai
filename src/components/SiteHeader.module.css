@@ -48,7 +48,7 @@
 }
 
 .logo span {
-  color: var(--z-accent);
+  color: inherit;
 }
 
 .desktopNav {

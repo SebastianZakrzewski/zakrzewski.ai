@@ -20,7 +20,7 @@
   justify-content: center;
   min-height: 44px;
   padding: 0 var(--z-space-4);
-  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-text);
   text-decoration: none;
   background: var(--z-panel);
@@ -79,7 +79,7 @@
   justify-content: center;
   min-height: 44px;
   padding: 0 var(--z-space-4);
-  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-text);
   background: var(--z-panel);
   border: 0;

@@ -64,7 +64,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--z-space-2);
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-heading);
   text-decoration: none;
   transition: color var(--z-feedback) linear;
@@ -95,7 +95,7 @@
 
 .privacyLink {
   justify-self: center;
-  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-link);
   text-decoration: none;
 }
@@ -112,7 +112,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-link);
   text-decoration: none;
   cursor: pointer;

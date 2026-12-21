@@ -31,7 +31,7 @@ export function HomeLatestPosts({ cards }: HomeLatestPostsProps) {
       <div className={styles.grid} data-layout="1+2">
         {featured ? (
           <div className={styles.featured} data-testid="home-featured-card">
-            <ArticleCard card={featured} />
+            <ArticleCard card={featured} layout="stack" />
           </div>
         ) : null}
         {secondary.length > 0 ? (
@@ -42,7 +42,7 @@ export function HomeLatestPosts({ cards }: HomeLatestPostsProps) {
           >
             {secondary.map((card) => (
               <div key={card.slug} className={styles.secondary}>
-                <ArticleCard card={card} />
+                <ArticleCard card={card} layout="horizontal" />
               </div>
             ))}
           </section>

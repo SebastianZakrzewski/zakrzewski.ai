@@ -23,13 +23,13 @@
 }
 
 .toc {
-  border: var(--z-line-width) solid var(--z-rule);
+  border: var(--z-line-width) solid var(--z-border);
   padding: var(--z-space-4);
   background: var(--z-panel);
 }
 
 .tocSummary {
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-heading);
   cursor: pointer;
 }

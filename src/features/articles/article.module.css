@@ -98,17 +98,21 @@
   gap: var(--z-space-2);
   min-height: var(--z-icon-target);
   padding-inline: var(--z-space-4);
-  border: var(--z-line-width) solid var(--z-border);
-  border-radius: var(--z-radius-sm);
-  background: var(--z-field);
+  border: 0;
+  border-radius: var(--z-radius-pill);
+  background: var(--z-panel);
   color: var(--z-heading);
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-body);
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.4 var(--z-font-ui);
   cursor: pointer;
+  box-shadow: none;
+  transition:
+    background-color var(--z-feedback) var(--z-ease),
+    color var(--z-feedback) var(--z-ease);
 }
 
 .shareButton:hover {
-  border-color: var(--z-hover);
-  color: var(--z-hover);
+  background: var(--z-selected);
+  color: var(--z-heading);
 }
 
 .shareButton:focus-visible {
@@ -148,7 +152,7 @@
   border-radius: var(--z-radius-sm);
   background: var(--z-panel);
   color: var(--z-text);
-  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
 }
 
 .shareManualInput:focus-visible {
@@ -409,13 +413,13 @@
 
 .experimentStatus {
   margin: 0;
-  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-body);
+  font: var(--z-weight-semibold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-accent);
 }
 
 .experimentQuestion {
   margin: 0;
-  font: var(--z-weight-normal) var(--z-size-lead) / var(--z-leading-lead) var(--z-font-body);
+  font: var(--z-weight-normal) var(--z-size-lead) / var(--z-leading-lead) var(--z-font-ui);
   color: var(--z-text);
 }
 
@@ -433,7 +437,8 @@
 
 .experimentResultsMeta dt {
   margin: 0;
-  font-weight: var(--z-weight-bold);
+  font-family: var(--z-font-ui);
+  font-weight: var(--z-weight-semibold);
   color: var(--z-muted);
 }
 

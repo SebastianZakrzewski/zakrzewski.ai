@@ -26,6 +26,29 @@ describe('Hybrid Editorial · tokeny projektowe', () => {
     expect(data.themes.dark['on-button-hover']).toBe('#000000')
   })
 
+  it('karty poziome, box-sizing i CTA w źródle', () => {
+    const card = readFileSync(
+      new URL('../src/components/ArticleCard.module.css', import.meta.url),
+      'utf8',
+    )
+    const globals = readFileSync(new URL('../src/app/globals.css', import.meta.url), 'utf8')
+    const hero = readFileSync(
+      new URL('../src/features/home/HomeHeroActions.module.css', import.meta.url),
+      'utf8',
+    )
+    expect(card).toContain('grid-template-columns: 45%')
+    expect(card).toContain('grid-template-columns: 34%')
+    expect(globals).toContain('box-sizing: border-box')
+    expect(hero).toContain('height: 48px')
+    expect(hero).not.toContain('filter:')
+    const article = readFileSync(
+      new URL('../src/features/articles/article.module.css', import.meta.url),
+      'utf8',
+    )
+    expect(article).toMatch(/\.experimentStatus[\s\S]*var\(--z-font-ui\)/)
+    expect(article).toMatch(/\.shareManualInput[\s\S]*var\(--z-font-ui\)/)
+  })
+
   it('makiety wersjonowane w repozytorium', () => {
     const base = new URL('../docs/makiety/hybrid-editorial/', import.meta.url)
     for (const name of [

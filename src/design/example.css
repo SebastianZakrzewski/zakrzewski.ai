@@ -14,7 +14,7 @@
 .z-example button {
   min-height: var(--z-control-height);
   padding-inline: var(--z-control-padding);
-  font: var(--z-weight-bold) var(--z-control-size)/1.5 var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-control-size)/1.5 var(--z-font-ui);
   background: var(--z-button);
   color: var(--z-on-button);
   border: var(--z-line-width) solid transparent;

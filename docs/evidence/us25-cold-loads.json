@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T11:59:28.025Z",
+  "generatedAt": "2026-12-21T12:50:20.191Z",
   "articleSlug": "publikacja-alfa",
   "measurementProfiles": [
     {
@@ -33,7 +33,7 @@
       }
     }
   ],
-  "spotlightUiTimeToResultsMs": 87,
+  "spotlightUiTimeToResultsMs": 81,
   "summary": [
     {
       "profile": "mobile",
@@ -44,14 +44,14 @@
           "route": "/",
           "run": 1,
           "lcpMs": 288,
-          "cls": 0.0008816865233289505,
-          "transferKiB": 391.2021484375,
+          "cls": 0.0007024603845837084,
+          "transferKiB": 391.4248046875,
           "breakdownKiB": {
-            "javascript": 148.3681640625,
-            "css": 11.361328125,
+            "javascript": 148.392578125,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 1.703125,
-            "document": 16.68359375,
+            "document": 16.7421875,
             "other": 0
           },
           "n10Ok": true,
@@ -69,15 +69,15 @@
           "profile": "mobile",
           "route": "/",
           "run": 2,
-          "lcpMs": 300,
-          "cls": 0.0008816865233289505,
-          "transferKiB": 391.2021484375,
+          "lcpMs": 296,
+          "cls": 0.0007024603845837084,
+          "transferKiB": 391.423828125,
           "breakdownKiB": {
-            "javascript": 148.3681640625,
-            "css": 11.361328125,
+            "javascript": 148.392578125,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 1.703125,
-            "document": 16.68359375,
+            "document": 16.7412109375,
             "other": 0
           },
           "n10Ok": true,
@@ -96,14 +96,14 @@
           "route": "/",
           "run": 3,
           "lcpMs": 292,
-          "cls": 0.0008816865233289505,
-          "transferKiB": 391.2041015625,
+          "cls": 0.0007024603845837084,
+          "transferKiB": 391.4248046875,
           "breakdownKiB": {
-            "javascript": 148.3681640625,
-            "css": 11.361328125,
+            "javascript": 148.392578125,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 1.703125,
-            "document": 16.685546875,
+            "document": 16.7421875,
             "other": 0
           },
           "n10Ok": true,
@@ -119,8 +119,8 @@
         }
       ],
       "medianLcpMs": 292,
-      "medianCls": 0.0008816865233289505,
-      "medianTransferKiB": 391.2021484375,
+      "medianCls": 0.0007024603845837084,
+      "medianTransferKiB": 391.4248046875,
       "budgetViolationsAfterRetry": 3
     },
     {
@@ -131,15 +131,15 @@
           "profile": "mobile",
           "route": "/artykuly",
           "run": 1,
-          "lcpMs": 288,
+          "lcpMs": 284,
           "cls": 0.00028882941441060083,
-          "transferKiB": 421.1484375,
+          "transferKiB": 421.400390625,
           "breakdownKiB": {
-            "javascript": 180.2060546875,
-            "css": 11.361328125,
+            "javascript": 180.2802734375,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 3.525390625,
-            "document": 12.9697265625,
+            "document": 13.0078125,
             "other": 0
           },
           "n10Ok": true,
@@ -157,15 +157,15 @@
           "profile": "mobile",
           "route": "/artykuly",
           "run": 2,
-          "lcpMs": 300,
+          "lcpMs": 288,
           "cls": 0.00028882941441060083,
-          "transferKiB": 421.1484375,
+          "transferKiB": 421.400390625,
           "breakdownKiB": {
-            "javascript": 180.2060546875,
-            "css": 11.361328125,
+            "javascript": 180.2802734375,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 3.525390625,
-            "document": 12.9697265625,
+            "document": 13.0078125,
             "other": 0
           },
           "n10Ok": true,
@@ -183,15 +183,15 @@
           "profile": "mobile",
           "route": "/artykuly",
           "run": 3,
-          "lcpMs": 308,
+          "lcpMs": 292,
           "cls": 0.00028882941441060083,
-          "transferKiB": 421.1484375,
+          "transferKiB": 421.400390625,
           "breakdownKiB": {
-            "javascript": 180.2060546875,
-            "css": 11.361328125,
+            "javascript": 180.2802734375,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 3.525390625,
-            "document": 12.9697265625,
+            "document": 13.0078125,
             "other": 0
           },
           "n10Ok": true,
@@ -206,9 +206,9 @@
           "retried": true
         }
       ],
-      "medianLcpMs": 300,
+      "medianLcpMs": 288,
       "medianCls": 0.00028882941441060083,
-      "medianTransferKiB": 421.1484375,
+      "medianTransferKiB": 421.400390625,
       "budgetViolationsAfterRetry": 3
     },
     {
@@ -219,15 +219,15 @@
           "profile": "mobile",
           "route": "/artykuly/publikacja-alfa",
           "run": 1,
-          "lcpMs": 308,
-          "cls": 0.029943629861235894,
-          "transferKiB": 491.4404296875,
+          "lcpMs": 324,
+          "cls": 0.030398776010215428,
+          "transferKiB": 458.8388671875,
           "breakdownKiB": {
-            "javascript": 181.7998046875,
-            "css": 11.361328125,
-            "fonts": 278.8828125,
+            "javascript": 181.841796875,
+            "css": 11.5009765625,
+            "fonts": 246.05859375,
             "heroImage": 2.017578125,
-            "document": 17.37890625,
+            "document": 17.419921875,
             "other": 0
           },
           "n10Ok": true,
@@ -235,7 +235,7 @@
             {
               "bucket": "fonts",
               "limitKiB": 150,
-              "actualKiB": 278.8828125,
+              "actualKiB": 246.05859375,
               "hint": "Fonty self-hosted / statyczne media"
             }
           ],
@@ -246,14 +246,14 @@
           "route": "/artykuly/publikacja-alfa",
           "run": 2,
           "lcpMs": 308,
-          "cls": 0.029943629861235894,
-          "transferKiB": 491.4404296875,
+          "cls": 0.030398776010215428,
+          "transferKiB": 458.8388671875,
           "breakdownKiB": {
-            "javascript": 181.7998046875,
-            "css": 11.361328125,
-            "fonts": 278.8828125,
+            "javascript": 181.841796875,
+            "css": 11.5009765625,
+            "fonts": 246.05859375,
             "heroImage": 2.017578125,
-            "document": 17.37890625,
+            "document": 17.419921875,
             "other": 0
           },
           "n10Ok": true,
@@ -261,7 +261,7 @@
             {
               "bucket": "fonts",
               "limitKiB": 150,
-              "actualKiB": 278.8828125,
+              "actualKiB": 246.05859375,
               "hint": "Fonty self-hosted / statyczne media"
             }
           ],
@@ -271,15 +271,15 @@
           "profile": "mobile",
           "route": "/artykuly/publikacja-alfa",
           "run": 3,
-          "lcpMs": 316,
-          "cls": 0.029943629861235894,
-          "transferKiB": 491.4404296875,
+          "lcpMs": 308,
+          "cls": 0.030398776010215428,
+          "transferKiB": 458.8388671875,
           "breakdownKiB": {
-            "javascript": 181.7998046875,
-            "css": 11.361328125,
-            "fonts": 278.8828125,
+            "javascript": 181.841796875,
+            "css": 11.5009765625,
+            "fonts": 246.05859375,
             "heroImage": 2.017578125,
-            "document": 17.37890625,
+            "document": 17.419921875,
             "other": 0
           },
           "n10Ok": true,
@@ -287,7 +287,7 @@
             {
               "bucket": "fonts",
               "limitKiB": 150,
-              "actualKiB": 278.8828125,
+              "actualKiB": 246.05859375,
               "hint": "Fonty self-hosted / statyczne media"
             }
           ],
@@ -295,8 +295,8 @@
         }
       ],
       "medianLcpMs": 308,
-      "medianCls": 0.029943629861235894,
-      "medianTransferKiB": 491.4404296875,
+      "medianCls": 0.030398776010215428,
+      "medianTransferKiB": 458.8388671875,
       "budgetViolationsAfterRetry": 3
     },
     {
@@ -307,15 +307,15 @@
           "profile": "mobile",
           "route": "/laboratorium",
           "run": 1,
-          "lcpMs": 316,
+          "lcpMs": 292,
           "cls": 0.0007243169673890571,
-          "transferKiB": 386.3525390625,
+          "transferKiB": 386.560546875,
           "breakdownKiB": {
-            "javascript": 146.9892578125,
-            "css": 11.361328125,
+            "javascript": 147.013671875,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 3.1611328125,
-            "document": 11.7548828125,
+            "document": 11.798828125,
             "other": 0
           },
           "n10Ok": true,
@@ -333,15 +333,15 @@
           "profile": "mobile",
           "route": "/laboratorium",
           "run": 2,
-          "lcpMs": 292,
+          "lcpMs": 288,
           "cls": 0.0007243169673890571,
-          "transferKiB": 386.3525390625,
+          "transferKiB": 386.560546875,
           "breakdownKiB": {
-            "javascript": 146.9892578125,
-            "css": 11.361328125,
+            "javascript": 147.013671875,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 3.1611328125,
-            "document": 11.7548828125,
+            "document": 11.798828125,
             "other": 0
           },
           "n10Ok": true,
@@ -359,15 +359,15 @@
           "profile": "mobile",
           "route": "/laboratorium",
           "run": 3,
-          "lcpMs": 288,
+          "lcpMs": 296,
           "cls": 0.0007243169673890571,
-          "transferKiB": 386.3525390625,
+          "transferKiB": 386.560546875,
           "breakdownKiB": {
-            "javascript": 146.9892578125,
-            "css": 11.361328125,
+            "javascript": 147.013671875,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 3.1611328125,
-            "document": 11.7548828125,
+            "document": 11.798828125,
             "other": 0
           },
           "n10Ok": true,
@@ -384,7 +384,7 @@
       ],
       "medianLcpMs": 292,
       "medianCls": 0.0007243169673890571,
-      "medianTransferKiB": 386.3525390625,
+      "medianTransferKiB": 386.560546875,
       "budgetViolationsAfterRetry": 3
     },
     {
@@ -395,15 +395,15 @@
           "profile": "desktop",
           "route": "/",
           "run": 1,
-          "lcpMs": 72,
-          "cls": 0.0013582489149305556,
-          "transferKiB": 421.8740234375,
+          "lcpMs": 64,
+          "cls": 0.0013100593171296298,
+          "transferKiB": 422.10546875,
           "breakdownKiB": {
-            "javascript": 174.73828125,
-            "css": 11.361328125,
+            "javascript": 174.7626953125,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 3.1611328125,
-            "document": 19.52734375,
+            "document": 19.5947265625,
             "other": 0
           },
           "n10Ok": true,
@@ -421,15 +421,15 @@
           "profile": "desktop",
           "route": "/",
           "run": 2,
-          "lcpMs": 76,
-          "cls": 0.0013582489149305556,
-          "transferKiB": 421.873046875,
+          "lcpMs": 68,
+          "cls": 0.0013100593171296298,
+          "transferKiB": 422.1064453125,
           "breakdownKiB": {
-            "javascript": 174.73828125,
-            "css": 11.361328125,
+            "javascript": 174.7626953125,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 3.1611328125,
-            "document": 19.5263671875,
+            "document": 19.595703125,
             "other": 0
           },
           "n10Ok": true,
@@ -448,14 +448,14 @@
           "route": "/",
           "run": 3,
           "lcpMs": 72,
-          "cls": 0.0013582489149305556,
-          "transferKiB": 421.8740234375,
+          "cls": 0.0013100593171296298,
+          "transferKiB": 422.1064453125,
           "breakdownKiB": {
-            "javascript": 174.73828125,
-            "css": 11.361328125,
+            "javascript": 174.7626953125,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 3.1611328125,
-            "document": 19.52734375,
+            "document": 19.595703125,
             "other": 0
           },
           "n10Ok": true,
@@ -470,9 +470,9 @@
           "retried": true
         }
       ],
-      "medianLcpMs": 72,
-      "medianCls": 0.0013582489149305556,
-      "medianTransferKiB": 421.8740234375,
+      "medianLcpMs": 68,
+      "medianCls": 0.0013100593171296298,
+      "medianTransferKiB": 422.1064453125,
       "budgetViolationsAfterRetry": 3
     },
     {
@@ -485,13 +485,13 @@
           "run": 1,
           "lcpMs": 72,
           "cls": 0.0013040246551890432,
-          "transferKiB": 429.95703125,
+          "transferKiB": 430.216796875,
           "breakdownKiB": {
-            "javascript": 181.5849609375,
-            "css": 11.361328125,
+            "javascript": 181.6591796875,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 4.9404296875,
-            "document": 18.984375,
+            "document": 19.0302734375,
             "other": 0
           },
           "n10Ok": true,
@@ -511,13 +511,13 @@
           "run": 2,
           "lcpMs": 68,
           "cls": 0.0011712121551890433,
-          "transferKiB": 429.95703125,
+          "transferKiB": 430.216796875,
           "breakdownKiB": {
-            "javascript": 181.5849609375,
-            "css": 11.361328125,
+            "javascript": 181.6591796875,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 4.9404296875,
-            "document": 18.984375,
+            "document": 19.0302734375,
             "other": 0
           },
           "n10Ok": true,
@@ -535,15 +535,15 @@
           "profile": "desktop",
           "route": "/artykuly",
           "run": 3,
-          "lcpMs": 84,
+          "lcpMs": 76,
           "cls": 0.0011712121551890433,
-          "transferKiB": 429.95703125,
+          "transferKiB": 430.216796875,
           "breakdownKiB": {
-            "javascript": 181.5849609375,
-            "css": 11.361328125,
+            "javascript": 181.6591796875,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 4.9404296875,
-            "document": 18.984375,
+            "document": 19.0302734375,
             "other": 0
           },
           "n10Ok": true,
@@ -560,7 +560,7 @@
       ],
       "medianLcpMs": 72,
       "medianCls": 0.0011712121551890433,
-      "medianTransferKiB": 429.95703125,
+      "medianTransferKiB": 430.216796875,
       "budgetViolationsAfterRetry": 3
     },
     {
@@ -571,15 +571,15 @@
           "profile": "desktop",
           "route": "/artykuly/publikacja-alfa",
           "run": 1,
-          "lcpMs": 68,
-          "cls": 0.0012495254267939815,
-          "transferKiB": 497.2509765625,
+          "lcpMs": 72,
+          "cls": 0.0012533098596643518,
+          "transferKiB": 464.6572265625,
           "breakdownKiB": {
-            "javascript": 181.7998046875,
-            "css": 11.361328125,
-            "fonts": 278.8828125,
+            "javascript": 181.841796875,
+            "css": 11.5009765625,
+            "fonts": 246.05859375,
             "heroImage": 3.4755859375,
-            "document": 21.7314453125,
+            "document": 21.7802734375,
             "other": 0
           },
           "n10Ok": true,
@@ -587,7 +587,7 @@
             {
               "bucket": "fonts",
               "limitKiB": 150,
-              "actualKiB": 278.8828125,
+              "actualKiB": 246.05859375,
               "hint": "Fonty self-hosted / statyczne media"
             }
           ],
@@ -597,15 +597,15 @@
           "profile": "desktop",
           "route": "/artykuly/publikacja-alfa",
           "run": 2,
-          "lcpMs": 76,
-          "cls": 0.0012877760416666667,
-          "transferKiB": 497.251953125,
+          "lcpMs": 68,
+          "cls": 0.0012868939163773149,
+          "transferKiB": 464.6572265625,
           "breakdownKiB": {
-            "javascript": 181.7998046875,
-            "css": 11.361328125,
-            "fonts": 278.8828125,
+            "javascript": 181.841796875,
+            "css": 11.5009765625,
+            "fonts": 246.05859375,
             "heroImage": 3.4755859375,
-            "document": 21.732421875,
+            "document": 21.7802734375,
             "other": 0
           },
           "n10Ok": true,
@@ -613,7 +613,7 @@
             {
               "bucket": "fonts",
               "limitKiB": 150,
-              "actualKiB": 278.8828125,
+              "actualKiB": 246.05859375,
               "hint": "Fonty self-hosted / statyczne media"
             }
           ],
@@ -624,14 +624,14 @@
           "route": "/artykuly/publikacja-alfa",
           "run": 3,
           "lcpMs": 68,
-          "cls": 0.0012877760416666667,
-          "transferKiB": 497.251953125,
+          "cls": 0.0012873299093364198,
+          "transferKiB": 464.65625,
           "breakdownKiB": {
-            "javascript": 181.7998046875,
-            "css": 11.361328125,
-            "fonts": 278.8828125,
+            "javascript": 181.841796875,
+            "css": 11.5009765625,
+            "fonts": 246.05859375,
             "heroImage": 3.4755859375,
-            "document": 21.732421875,
+            "document": 21.779296875,
             "other": 0
           },
           "n10Ok": true,
@@ -639,7 +639,7 @@
             {
               "bucket": "fonts",
               "limitKiB": 150,
-              "actualKiB": 278.8828125,
+              "actualKiB": 246.05859375,
               "hint": "Fonty self-hosted / statyczne media"
             }
           ],
@@ -647,8 +647,8 @@
         }
       ],
       "medianLcpMs": 68,
-      "medianCls": 0.0012877760416666667,
-      "medianTransferKiB": 497.251953125,
+      "medianCls": 0.0012868939163773149,
+      "medianTransferKiB": 464.6572265625,
       "budgetViolationsAfterRetry": 3
     },
     {
@@ -659,15 +659,15 @@
           "profile": "desktop",
           "route": "/laboratorium",
           "run": 1,
-          "lcpMs": 72,
+          "lcpMs": 76,
           "cls": 0.0015373225911458335,
-          "transferKiB": 421.6240234375,
+          "transferKiB": 421.8388671875,
           "breakdownKiB": {
-            "javascript": 174.73828125,
-            "css": 11.361328125,
+            "javascript": 174.7626953125,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 3.1611328125,
-            "document": 19.27734375,
+            "document": 19.328125,
             "other": 0
           },
           "n10Ok": true,
@@ -685,15 +685,15 @@
           "profile": "desktop",
           "route": "/laboratorium",
           "run": 2,
-          "lcpMs": 80,
+          "lcpMs": 76,
           "cls": 0.0015373225911458335,
-          "transferKiB": 421.626953125,
+          "transferKiB": 421.837890625,
           "breakdownKiB": {
-            "javascript": 174.73828125,
-            "css": 11.361328125,
+            "javascript": 174.7626953125,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 3.1611328125,
-            "document": 19.2802734375,
+            "document": 19.3271484375,
             "other": 0
           },
           "n10Ok": true,
@@ -711,15 +711,15 @@
           "profile": "desktop",
           "route": "/laboratorium",
           "run": 3,
-          "lcpMs": 72,
+          "lcpMs": 68,
           "cls": 0.0015373225911458335,
-          "transferKiB": 421.6259765625,
+          "transferKiB": 421.8388671875,
           "breakdownKiB": {
-            "javascript": 174.73828125,
-            "css": 11.361328125,
+            "javascript": 174.7626953125,
+            "css": 11.5009765625,
             "fonts": 213.0859375,
             "heroImage": 3.1611328125,
-            "document": 19.279296875,
+            "document": 19.328125,
             "other": 0
           },
           "n10Ok": true,
@@ -734,9 +734,9 @@
           "retried": true
         }
       ],
-      "medianLcpMs": 72,
+      "medianLcpMs": 76,
       "medianCls": 0.0015373225911458335,
-      "medianTransferKiB": 421.6259765625,
+      "medianTransferKiB": 421.8388671875,
       "budgetViolationsAfterRetry": 3
     }
   ],
@@ -746,14 +746,14 @@
       "route": "/",
       "run": 1,
       "lcpMs": 288,
-      "cls": 0.0008816865233289505,
-      "transferKiB": 391.2021484375,
+      "cls": 0.0007024603845837084,
+      "transferKiB": 391.4248046875,
       "breakdownKiB": {
-        "javascript": 148.3681640625,
-        "css": 11.361328125,
+        "javascript": 148.392578125,
+        "css": 11.5009765625,
         "fonts": 213.0859375,
         "heroImage": 1.703125,
-        "document": 16.68359375,
+        "document": 16.7421875,
         "other": 0
       },
       "n10Ok": true,
@@ -771,15 +771,15 @@
       "profile": "mobile",
       "route": "/",
       "run": 2,
-      "lcpMs": 300,
-      "cls": 0.0008816865233289505,
-      "transferKiB": 391.2021484375,
+      "lcpMs": 296,
+      "cls": 0.0007024603845837084,
+      "transferKiB": 391.423828125,
       "breakdownKiB": {
-        "javascript": 148.3681640625,
-        "css": 11.361328125,
+        "javascript": 148.392578125,
+        "css": 11.5009765625,
         "fonts": 213.0859375,
         "heroImage": 1.703125,
-        "document": 16.68359375,
+        "document": 16.7412109375,
         "other": 0
       },
       "n10Ok": true,
@@ -798,14 +798,14 @@
       "route": "/",
       "run": 3,
       "lcpMs": 292,
-      "cls": 0.0008816865233289505,
-      "transferKiB": 391.2041015625,
+      "cls": 0.0007024603845837084,
+      "transferKiB": 391.4248046875,
       "breakdownKiB": {
-        "javascript": 148.3681640625,
-        "css": 11.361328125,
+        "javascript": 148.392578125,
+        "css": 11.5009765625,
         "fonts": 213.0859375,
         "heroImage": 1.703125,
-        "document": 16.685546875,
+        "document": 16.7421875,
         "other": 0
       },
       "n10Ok": true,
@@ -823,41 +823,41 @@
       "profile": "mobile",
       "route": "/artykuly",
       "run": 1,
+      "lcpMs": 284,
+      "cls": 0.00028882941441060083,
+      "transferKiB": 421.400390625,
+      "breakdownKiB": {
+        "javascript": 180.2802734375,
+        "css": 11.5009765625,
+        "fonts": 213.0859375,
+        "heroImage": 3.525390625,
+        "document": 13.0078125,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [
+        {
+          "bucket": "fonts",
+          "limitKiB": 150,
+          "actualKiB": 213.0859375,
+          "hint": "Fonty self-hosted / statyczne media"
+        }
+      ],
+      "retried": true
+    },
+    {
+      "profile": "mobile",
+      "route": "/artykuly",
+      "run": 2,
       "lcpMs": 288,
       "cls": 0.00028882941441060083,
-      "transferKiB": 421.1484375,
+      "transferKiB": 421.400390625,
       "breakdownKiB": {
-        "javascript": 180.2060546875,
-        "css": 11.361328125,
+        "javascript": 180.2802734375,
+        "css": 11.5009765625,
         "fonts": 213.0859375,
         "heroImage": 3.525390625,
-        "document": 12.9697265625,
-        "other": 0
-      },
-      "n10Ok": true,
-      "budgetViolations": [
-        {
-          "bucket": "fonts",
-          "limitKiB": 150,
-          "actualKiB": 213.0859375,
-          "hint": "Fonty self-hosted / statyczne media"
-        }
-      ],
-      "retried": true
-    },
-    {
-      "profile": "mobile",
-      "route": "/artykuly",
-      "run": 2,
-      "lcpMs": 300,
-      "cls": 0.00028882941441060083,
-      "transferKiB": 421.1484375,
-      "breakdownKiB": {
-        "javascript": 180.2060546875,
-        "css": 11.361328125,
-        "fonts": 213.0859375,
-        "heroImage": 3.525390625,
-        "document": 12.9697265625,
+        "document": 13.0078125,
         "other": 0
       },
       "n10Ok": true,
@@ -875,15 +875,15 @@
       "profile": "mobile",
       "route": "/artykuly",
       "run": 3,
-      "lcpMs": 308,
+      "lcpMs": 292,
       "cls": 0.00028882941441060083,
-      "transferKiB": 421.1484375,
+      "transferKiB": 421.400390625,
       "breakdownKiB": {
-        "javascript": 180.2060546875,
-        "css": 11.361328125,
+        "javascript": 180.2802734375,
+        "css": 11.5009765625,
         "fonts": 213.0859375,
         "heroImage": 3.525390625,
-        "document": 12.9697265625,
+        "document": 13.0078125,
         "other": 0
       },
       "n10Ok": true,
@@ -901,15 +901,15 @@
       "profile": "mobile",
       "route": "/artykuly/publikacja-alfa",
       "run": 1,
-      "lcpMs": 308,
-      "cls": 0.029943629861235894,
-      "transferKiB": 491.4404296875,
+      "lcpMs": 324,
+      "cls": 0.030398776010215428,
+      "transferKiB": 458.8388671875,
       "breakdownKiB": {
-        "javascript": 181.7998046875,
-        "css": 11.361328125,
-        "fonts": 278.8828125,
+        "javascript": 181.841796875,
+        "css": 11.5009765625,
+        "fonts": 246.05859375,
         "heroImage": 2.017578125,
-        "document": 17.37890625,
+        "document": 17.419921875,
         "other": 0
       },
       "n10Ok": true,
@@ -917,7 +917,7 @@
         {
           "bucket": "fonts",
           "limitKiB": 150,
-          "actualKiB": 278.8828125,
+          "actualKiB": 246.05859375,
           "hint": "Fonty self-hosted / statyczne media"
         }
       ],
@@ -928,14 +928,14 @@
       "route": "/artykuly/publikacja-alfa",
       "run": 2,
       "lcpMs": 308,
-      "cls": 0.029943629861235894,
-      "transferKiB": 491.4404296875,
+      "cls": 0.030398776010215428,
+      "transferKiB": 458.8388671875,
       "breakdownKiB": {
-        "javascript": 181.7998046875,
-        "css": 11.361328125,
-        "fonts": 278.8828125,
+        "javascript": 181.841796875,
+        "css": 11.5009765625,
+        "fonts": 246.05859375,
         "heroImage": 2.017578125,
-        "document": 17.37890625,
+        "document": 17.419921875,
         "other": 0
       },
       "n10Ok": true,
@@ -943,7 +943,7 @@
         {
           "bucket": "fonts",
           "limitKiB": 150,
-          "actualKiB": 278.8828125,
+          "actualKiB": 246.05859375,
           "hint": "Fonty self-hosted / statyczne media"
         }
       ],
@@ -953,15 +953,15 @@
       "profile": "mobile",
       "route": "/artykuly/publikacja-alfa",
       "run": 3,
-      "lcpMs": 316,
-      "cls": 0.029943629861235894,
-      "transferKiB": 491.4404296875,
+      "lcpMs": 308,
+      "cls": 0.030398776010215428,
+      "transferKiB": 458.8388671875,
       "breakdownKiB": {
-        "javascript": 181.7998046875,
-        "css": 11.361328125,
-        "fonts": 278.8828125,
+        "javascript": 181.841796875,
+        "css": 11.5009765625,
+        "fonts": 246.05859375,
         "heroImage": 2.017578125,
-        "document": 17.37890625,
+        "document": 17.419921875,
         "other": 0
       },
       "n10Ok": true,
@@ -969,7 +969,7 @@
         {
           "bucket": "fonts",
           "limitKiB": 150,
-          "actualKiB": 278.8828125,
+          "actualKiB": 246.05859375,
           "hint": "Fonty self-hosted / statyczne media"
         }
       ],
@@ -979,41 +979,41 @@
       "profile": "mobile",
       "route": "/laboratorium",
       "run": 1,
-      "lcpMs": 316,
-      "cls": 0.0007243169673890571,
-      "transferKiB": 386.3525390625,
-      "breakdownKiB": {
-        "javascript": 146.9892578125,
-        "css": 11.361328125,
-        "fonts": 213.0859375,
-        "heroImage": 3.1611328125,
-        "document": 11.7548828125,
-        "other": 0
-      },
-      "n10Ok": true,
-      "budgetViolations": [
-        {
-          "bucket": "fonts",
-          "limitKiB": 150,
-          "actualKiB": 213.0859375,
-          "hint": "Fonty self-hosted / statyczne media"
-        }
-      ],
-      "retried": true
-    },
-    {
-      "profile": "mobile",
-      "route": "/laboratorium",
-      "run": 2,
       "lcpMs": 292,
       "cls": 0.0007243169673890571,
-      "transferKiB": 386.3525390625,
+      "transferKiB": 386.560546875,
       "breakdownKiB": {
-        "javascript": 146.9892578125,
-        "css": 11.361328125,
+        "javascript": 147.013671875,
+        "css": 11.5009765625,
         "fonts": 213.0859375,
         "heroImage": 3.1611328125,
-        "document": 11.7548828125,
+        "document": 11.798828125,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [
+        {
+          "bucket": "fonts",
+          "limitKiB": 150,
+          "actualKiB": 213.0859375,
+          "hint": "Fonty self-hosted / statyczne media"
+        }
+      ],
+      "retried": true
+    },
+    {
+      "profile": "mobile",
+      "route": "/laboratorium",
+      "run": 2,
+      "lcpMs": 288,
+      "cls": 0.0007243169673890571,
+      "transferKiB": 386.560546875,
+      "breakdownKiB": {
+        "javascript": 147.013671875,
+        "css": 11.5009765625,
+        "fonts": 213.0859375,
+        "heroImage": 3.1611328125,
+        "document": 11.798828125,
         "other": 0
       },
       "n10Ok": true,
@@ -1031,15 +1031,15 @@
       "profile": "mobile",
       "route": "/laboratorium",
       "run": 3,
-      "lcpMs": 288,
+      "lcpMs": 296,
       "cls": 0.0007243169673890571,
-      "transferKiB": 386.3525390625,
+      "transferKiB": 386.560546875,
       "breakdownKiB": {
-        "javascript": 146.9892578125,
-        "css": 11.361328125,
+        "javascript": 147.013671875,
+        "css": 11.5009765625,
         "fonts": 213.0859375,
         "heroImage": 3.1611328125,
-        "document": 11.7548828125,
+        "document": 11.798828125,
         "other": 0
       },
       "n10Ok": true,
@@ -1057,15 +1057,15 @@
       "profile": "desktop",
       "route": "/",
       "run": 1,
-      "lcpMs": 72,
-      "cls": 0.0013582489149305556,
-      "transferKiB": 421.8740234375,
+      "lcpMs": 64,
+      "cls": 0.0013100593171296298,
+      "transferKiB": 422.10546875,
       "breakdownKiB": {
-        "javascript": 174.73828125,
-        "css": 11.361328125,
+        "javascript": 174.7626953125,
+        "css": 11.5009765625,
         "fonts": 213.0859375,
         "heroImage": 3.1611328125,
-        "document": 19.52734375,
+        "document": 19.5947265625,
         "other": 0
       },
       "n10Ok": true,
@@ -1083,15 +1083,15 @@
       "profile": "desktop",
       "route": "/",
       "run": 2,
-      "lcpMs": 76,
-      "cls": 0.0013582489149305556,
-      "transferKiB": 421.873046875,
+      "lcpMs": 68,
+      "cls": 0.0013100593171296298,
+      "transferKiB": 422.1064453125,
       "breakdownKiB": {
-        "javascript": 174.73828125,
-        "css": 11.361328125,
+        "javascript": 174.7626953125,
+        "css": 11.5009765625,
         "fonts": 213.0859375,
         "heroImage": 3.1611328125,
-        "document": 19.5263671875,
+        "document": 19.595703125,
         "other": 0
       },
       "n10Ok": true,
@@ -1110,14 +1110,14 @@
       "route": "/",
       "run": 3,
       "lcpMs": 72,
-      "cls": 0.0013582489149305556,
-      "transferKiB": 421.8740234375,
+      "cls": 0.0013100593171296298,
+      "transferKiB": 422.1064453125,
       "breakdownKiB": {
-        "javascript": 174.73828125,
-        "css": 11.361328125,
+        "javascript": 174.7626953125,
+        "css": 11.5009765625,
         "fonts": 213.0859375,
         "heroImage": 3.1611328125,
-        "document": 19.52734375,
+        "document": 19.595703125,
         "other": 0
       },
       "n10Ok": true,
@@ -1137,13 +1137,13 @@
       "run": 1,
       "lcpMs": 72,
       "cls": 0.0013040246551890432,
-      "transferKiB": 429.95703125,
+      "transferKiB": 430.216796875,
       "breakdownKiB": {
-        "javascript": 181.5849609375,
-        "css": 11.361328125,
+        "javascript": 181.6591796875,
+        "css": 11.5009765625,
         "fonts": 213.0859375,
         "heroImage": 4.9404296875,
-        "document": 18.984375,
+        "document": 19.0302734375,
         "other": 0
       },
       "n10Ok": true,
@@ -1163,13 +1163,13 @@
       "run": 2,
       "lcpMs": 68,
       "cls": 0.0011712121551890433,
-      "transferKiB": 429.95703125,
+      "transferKiB": 430.216796875,
       "breakdownKiB": {
-        "javascript": 181.5849609375,
-        "css": 11.361328125,
+        "javascript": 181.6591796875,
+        "css": 11.5009765625,
         "fonts": 213.0859375,
         "heroImage": 4.9404296875,
-        "document": 18.984375,
+        "document": 19.0302734375,
         "other": 0
       },
       "n10Ok": true,
@@ -1187,15 +1187,15 @@
       "profile": "desktop",
       "route": "/artykuly",
       "run": 3,
-      "lcpMs": 84,
+      "lcpMs": 76,
       "cls": 0.0011712121551890433,
-      "transferKiB": 429.95703125,
+      "transferKiB": 430.216796875,
       "breakdownKiB": {
-        "javascript": 181.5849609375,
-        "css": 11.361328125,
+        "javascript": 181.6591796875,
+        "css": 11.5009765625,
         "fonts": 213.0859375,
         "heroImage": 4.9404296875,
-        "document": 18.984375,
+        "document": 19.0302734375,
         "other": 0
       },
       "n10Ok": true,
@@ -1213,15 +1213,15 @@
       "profile": "desktop",
       "route": "/artykuly/publikacja-alfa",
       "run": 1,
-      "lcpMs": 68,
-      "cls": 0.0012495254267939815,
-      "transferKiB": 497.2509765625,
+      "lcpMs": 72,
+      "cls": 0.0012533098596643518,
+      "transferKiB": 464.6572265625,
       "breakdownKiB": {
-        "javascript": 181.7998046875,
-        "css": 11.361328125,
-        "fonts": 278.8828125,
+        "javascript": 181.841796875,
+        "css": 11.5009765625,
+        "fonts": 246.05859375,
         "heroImage": 3.4755859375,
-        "document": 21.7314453125,
+        "document": 21.7802734375,
         "other": 0
       },
       "n10Ok": true,
@@ -1229,7 +1229,7 @@
         {
           "bucket": "fonts",
           "limitKiB": 150,
-          "actualKiB": 278.8828125,
+          "actualKiB": 246.05859375,
           "hint": "Fonty self-hosted / statyczne media"
         }
       ],
@@ -1238,16 +1238,94 @@
     {
       "profile": "desktop",
       "route": "/artykuly/publikacja-alfa",
+      "run": 2,
+      "lcpMs": 68,
+      "cls": 0.0012868939163773149,
+      "transferKiB": 464.6572265625,
+      "breakdownKiB": {
+        "javascript": 181.841796875,
+        "css": 11.5009765625,
+        "fonts": 246.05859375,
+        "heroImage": 3.4755859375,
+        "document": 21.7802734375,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [
+        {
+          "bucket": "fonts",
+          "limitKiB": 150,
+          "actualKiB": 246.05859375,
+          "hint": "Fonty self-hosted / statyczne media"
+        }
+      ],
+      "retried": true
+    },
+    {
+      "profile": "desktop",
+      "route": "/artykuly/publikacja-alfa",
+      "run": 3,
+      "lcpMs": 68,
+      "cls": 0.0012873299093364198,
+      "transferKiB": 464.65625,
+      "breakdownKiB": {
+        "javascript": 181.841796875,
+        "css": 11.5009765625,
+        "fonts": 246.05859375,
+        "heroImage": 3.4755859375,
+        "document": 21.779296875,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [
+        {
+          "bucket": "fonts",
+          "limitKiB": 150,
+          "actualKiB": 246.05859375,
+          "hint": "Fonty self-hosted / statyczne media"
+        }
+      ],
+      "retried": true
+    },
+    {
+      "profile": "desktop",
+      "route": "/laboratorium",
+      "run": 1,
+      "lcpMs": 76,
+      "cls": 0.0015373225911458335,
+      "transferKiB": 421.8388671875,
+      "breakdownKiB": {
+        "javascript": 174.7626953125,
+        "css": 11.5009765625,
+        "fonts": 213.0859375,
+        "heroImage": 3.1611328125,
+        "document": 19.328125,
+        "other": 0
+      },
+      "n10Ok": true,
+      "budgetViolations": [
+        {
+          "bucket": "fonts",
+          "limitKiB": 150,
+          "actualKiB": 213.0859375,
+          "hint": "Fonty self-hosted / statyczne media"
+        }
+      ],
+      "retried": true
+    },
+    {
+      "profile": "desktop",
+      "route": "/laboratorium",
       "run": 2,
       "lcpMs": 76,
-      "cls": 0.0012877760416666667,
-      "transferKiB": 497.251953125,
+      "cls": 0.0015373225911458335,
+      "transferKiB": 421.837890625,
       "breakdownKiB": {
-        "javascript": 181.7998046875,
-        "css": 11.361328125,
-        "fonts": 278.8828125,
-        "heroImage": 3.4755859375,
-        "document": 21.732421875,
+        "javascript": 174.7626953125,
+        "css": 11.5009765625,
+        "fonts": 213.0859375,
+        "heroImage": 3.1611328125,
+        "document": 19.3271484375,
         "other": 0
       },
       "n10Ok": true,
@@ -1255,7 +1333,7 @@
         {
           "bucket": "fonts",
           "limitKiB": 150,
-          "actualKiB": 278.8828125,
+          "actualKiB": 213.0859375,
           "hint": "Fonty self-hosted / statyczne media"
         }
       ],
@@ -1263,95 +1341,17 @@
     },
     {
       "profile": "desktop",
-      "route": "/artykuly/publikacja-alfa",
+      "route": "/laboratorium",
       "run": 3,
       "lcpMs": 68,
-      "cls": 0.0012877760416666667,
-      "transferKiB": 497.251953125,
-      "breakdownKiB": {
-        "javascript": 181.7998046875,
-        "css": 11.361328125,
-        "fonts": 278.8828125,
-        "heroImage": 3.4755859375,
-        "document": 21.732421875,
-        "other": 0
-      },
-      "n10Ok": true,
-      "budgetViolations": [
-        {
-          "bucket": "fonts",
-          "limitKiB": 150,
-          "actualKiB": 278.8828125,
-          "hint": "Fonty self-hosted / statyczne media"
-        }
-      ],
-      "retried": true
-    },
-    {
-      "profile": "desktop",
-      "route": "/laboratorium",
-      "run": 1,
-      "lcpMs": 72,
       "cls": 0.0015373225911458335,
-      "transferKiB": 421.6240234375,
+      "transferKiB": 421.8388671875,
       "breakdownKiB": {
-        "javascript": 174.73828125,
-        "css": 11.361328125,
+        "javascript": 174.7626953125,
+        "css": 11.5009765625,
         "fonts": 213.0859375,
         "heroImage": 3.1611328125,
-        "document": 19.27734375,
-        "other": 0
-      },
-      "n10Ok": true,
-      "budgetViolations": [
-        {
-          "bucket": "fonts",
-          "limitKiB": 150,
-          "actualKiB": 213.0859375,
-          "hint": "Fonty self-hosted / statyczne media"
-        }
-      ],
-      "retried": true
-    },
-    {
-      "profile": "desktop",
-      "route": "/laboratorium",
-      "run": 2,
-      "lcpMs": 80,
-      "cls": 0.0015373225911458335,
-      "transferKiB": 421.626953125,
-      "breakdownKiB": {
-        "javascript": 174.73828125,
-        "css": 11.361328125,
-        "fonts": 213.0859375,
-        "heroImage": 3.1611328125,
-        "document": 19.2802734375,
-        "other": 0
-      },
-      "n10Ok": true,
-      "budgetViolations": [
-        {
-          "bucket": "fonts",
-          "limitKiB": 150,
-          "actualKiB": 213.0859375,
-          "hint": "Fonty self-hosted / statyczne media"
-        }
-      ],
-      "retried": true
-    },
-    {
-      "profile": "desktop",
-      "route": "/laboratorium",
-      "run": 3,
-      "lcpMs": 72,
-      "cls": 0.0015373225911458335,
-      "transferKiB": 421.6259765625,
-      "breakdownKiB": {
-        "javascript": 174.73828125,
-        "css": 11.361328125,
-        "fonts": 213.0859375,
-        "heroImage": 3.1611328125,
-        "document": 19.279296875,
+        "document": 19.328125,
         "other": 0
       },
       "n10Ok": true,

@@ -28,7 +28,7 @@
 
 .status {
   margin: 0;
-  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-accent);
 }
 
@@ -52,7 +52,7 @@
 
 .link {
   align-self: flex-start;
-  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-link);
   text-decoration: underline;
   text-underline-offset: 0.15em;

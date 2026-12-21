@@ -1,3 +1,9 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root {
   --header-height: calc(
     var(--z-icon-target) + var(--z-space-4) + var(--z-space-3) * 2 + var(--z-line-width)

@@ -3,12 +3,15 @@ import type { PostCard } from '@/features/content/to-card.ts'
 import { experimentLinkLabel, experimentStatusLabel } from '@/features/lab/experiment-labels.ts'
 import styles from './ArticleCard.module.css'
 
+type ArticleCardLayout = 'stack' | 'horizontal'
+
 type ArticleCardProps = {
   card: PostCard
   readAlsoSourceSlug?: string
+  layout?: ArticleCardLayout
 }
 
-export function ArticleCard({ card, readAlsoSourceSlug }: ArticleCardProps) {
+export function ArticleCard({ card, readAlsoSourceSlug, layout = 'stack' }: ArticleCardProps) {
   const planExperiment = card.format === 'experiment' && card.experimentStage === 'plan'
   const experimentStatus =
     card.experimentStage !== undefined ? experimentStatusLabel(card.experimentStage) : undefined
@@ -17,9 +20,10 @@ export function ArticleCard({ card, readAlsoSourceSlug }: ArticleCardProps) {
 
   return (
     <a
-      className={styles.card}
+      className={layout === 'horizontal' ? `${styles.card} ${styles.horizontal}` : styles.card}
       href={card.href}
       data-testid="article-card"
+      data-layout={layout}
       data-slug={card.slug}
       data-href={card.href}
       data-minutes={String(card.minutes)}

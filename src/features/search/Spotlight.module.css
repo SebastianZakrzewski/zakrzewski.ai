@@ -17,7 +17,7 @@
   gap: var(--z-space-4);
   padding: var(--z-space-4);
   background: var(--z-page);
-  border: var(--z-line-width) solid var(--z-rule);
+  border: var(--z-line-width) solid var(--z-border);
   border-radius: var(--z-radius-lg);
   box-shadow: none;
 }
@@ -41,7 +41,7 @@
 .searchInput {
   width: 100%;
   padding: var(--z-space-3) var(--z-space-4);
-  border: var(--z-line-width) solid var(--z-rule);
+  border: var(--z-line-width) solid var(--z-border);
   border-radius: var(--z-radius-md);
   font: inherit;
   color: inherit;
@@ -58,9 +58,9 @@
   min-width: var(--z-icon-target);
   min-height: var(--z-icon-target);
   padding: var(--z-space-2);
-  border: var(--z-line-width) solid var(--z-rule);
+  border: var(--z-line-width) solid var(--z-border);
   border-radius: var(--z-radius-md);
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-heading);
   background: var(--z-page);
   cursor: pointer;
@@ -80,7 +80,7 @@
 .alert {
   flex: none;
   padding: var(--z-space-3);
-  border: var(--z-line-width) solid var(--z-rule);
+  border: var(--z-line-width) solid var(--z-border);
   border-radius: var(--z-radius-md);
   font: var(--z-weight-normal) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-heading);
@@ -94,7 +94,7 @@
 }
 
 .linkButton {
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-accent);
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -116,7 +116,7 @@
 
 .sectionTitle {
   margin: 0 0 var(--z-space-2);
-  font: var(--z-weight-bold) var(--z-size-small, var(--z-control-size)) / 1.4 var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-size-small, var(--z-control-size)) / 1.4 var(--z-font-ui);
   color: var(--z-muted, var(--z-heading));
 }
 

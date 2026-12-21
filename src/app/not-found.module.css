@@ -35,7 +35,7 @@
   justify-content: center;
   min-height: var(--z-control-height);
   padding-inline: var(--z-space-6);
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-on-button);
   background: var(--z-button);
   text-decoration: none;
@@ -57,7 +57,7 @@
 }
 
 .secondaryLink {
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.4 var(--z-font-ui);
   color: var(--z-link);
   text-decoration: none;
 }

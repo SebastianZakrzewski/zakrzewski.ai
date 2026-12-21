@@ -7,11 +7,17 @@
 }
 
 .page h1 {
-  margin: 0;
-  max-width: 13ch;
-  font: var(--z-weight-bold) var(--z-size-title) / var(--z-leading-title) var(--z-font-display);
+  margin: 0.29em 0 0.4em;
+  max-width: none;
+  font: var(--z-weight-bold) min(4.65vw, 3.93rem) / 1.07 var(--z-font-display);
   letter-spacing: var(--z-tracking-display);
   color: var(--z-heading);
+}
+
+@media (width <= 760px) {
+  .page h1 {
+    font-size: 8.34vw;
+  }
 }
 
 .hero {

@@ -21,7 +21,7 @@
   gap: var(--z-space-2);
   min-width: 0;
   max-width: 100%;
-  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-heading);
 }
 
@@ -108,7 +108,7 @@
 
 .clearLink {
   padding: 0;
-  font: var(--z-weight-bold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-size-meta) / var(--z-leading-meta) var(--z-font-ui);
   color: var(--z-link);
   background: none;
   border: 0;
@@ -127,7 +127,7 @@
 
 .fallback {
   color: var(--z-link);
-  font-weight: var(--z-weight-bold);
+  font-weight: var(--z-weight-semibold);
 }
 
 .fallback:not(:focus-visible) {

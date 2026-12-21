@@ -9,7 +9,8 @@
   margin: 0 0 var(--z-space-8);
   width: 100%;
   aspect-ratio: var(--z-ratio-wide);
-  border: var(--z-line-width) solid var(--z-border);
+  border: 0;
+  border-radius: var(--z-radius-lg);
   background: var(--z-panel);
   overflow: hidden;
 }

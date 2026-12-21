@@ -33,7 +33,7 @@
 }
 
 .textLink {
-  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-link);
   text-underline-offset: 0.2em;
 }
@@ -68,7 +68,7 @@
 
 .subsectionTitle {
   margin: 0 0 var(--z-space-2);
-  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-heading);
 }
 
@@ -94,7 +94,7 @@
 }
 
 .contactMailto {
-  font: var(--z-weight-bold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-size-body) / var(--z-leading-body) var(--z-font-ui);
   color: var(--z-link);
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -112,7 +112,7 @@
   border: var(--z-line-width) solid var(--z-border);
   background: var(--z-field);
   color: var(--z-heading);
-  font: var(--z-weight-bold) var(--z-control-size) / 1.4 var(--z-font-ui);
+  font: var(--z-weight-semibold) var(--z-control-size) / 1.4 var(--z-font-ui);
   cursor: pointer;
 }
 
