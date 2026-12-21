@@ -38,7 +38,7 @@ Na `/` kolejność na telefonie to nagłówek, imię i nazwisko, hasło „Zrozu
 
 ## 4. Publikacja i udostępnianie · F05, F06, E04
 
-Na `/artykuly/[slug]` czytelnik otrzymuje w HTML kategorię lub serię, czas lektury, tytuł Playfair Display, lead i treść w Lora z interlinią 1,8, podpis z linkiem do autora, datę, ilustrację i odnośniki. Treść pozostaje czytelna przy wyłączonym JavaScripcie. Aktualizacja zachowuje datę pierwszej publikacji i pokazuje datę zmiany.
+Na `/artykuly/[slug]` czytelnik otrzymuje w HTML kategorię lub serię, czas lektury, tytuł Playfair Display, lead w Lora z interlinią 1,52 (`--z-leading-lead`) i treść w Lora z interlinią 1,8 (`--z-leading-prose`), podpis z linkiem do autora, datę, ilustrację i odnośniki. Treść pozostaje czytelna przy wyłączonym JavaScripcie. Aktualizacja zachowuje datę pierwszej publikacji i pokazuje datę zmiany.
 
 - **Spis treści.** W długim materiale z wieloma sekcjami znajduje się pod ilustracją. Wybranie pozycji zwija listę, ustawia fragment URL i fokus na widocznym śródtytule. Bez pozycji ukryć kontrolkę.
 - **Udostępnianie.** Udostępnić stały adres wpisu. Otworzyć systemowy panel tam, gdzie jest dostępny. Anulowanie kończy akcję bez błędu. W pozostałych przypadkach zaproponować „Kopiuj link”. Potwierdzić sukces dopiero po zapisie. Po odmowie pokazać pole z adresem do ręcznego skopiowania.

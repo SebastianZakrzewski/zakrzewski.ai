@@ -408,7 +408,8 @@ Paletę i proporcje układu opisuje sekcja 3. Zmiana motywu zachowuje zdjęcia i
 | Treść artykułu | Lora | 400 | prosty, interlinia 1,8 |
 | Nawigacja, przyciski, opisy kart, metadane, formularze | Inter | 400 / 500 / 600 | prosty |
 | Etykiety kategorii | Inter | 600 | zwykła wielkość liter, kolor akcentu |
-| Wyróżnione cytaty i polecenia w eksperymentach | Lora | 400 | kursywa |
+| Wyróżnione cytaty | Lora | 400 | kursywa |
+| Polecenia w eksperymentach | Inter | 600 | kursywa |
 
 Aplikacja ładuje lokalnie Playfair Display 700, Inter 400/500/600 (`@fontsource/inter`) oraz Lora 400 i 700, w zakresach latin i latin-ext.
 
