@@ -41,6 +41,16 @@ describe('Hybrid Editorial · tokeny projektowe', () => {
     expect(globals).toContain('box-sizing: border-box')
     expect(hero).toContain('height: 48px')
     expect(hero).not.toContain('filter:')
+    const latest = readFileSync(
+      new URL('../src/features/home/HomeLatestPosts.tsx', import.meta.url),
+      'utf8',
+    )
+    const footer = readFileSync(
+      new URL('../src/components/SiteFooter.module.css', import.meta.url),
+      'utf8',
+    )
+    expect(latest).toContain('Wszystkie artykuły <span aria-hidden="true">→</span>')
+    expect(footer).toMatch(/\.logo span \{\s*color: inherit;/)
     const article = readFileSync(
       new URL('../src/features/articles/article.module.css', import.meta.url),
       'utf8',

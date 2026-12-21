@@ -25,7 +25,7 @@ export function HomeLatestPosts({ cards }: HomeLatestPostsProps) {
           Najnowsze artykuły
         </h2>
         <Link className={styles.archiveLink} href="/artykuly">
-          Wszystkie artykuły
+          Wszystkie artykuły <span aria-hidden="true">→</span>
         </Link>
       </div>
       <div className={styles.grid} data-layout="1+2">

@@ -236,6 +236,12 @@ test.describe('US08 · Strona główna', () => {
     await expectHorizontalSecondaryCards(page)
     await expectHeroPillCtas(page)
 
+    const archiveLink = page
+      .getByTestId('home-latest-posts')
+      .getByRole('link', { name: 'Wszystkie artykuły' })
+    await expect(archiveLink).toHaveAttribute('href', '/artykuly')
+    await expect(archiveLink).toHaveText('Wszystkie artykuły →')
+
     const slugs = await collectHomeCardSlugs(page)
     expect(new Set(slugs).size).toBe(3)
     expect(slugs[0]).toBe(PUBLIC_SLUGS[0])
