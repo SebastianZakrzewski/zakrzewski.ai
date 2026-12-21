@@ -65,7 +65,7 @@
 
 .sectionHeading {
   margin: 0 0 var(--z-space-4);
-  scroll-margin-top: calc(var(--header-height) + var(--z-space-6));
+  scroll-margin-top: calc(var(--header-height) + var(--z-space-10));
   font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
   color: var(--z-heading);
   outline: none;

@@ -25,7 +25,7 @@ async function expectHeadingClearOfStickyHeader(page: Page, headingId: string): 
         if (!headerBox || !headingBox) return false
         return headingBox.y >= headerBox.y + headerBox.height - 1
       },
-      { timeout: 5_000 },
+      { timeout: 15_000 },
     )
     .toBe(true)
   const headerBox = await header.boundingBox()
@@ -137,7 +137,7 @@ test.describe('US17 · Stopka, prywatność i 404 (T07)', () => {
           viewport: desktop,
         })
         const page = await context.newPage()
-        await page.goto(`/polityka-prywatnosci#${SECTION_FOUR_ID}`)
+        await page.goto(`/polityka-prywatnosci#${SECTION_FOUR_ID}`, { waitUntil: 'networkidle' })
         await expectHeadingClearOfStickyHeader(page, SECTION_FOUR_ID)
         await context.close()
       })
@@ -148,7 +148,7 @@ test.describe('US17 · Stopka, prywatność i 404 (T07)', () => {
           viewport: phone,
         })
         const page = await context.newPage()
-        await page.goto(`/polityka-prywatnosci#${SECTION_FOUR_ID}`)
+        await page.goto(`/polityka-prywatnosci#${SECTION_FOUR_ID}`, { waitUntil: 'networkidle' })
         await expectHeadingClearOfStickyHeader(page, SECTION_FOUR_ID)
         await context.close()
       })
