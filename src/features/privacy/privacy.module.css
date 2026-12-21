@@ -65,7 +65,7 @@
 
 .sectionHeading {
   margin: 0 0 var(--z-space-4);
-  scroll-margin-top: 15rem;
+  scroll-margin-top: calc(var(--header-height) + var(--z-space-6));
   font: var(--z-weight-bold) var(--z-size-section) / var(--z-leading-section) var(--z-font-display);
   color: var(--z-heading);
   outline: none;
@@ -87,9 +87,9 @@
   margin-bottom: 0;
 }
 
-@media (width >= 1024px) {
-  .sectionHeading {
-    scroll-margin-top: 6rem;
+@media (width < 1024px) {
+  :global(html:not(.js)) .sectionHeading {
+    scroll-margin-top: calc(var(--header-height) + var(--z-control-height) * 3 + var(--z-space-4));
   }
 }
 

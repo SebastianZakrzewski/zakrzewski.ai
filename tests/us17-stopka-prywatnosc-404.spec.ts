@@ -17,6 +17,17 @@ async function expectHeadingClearOfStickyHeader(page: Page, headingId: string): 
   const heading = page.locator(`#${headingId}`)
   await expect(header).toBeVisible()
   await expect(heading).toBeVisible()
+  await expect
+    .poll(
+      async () => {
+        const headerBox = await header.boundingBox()
+        const headingBox = await heading.boundingBox()
+        if (!headerBox || !headingBox) return false
+        return headingBox.y >= headerBox.y + headerBox.height - 1
+      },
+      { timeout: 5_000 },
+    )
+    .toBe(true)
   const headerBox = await header.boundingBox()
   const headingBox = await heading.boundingBox()
   expect(headerBox).not.toBeNull()
