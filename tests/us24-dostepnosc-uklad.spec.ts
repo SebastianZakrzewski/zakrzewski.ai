@@ -78,7 +78,7 @@ async function comparePortraitLightDark(
   await expect.poll(() => readPageTheme(page)).toBe('light')
   const light = await readPortraitMetrics(page, testId)
   expect(light.filter).toBe('none')
-  expect(light.src).toContain('/images/sebastian-portrait.svg')
+  expect(light.src).toContain('/images/sebastian-portrait.webp')
   const lightShot = await page.getByTestId(testId).screenshot()
 
   await page.getByRole('button', { name: 'Włącz tryb ciemny' }).click()

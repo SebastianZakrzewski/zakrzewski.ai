@@ -13,6 +13,8 @@ type PortraitMetrics = {
   opacity: string
   mixBlendMode: string
   objectFit: string
+  objectPosition: string
+  borderRadius: string
   width: number
   height: number
   x: number
@@ -72,6 +74,8 @@ async function readPortraitMetrics(page: Page, testId: string): Promise<Portrait
       opacity: style.opacity,
       mixBlendMode: style.mixBlendMode,
       objectFit: style.objectFit,
+      objectPosition: style.objectPosition,
+      borderRadius: style.borderRadius,
       width: rect.width,
       height: rect.height,
       x: rect.x,
@@ -321,7 +325,9 @@ test.describe('US06 motyw i typografia', () => {
       expect(lightMetrics.opacity).toBe('1')
       expect(lightMetrics.mixBlendMode).toBe('normal')
       expect(lightMetrics.objectFit).toBe('cover')
-      expect(lightMetrics.src).toContain('/images/sebastian-portrait.svg')
+      expect(lightMetrics.src).toContain('/images/sebastian-portrait.webp')
+      expect(lightMetrics.objectPosition).toBe('50% 0%')
+      expect(lightMetrics.borderRadius).toBe('12px')
 
       const lightAudit = await auditPortraitAncestors(page, testId)
       expect(lightAudit).toEqual({ ok: true })

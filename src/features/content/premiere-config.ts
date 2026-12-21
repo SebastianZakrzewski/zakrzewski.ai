@@ -7,7 +7,7 @@ export const PREMIERE_POST_SLUGS = [
 
 export type PremierePostSlug = (typeof PREMIERE_POST_SLUGS)[number]
 
-export const PORTRAIT_DISPLAY_REL = 'public/images/sebastian-portrait.svg'
+export const PORTRAIT_DISPLAY_REL = 'public/images/sebastian-portrait.webp'
 export const PORTRAIT_SOURCE_REL = 'public/images/sebastian-portrait-1200.png'
 
 export const MIN_PORTRAIT_PX = 1200
