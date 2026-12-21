@@ -38,7 +38,7 @@ Statusy: **Z** zgodne (dowód w CI lub pomiar), **C** częściowe (automatyka OK
 | 1.4.2 Audio Control | N | Brak autoodtwarzania |
 | 1.4.3 Contrast (Minimum) | Z | `sampleKeyContrastPairs` multi-trasa, oba motywy (N03) |
 | 1.4.4 Resize Text | Z | 200% + 1.4.12 przy 320 px, `documentElement.scrollWidth` (N04) |
-| 1.4.5 Images of Text | N | Logo tekstowe jako HTML, portret SVG |
+| 1.4.5 Images of Text | N | Logo tekstowe jako HTML, portret rastrowy WebP |
 | 1.4.10 Reflow | Z | N04 + macierz szerokości bez overflow dokumentu |
 | 1.4.11 Non-text Contrast | Z | Obramowania `select` i fokus UI ≥ 3:1 (N03, `requirement: ui`) |
 | 1.4.12 Text Spacing | Z | Nadpisanie 1.4.12 w Playwright + N04 |
@@ -123,7 +123,7 @@ Szerokości: `[data-testid="site-header-bar"]` i `main#tresc` ∈ (0, 1216]; prz
 
 ## N07 · Typografia
 
-Playfair (`main h1`) i Lora (`body`) — oba motywy, **320 i 1024 px**. Hasło hero bez nachodzenia na portret; tytuł artykułu mieści się w szerokości viewport.
+Playfair Display (`main h1`), Inter (interfejs) i Lora (treść artykułu) — oba motywy, **320 i 1024 px**. Hasło hero bez nachodzenia na portret; tytuł artykułu mieści się w szerokości viewport. Po PR #33 wymagany ponowny odczyt krojów Hybrid Editorial.
 
 ## N08 · Portret hero i „O mnie”
 

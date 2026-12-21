@@ -58,7 +58,7 @@ W jednym wierszu znajdują się historie bez wzajemnych zależności w [04.7](za
 | Kiedy rozpocząć | Co przygotować | Najpóźniej potrzebne |
 |---|---|---|
 | Przed S1 | Dostępy, plan GitHub, warunki podglądu i hosting | 04.11 oraz US28 |
-| S1 | Oryginalny portret, okładki, prawa, biogram i kontakt. W obu motywach zachowaj kolory i kadr portretu. | Ocena S2 i finalny odbiór US31 |
+| S1 | Oryginalny portret `sebastian-portrait.webp`, okładki, prawa, biogram i kontakt. W obu motywach zachowaj kolory i kadr portretu zgodnie z N08. | Ocena S2 i finalny odbiór US31 |
 | S1 | Trzy artykuły z PRD §3. Dla próby z kalendarzem zachowaj status planu, dopóki brak rzeczywistych wyników. | US19 i US31 |
 | S2 | Dostawcy analityki i monitoringu, retencja, minimalna próbka, adresat alarmów, budżety i kopie | Polityka US17, alarm US30 i przegląd US26 |
 | S3 | Dostęp do domeny, konfiguracja przekierowań, urządzenia i osoby do testów czytników | US24 i US32 |

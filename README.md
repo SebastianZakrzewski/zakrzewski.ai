@@ -1,6 +1,6 @@
 # zakrzewski.ai
 
-Prywatny projekt Sebastiana Zakrzewskiego. Etap 04.11 obejmuje techniczny podgląd MDX, lokalne fonty, CSS Modules, tokeny i kontrole startowe. Ekran testowy nie jest zatwierdzoną stroną główną. Projekt nie zawiera prywatnych wpisów, portretu ani danych dostępowych.
+Prywatny projekt Sebastiana Zakrzewskiego. Wygląd serwisu opisuje Hybrid Editorial Design: tokeny w `src/design/tokens.json`, kroje Playfair Display, Inter i Lora, kontener do 1216 px oraz portret `public/images/sebastian-portrait.webp`. Makiety wzorcowe leżą w `docs/makiety/hybrid-editorial/`. Projekt nie zawiera prywatnych wpisów ani danych dostępowych.
 
 ## Lokalnie
 
@@ -31,4 +31,4 @@ Jeśli Chromium jest już dostępny, można podać jego pełną ścieżkę w zmi
 
 ## Dokumentacja
 
-Zacznij od [AGENTS.md](AGENTS.md), [roadmapy](docs/zakrzewski-ai-roadmapa-implementacji.md) oraz [planu sprintów](docs/zakrzewski-ai-plan-sprintow.csv). Tokeny znajdują się w src/design, ikony w assets/ikony. Pierwsza para niezależnych zadań obejmuje walidację wpisu US01 i nawigację US05.
+Zacznij od [AGENTS.md](AGENTS.md), [brandbooka](docs/zakrzewski-ai-brandbook.md), [roadmapy](docs/zakrzewski-ai-roadmapa-implementacji.md) oraz [planu sprintów](docs/zakrzewski-ai-plan-sprintow.csv). Tokeny znajdują się w `src/design`, makiety Hybrid Editorial w `docs/makiety/hybrid-editorial/`. Pierwsza para niezależnych zadań obejmuje walidację wpisu US01 i nawigację US05.

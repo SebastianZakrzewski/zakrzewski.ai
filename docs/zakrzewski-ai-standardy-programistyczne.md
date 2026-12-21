@@ -65,7 +65,7 @@ Domyślnie renderuj na serwerze. Umieszczaj `'use client'` przy najmniejszym int
 
 ## 5. Komponenty i CSS
 
-- Kolory, typografię, odstępy i ruch pobieraj z tokenów. Gdy brakuje wartości, najpierw sprawdź istniejącą rolę semantyczną. Nową wartość dodaj w `src/design/tokens.json` razem z uzasadnieniem. Uruchom generator, przejrzyj zmiany CSS i TS i sprawdź oba motywy.
+- Kolory, typografię, odstępy i ruch pobieraj z tokenów Hybrid Editorial w `src/design/tokens.json`. Interfejs składa Inter (`--z-font-ui`), nagłówki Playfair Display (`--z-font-display`), treść artykułu Lora (`--z-font-body`). Gdy brakuje wartości, najpierw sprawdź istniejącą rolę semantyczną. Nową wartość dodaj w `src/design/tokens.json` razem z uzasadnieniem. Uruchom generator, przejrzyj zmiany CSS i TS i sprawdź oba motywy.
 - Ogranicz globalne style do podstaw dokumentu, fontów, tokenów i wspólnych ustawień motywu. CSS Modules odpowiadają za lokalny wygląd. Używaj CSS do zmiany układu bez montowania drugiej kopii interaktywnego widoku.
 - Zachowaj zdjęcie hero i portret na stronie „O mnie” w oryginalnych kolorach. Przy tej samej szerokości porównaj źródło, kadr i wygląd zdjęcia przed zmianą motywu i po niej. Sprawdź również nakładki i filtry na rodzicach obrazu.
 - Użyj linku do nawigacji, przycisku do akcji i widocznego fokusu. Ikona dekoracyjna pozostaje poza nazwą dostępną. Dla przycisku z samą ikoną podaj nazwę po polsku. Zamknięcie Spotlight klawiszem Escape przywraca fokus do elementu otwierającego.

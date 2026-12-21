@@ -102,7 +102,7 @@ Sprawdzę zapis wywołania narzędzia i zgodność odpowiedzi z kalendarzem.
 | `/sitemap.xml`, `/robots.txt` | `sitemap.ts`, `robots.ts` | Adresy publiczne i konfiguracja indeksowania właściwa dla środowiska. |
 | Pozostałe | `not-found.tsx` | Oryginalny adres, HTTP 404, linki do startu i archiwum. |
 
-Wspólny layout ustawia język pl, fonty, tokeny, link pomijania, nawigację, region główny, stopkę i Spotlight. Dla wpisu wyznaczaj metadane oraz zawartość ze wspólnego odczytu. Sprawdź slug przed rozpoczęciem strumieniowania strony i przetestuj rzeczywisty kod HTTP dla szkicu i nieznanego URL. Przy konfiguracji bez Cache Components rozważ `dynamicParams = false`. Przypnij wersje zależności i zweryfikuj zachowanie na kompilacji produkcyjnej.
+Wspólny layout ustawia język pl, lokalne fonty Playfair Display 700, Inter 400/500/600 i Lora 400/700, tokeny, link pomijania, nawigację, region główny, stopkę i Spotlight. Dla wpisu wyznaczaj metadane oraz zawartość ze wspólnego odczytu. Sprawdź slug przed rozpoczęciem strumieniowania strony i przetestuj rzeczywisty kod HTTP dla szkicu i nieznanego URL. Przy konfiguracji bez Cache Components rozważ `dynamicParams = false`. Przypnij wersje zależności i zweryfikuj zachowanie na kompilacji produkcyjnej.
 
 Generuj bezwzględne adresy publiczne z jednego zatwierdzonego adresu bazowego. Wpis ma własny tytuł, opis, canonical, Open Graph i Article z autorem Person, datami i obrazem. Profil autora zawiera ProfilePage. Serializować JSON-LD bez możliwości zamknięcia znacznika przez tekst wpisu. W mapie pomijać filtry, szkice, błędy i podglądy. Proponujemy canonical archiwum bez filtrów dla jego wariantów. Dostęp do podglądów kontrolować niezależnie od noindex.
 
@@ -137,9 +137,9 @@ Rekord zawiera slug, tytuł, tagi, publiczny tekst, etykietę, czas i miniaturę
 
 Rozpakować pakiet tokenów do src/design i zachować jedno źródło tokens.json. W katalogu tokenów użyć Node.js 24 do wykonania `node build.mjs --check` oraz `node test.mjs`. Po zmianie źródła najpierw uruchomić `node build.mjs`. Włączyć wygenerowany tokens.css globalnie. Nie dokładać ponownie kopii palety i siatki ze starszych demonstracji.
 
-Przenieść jeden wariant ikon, np. sprite SVG. Ikona dekoracyjna jest ukryta przed czytnikiem. Przycisk ikony ma nazwę działania i obszar minimum 44 × 44 px. Zapewnić lokalne fonty Playfair Display 700 i Lora 400, 700 oraz 700 italic z prawem użycia. Fonty i finalne zdjęcia wymagają oddzielnego przygotowania.
+Przenieść jeden wariant ikon, np. sprite SVG. Ikona dekoracyjna jest ukryta przed czytnikiem. Przycisk ikony ma nazwę działania i obszar minimum 44 × 44 px. Zapewnić lokalne fonty Playfair Display 700, Inter 400/500/600 (`@fontsource/inter`) oraz Lora 400 i 700 z prawem użycia. Portret autora to `public/images/sebastian-portrait.webp` 1200 × 1500 px.
 
-Układ sprawdzać według 04.3. Zachować kontener 1216 px, kolumnę lektury 720 px, odstęp 24 px i progi 760/1024 px. Zweryfikować naturalne łamanie hasła hero bez wymuszania jednej linii. Dla obrazów podać wymiary, zestawy rozdzielczości i poprawne rozmiary wyświetlania. Element krytyczny LCP wskazać na podstawie pomiaru dla danego widoku. Przy ograniczonym ruchu wyłączyć również efekty uruchamiane przez skrypty.
+Układ sprawdzać według 04.3. Zachować kontener 90% do 1216 px (`76rem`), kolumnę lektury 720 px, skalę 4 px i progi 760/1024 px. Hero powyżej 760 px ma proporcje 55% / 4% / 41%. Przyciski akcji mają promień 9999 px i wysokość 48 px. Zweryfikować naturalne łamanie hasła hero bez wymuszania jednej linii. Dla obrazów podać wymiary, zestawy rozdzielczości i poprawne rozmiary wyświetlania. Element krytyczny LCP wskazać na podstawie pomiaru dla danego widoku. Przy ograniczonym ruchu wyłączyć również efekty uruchamiane przez skrypty, w tym powiększenie okładki karty.
 
 ## 7. Konfiguracja i wydawanie
 
